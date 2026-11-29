@@ -1,0 +1,36 @@
+{
+  "label": "EMPTY_TEST_DB",
+  "request": {
+    "method": "PUT",
+    "path": "/api/v1/users/notification-settings",
+    "auth": "guest bearer",
+    "body": {
+      "high_congestion_enabled": true,
+      "wait_threshold_enabled": true,
+      "wait_threshold_minutes": null,
+      "weather_enabled": false,
+      "holiday_surge_enabled": false
+    }
+  },
+  "status": 422,
+  "elapsed_ms_on_shared_cpu": 25,
+  "headers": {
+    "content-length": "217",
+    "content-type": "application/json"
+  },
+  "body": {
+    "error": {
+      "code": "validation_error",
+      "message": "The request is not valid.",
+      "details": [
+        {
+          "loc": [
+            "body"
+          ],
+          "msg": "Value error, wait_threshold_minutes is required when wait_threshold_enabled is true",
+          "type": "value_error"
+        }
+      ]
+    }
+  }
+}

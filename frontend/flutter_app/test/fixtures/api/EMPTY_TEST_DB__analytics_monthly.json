@@ -1,0 +1,93 @@
+{
+  "label": "EMPTY_TEST_DB",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/analytics/monthly",
+    "auth": "none",
+    "body": null
+  },
+  "status": 200,
+  "elapsed_ms_on_shared_cpu": 29,
+  "headers": {
+    "content-length": "1960",
+    "content-type": "application/json"
+  },
+  "body": {
+    "kind": "monthly",
+    "retrieved_at": "2026-11-21T16:25:44.468228Z",
+    "timezone": "Asia/Singapore",
+    "start_date": "2026-08-22",
+    "end_date": "2026-11-22",
+    "bucket_seconds": 300,
+    "min_buckets_per_figure": 30,
+    "data_source": "real",
+    "notice": null,
+    "level_rule": {
+      "rule": "no_serving_forecaster",
+      "serving_model_version": null,
+      "training_data_source": null,
+      "note": "No serving forecaster: no congestion level or score is given; the figures are counts only."
+    },
+    "score_note": "The congestion score is a proxy from 0 to 100 built from camera counts; it is never a waiting time.",
+    "wait_note": "Analytics show congestion from camera counts only; no waiting time is shown (not enough measured data yet).",
+    "grouping_note": "One figure per calendar month in Singapore time, cut to the asked dates.",
+    "pairs": [
+      {
+        "checkpoint_code": "WOODLANDS",
+        "checkpoint_name": "Woodlands Checkpoint",
+        "direction": "SG_TO_MY",
+        "is_paired_estimate": false,
+        "source_checkpoint": null,
+        "paired_checkpoint": "JB_CIQ",
+        "regions_confirmed": 0,
+        "status": "no_confirmed_region",
+        "weather_area": null,
+        "peak_hours": null,
+        "peak_measure": null,
+        "figures": []
+      },
+      {
+        "checkpoint_code": "WOODLANDS",
+        "checkpoint_name": "Woodlands Checkpoint",
+        "direction": "MY_TO_SG",
+        "is_paired_estimate": false,
+        "source_checkpoint": null,
+        "paired_checkpoint": "JB_CIQ",
+        "regions_confirmed": 0,
+        "status": "no_confirmed_region",
+        "weather_area": null,
+        "peak_hours": null,
+        "peak_measure": null,
+        "figures": []
+      },
+      {
+        "checkpoint_code": "TUAS",
+        "checkpoint_name": "Tuas Checkpoint",
+        "direction": "SG_TO_MY",
+        "is_paired_estimate": false,
+        "source_checkpoint": null,
+        "paired_checkpoint": "SECOND_LINK",
+        "regions_confirmed": 0,
+        "status": "no_confirmed_region",
+        "weather_area": null,
+        "peak_hours": null,
+        "peak_measure": null,
+        "figures": []
+      },
+      {
+        "checkpoint_code": "TUAS",
+        "checkpoint_name": "Tuas Checkpoint",
+        "direction": "MY_TO_SG",
+        "is_paired_estimate": false,
+        "source_checkpoint": null,
+        "paired_checkpoint": "SECOND_LINK",
+        "regions_confirmed": 0,
+        "status": "no_confirmed_region",
+        "weather_area": null,
+        "peak_hours": null,
+        "peak_measure": null,
+        "figures": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,448 @@
+{
+  "label": "P10_TEST_MADEUP",
+  "note": "TEST MODE on the test database causeway_traffic_test. Camera frames, weather and holidays are real. The forecaster is trained on a MADE-UP dataset; every level, score and forecast class is a pipeline value, not a traffic condition; a report or an account in this file is MADE-UP. Not a result.",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/traffic/current",
+    "auth": "none",
+    "body": null
+  },
+  "status": 200,
+  "body": {
+    "retrieved_at": "2026-11-24T20:57:09.450710Z",
+    "max_age_seconds": 900,
+    "data_source": "real",
+    "checkpoints": [
+      {
+        "checkpoint_code": "WOODLANDS",
+        "checkpoint_name": "Woodlands Checkpoint",
+        "has_camera_coverage": true,
+        "paired_checkpoint": {
+          "id": 3,
+          "code": "JB_CIQ",
+          "name": "Bangunan Sultan Iskandar (Johor Bahru CIQ)"
+        },
+        "directions": [
+          {
+            "direction": "SG_TO_MY",
+            "status": "ok",
+            "regions_confirmed": 1,
+            "regions_unconfirmed": 0,
+            "regions_reporting": 1,
+            "observed_from": "2026-11-24T20:51:27Z",
+            "observed_to": "2026-11-24T20:51:27Z",
+            "counts": {
+              "car": 0,
+              "motorcycle": 0,
+              "bus": 0,
+              "heavy_vehicle": 0,
+              "total": 0
+            },
+            "type_shares": {
+              "car": 0.0,
+              "motorcycle": 0.0,
+              "bus": 0.0,
+              "heavy_vehicle": 0.0
+            },
+            "counts_are_lower_bound": false,
+            "vehicle_density": 0.0,
+            "median_spacing": null,
+            "saturated_fraction": 0.0,
+            "mean_detection_confidence": null,
+            "congestion_score": 0.0,
+            "congestion_level": "LOW",
+            "level_is_provisional": false,
+            "level_unavailable_reason": null,
+            "detector_version": "yolov10n-coco-1280-p1",
+            "detector_status": "provisional",
+            "detector_accuracy": "not measured: no labelled frame exists",
+            "thresholds_version": "random_forest/madeup-p10-r20261124t205301",
+            "paired_estimate": null,
+            "regions": [
+              {
+                "region_name": "madeup_p7_woodlands_sg_to_my",
+                "camera_id": "2701",
+                "observed_at": "2026-11-24T20:51:27Z",
+                "image_id": 1,
+                "counts": {
+                  "car": 0,
+                  "motorcycle": 0,
+                  "bus": 0,
+                  "heavy_vehicle": 0,
+                  "total": 0
+                },
+                "vehicle_density": 0.0,
+                "median_spacing": null,
+                "is_saturated": false,
+                "congestion_score": 0.0,
+                "mean_detection_confidence": null,
+                "detector_version": "yolov10n-coco-1280-p1",
+                "detector_status": "provisional",
+                "detector_accuracy": "not measured: no labelled frame exists"
+              }
+            ]
+          },
+          {
+            "direction": "MY_TO_SG",
+            "status": "ok",
+            "regions_confirmed": 1,
+            "regions_unconfirmed": 0,
+            "regions_reporting": 1,
+            "observed_from": "2026-11-24T20:51:27Z",
+            "observed_to": "2026-11-24T20:51:27Z",
+            "counts": {
+              "car": 6,
+              "motorcycle": 0,
+              "bus": 0,
+              "heavy_vehicle": 0,
+              "total": 6
+            },
+            "type_shares": {
+              "car": 1.0,
+              "motorcycle": 0.0,
+              "bus": 0.0,
+              "heavy_vehicle": 0.0
+            },
+            "counts_are_lower_bound": false,
+            "vehicle_density": 0.07917659,
+            "median_spacing": 0.09710163,
+            "saturated_fraction": 0.0,
+            "mean_detection_confidence": 0.440218,
+            "congestion_score": 52.735831999999995,
+            "congestion_level": "MODERATE",
+            "level_is_provisional": false,
+            "level_unavailable_reason": null,
+            "detector_version": "yolov10n-coco-1280-p1",
+            "detector_status": "provisional",
+            "detector_accuracy": "not measured: no labelled frame exists",
+            "thresholds_version": "random_forest/madeup-p10-r20261124t205301",
+            "paired_estimate": null,
+            "regions": [
+              {
+                "region_name": "madeup_p7_woodlands_my_to_sg",
+                "camera_id": "2701",
+                "observed_at": "2026-11-24T20:51:27Z",
+                "image_id": 1,
+                "counts": {
+                  "car": 6,
+                  "motorcycle": 0,
+                  "bus": 0,
+                  "heavy_vehicle": 0,
+                  "total": 6
+                },
+                "vehicle_density": 0.07917659,
+                "median_spacing": 0.09710163,
+                "is_saturated": false,
+                "congestion_score": 52.735831999999995,
+                "mean_detection_confidence": 0.440218,
+                "detector_version": "yolov10n-coco-1280-p1",
+                "detector_status": "provisional",
+                "detector_accuracy": "not measured: no labelled frame exists"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checkpoint_code": "TUAS",
+        "checkpoint_name": "Tuas Checkpoint",
+        "has_camera_coverage": true,
+        "paired_checkpoint": {
+          "id": 4,
+          "code": "SECOND_LINK",
+          "name": "Kompleks Sultan Abu Bakar (Second Link CIQ)"
+        },
+        "directions": [
+          {
+            "direction": "SG_TO_MY",
+            "status": "ok",
+            "regions_confirmed": 1,
+            "regions_unconfirmed": 0,
+            "regions_reporting": 1,
+            "observed_from": "2026-11-24T20:51:27Z",
+            "observed_to": "2026-11-24T20:51:27Z",
+            "counts": {
+              "car": 0,
+              "motorcycle": 0,
+              "bus": 0,
+              "heavy_vehicle": 0,
+              "total": 0
+            },
+            "type_shares": {
+              "car": 0.0,
+              "motorcycle": 0.0,
+              "bus": 0.0,
+              "heavy_vehicle": 0.0
+            },
+            "counts_are_lower_bound": false,
+            "vehicle_density": 0.0,
+            "median_spacing": null,
+            "saturated_fraction": 0.0,
+            "mean_detection_confidence": null,
+            "congestion_score": 0.0,
+            "congestion_level": "LOW",
+            "level_is_provisional": false,
+            "level_unavailable_reason": null,
+            "detector_version": "yolov10n-coco-1280-p1",
+            "detector_status": "provisional",
+            "detector_accuracy": "not measured: no labelled frame exists",
+            "thresholds_version": "random_forest/madeup-p10-r20261124t205301",
+            "paired_estimate": null,
+            "regions": [
+              {
+                "region_name": "madeup_p7_tuas_sg_to_my",
+                "camera_id": "4703",
+                "observed_at": "2026-11-24T20:51:27Z",
+                "image_id": 4,
+                "counts": {
+                  "car": 0,
+                  "motorcycle": 0,
+                  "bus": 0,
+                  "heavy_vehicle": 0,
+                  "total": 0
+                },
+                "vehicle_density": 0.0,
+                "median_spacing": null,
+                "is_saturated": false,
+                "congestion_score": 0.0,
+                "mean_detection_confidence": null,
+                "detector_version": "yolov10n-coco-1280-p1",
+                "detector_status": "provisional",
+                "detector_accuracy": "not measured: no labelled frame exists"
+              }
+            ]
+          },
+          {
+            "direction": "MY_TO_SG",
+            "status": "ok",
+            "regions_confirmed": 1,
+            "regions_unconfirmed": 0,
+            "regions_reporting": 1,
+            "observed_from": "2026-11-24T20:51:27Z",
+            "observed_to": "2026-11-24T20:51:27Z",
+            "counts": {
+              "car": 0,
+              "motorcycle": 0,
+              "bus": 0,
+              "heavy_vehicle": 0,
+              "total": 0
+            },
+            "type_shares": {
+              "car": 0.0,
+              "motorcycle": 0.0,
+              "bus": 0.0,
+              "heavy_vehicle": 0.0
+            },
+            "counts_are_lower_bound": false,
+            "vehicle_density": 0.0,
+            "median_spacing": null,
+            "saturated_fraction": 0.0,
+            "mean_detection_confidence": null,
+            "congestion_score": 0.0,
+            "congestion_level": "LOW",
+            "level_is_provisional": false,
+            "level_unavailable_reason": null,
+            "detector_version": "yolov10n-coco-1280-p1",
+            "detector_status": "provisional",
+            "detector_accuracy": "not measured: no labelled frame exists",
+            "thresholds_version": "random_forest/madeup-p10-r20261124t205301",
+            "paired_estimate": null,
+            "regions": [
+              {
+                "region_name": "madeup_p7_tuas_my_to_sg",
+                "camera_id": "4703",
+                "observed_at": "2026-11-24T20:51:27Z",
+                "image_id": 4,
+                "counts": {
+                  "car": 0,
+                  "motorcycle": 0,
+                  "bus": 0,
+                  "heavy_vehicle": 0,
+                  "total": 0
+                },
+                "vehicle_density": 0.0,
+                "median_spacing": null,
+                "is_saturated": false,
+                "congestion_score": 0.0,
+                "mean_detection_confidence": null,
+                "detector_version": "yolov10n-coco-1280-p1",
+                "detector_status": "provisional",
+                "detector_accuracy": "not measured: no labelled frame exists"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checkpoint_code": "JB_CIQ",
+        "checkpoint_name": "Bangunan Sultan Iskandar (Johor Bahru CIQ)",
+        "has_camera_coverage": false,
+        "paired_checkpoint": {
+          "id": 1,
+          "code": "WOODLANDS",
+          "name": "Woodlands Checkpoint"
+        },
+        "directions": [
+          {
+            "direction": "SG_TO_MY",
+            "status": "no_camera",
+            "regions_confirmed": 0,
+            "regions_unconfirmed": 0,
+            "regions_reporting": 0,
+            "observed_from": null,
+            "observed_to": null,
+            "counts": null,
+            "type_shares": null,
+            "counts_are_lower_bound": null,
+            "vehicle_density": null,
+            "median_spacing": null,
+            "saturated_fraction": null,
+            "mean_detection_confidence": null,
+            "congestion_score": null,
+            "congestion_level": null,
+            "level_is_provisional": false,
+            "level_unavailable_reason": "no_camera",
+            "detector_version": null,
+            "detector_status": null,
+            "detector_accuracy": null,
+            "thresholds_version": null,
+            "paired_estimate": {
+              "basis": "paired_estimate",
+              "source_checkpoint": "WOODLANDS",
+              "congestion_level": "LOW",
+              "level_is_provisional": false,
+              "level_unavailable_reason": null,
+              "thresholds_version": "random_forest/madeup-p10-r20261124t205301",
+              "observed_to": "2026-11-24T20:51:27Z",
+              "confidence": "LOW"
+            },
+            "regions": []
+          },
+          {
+            "direction": "MY_TO_SG",
+            "status": "no_camera",
+            "regions_confirmed": 0,
+            "regions_unconfirmed": 0,
+            "regions_reporting": 0,
+            "observed_from": null,
+            "observed_to": null,
+            "counts": null,
+            "type_shares": null,
+            "counts_are_lower_bound": null,
+            "vehicle_density": null,
+            "median_spacing": null,
+            "saturated_fraction": null,
+            "mean_detection_confidence": null,
+            "congestion_score": null,
+            "congestion_level": null,
+            "level_is_provisional": false,
+            "level_unavailable_reason": "no_camera",
+            "detector_version": null,
+            "detector_status": null,
+            "detector_accuracy": null,
+            "thresholds_version": null,
+            "paired_estimate": {
+              "basis": "paired_estimate",
+              "source_checkpoint": "WOODLANDS",
+              "congestion_level": "MODERATE",
+              "level_is_provisional": false,
+              "level_unavailable_reason": null,
+              "thresholds_version": "random_forest/madeup-p10-r20261124t205301",
+              "observed_to": "2026-11-24T20:51:27Z",
+              "confidence": "LOW"
+            },
+            "regions": []
+          }
+        ]
+      },
+      {
+        "checkpoint_code": "SECOND_LINK",
+        "checkpoint_name": "Kompleks Sultan Abu Bakar (Second Link CIQ)",
+        "has_camera_coverage": false,
+        "paired_checkpoint": {
+          "id": 2,
+          "code": "TUAS",
+          "name": "Tuas Checkpoint"
+        },
+        "directions": [
+          {
+            "direction": "SG_TO_MY",
+            "status": "no_camera",
+            "regions_confirmed": 0,
+            "regions_unconfirmed": 0,
+            "regions_reporting": 0,
+            "observed_from": null,
+            "observed_to": null,
+            "counts": null,
+            "type_shares": null,
+            "counts_are_lower_bound": null,
+            "vehicle_density": null,
+            "median_spacing": null,
+            "saturated_fraction": null,
+            "mean_detection_confidence": null,
+            "congestion_score": null,
+            "congestion_level": null,
+            "level_is_provisional": false,
+            "level_unavailable_reason": "no_camera",
+            "detector_version": null,
+            "detector_status": null,
+            "detector_accuracy": null,
+            "thresholds_version": null,
+            "paired_estimate": {
+              "basis": "paired_estimate",
+              "source_checkpoint": "TUAS",
+              "congestion_level": "LOW",
+              "level_is_provisional": false,
+              "level_unavailable_reason": null,
+              "thresholds_version": "random_forest/madeup-p10-r20261124t205301",
+              "observed_to": "2026-11-24T20:51:27Z",
+              "confidence": "LOW"
+            },
+            "regions": []
+          },
+          {
+            "direction": "MY_TO_SG",
+            "status": "no_camera",
+            "regions_confirmed": 0,
+            "regions_unconfirmed": 0,
+            "regions_reporting": 0,
+            "observed_from": null,
+            "observed_to": null,
+            "counts": null,
+            "type_shares": null,
+            "counts_are_lower_bound": null,
+            "vehicle_density": null,
+            "median_spacing": null,
+            "saturated_fraction": null,
+            "mean_detection_confidence": null,
+            "congestion_score": null,
+            "congestion_level": null,
+            "level_is_provisional": false,
+            "level_unavailable_reason": "no_camera",
+            "detector_version": null,
+            "detector_status": null,
+            "detector_accuracy": null,
+            "thresholds_version": null,
+            "paired_estimate": {
+              "basis": "paired_estimate",
+              "source_checkpoint": "TUAS",
+              "congestion_level": "LOW",
+              "level_is_provisional": false,
+              "level_unavailable_reason": null,
+              "thresholds_version": "random_forest/madeup-p10-r20261124t205301",
+              "observed_to": "2026-11-24T20:51:27Z",
+              "confidence": "LOW"
+            },
+            "regions": []
+          }
+        ]
+      }
+    ],
+    "level_rule": {
+      "rule": "serving_forecaster",
+      "serving_model_version": "random_forest/madeup-p10-r20261124t205301",
+      "training_data_source": "real",
+      "note": "Levels are worked out when the rows are read, from a score recomputed with the references and class thresholds of the serving forecaster random_forest/madeup-p10-r20261124t205301; the stored score is not used."
+    }
+  }
+}

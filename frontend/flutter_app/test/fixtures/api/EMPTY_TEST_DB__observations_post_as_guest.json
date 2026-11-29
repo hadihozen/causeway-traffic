@@ -1,0 +1,28 @@
+{
+  "label": "EMPTY_TEST_DB",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/observations",
+    "auth": "guest bearer",
+    "body": {
+      "checkpoint": "WOODLANDS",
+      "direction": "SG_TO_MY",
+      "travel_mode": "car",
+      "observed_at": "2026-11-22T00:05:46+08:00",
+      "wait_minutes": 15
+    }
+  },
+  "status": 403,
+  "elapsed_ms_on_shared_cpu": 29,
+  "headers": {
+    "content-length": "109",
+    "content-type": "application/json"
+  },
+  "body": {
+    "error": {
+      "code": "observation_entry_closed",
+      "message": "Entering observations is not open yet.",
+      "details": []
+    }
+  }
+}

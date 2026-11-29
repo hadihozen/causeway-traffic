@@ -1,0 +1,259 @@
+Phase 11 - live scoring of stored forecasts (read-only, real data only)
+========================================================================
+Cutoff: 2026-11-25T15:05:00Z (2026-11-25 23:05 SGT).
+Forecast rows loaded: data_source real and generated_at before the cutoff.
+A target is scored only when its 5-minute bucket ended at or before the cutoff.
+The run times, the snapshot time and the provenance results are in run.json.
+Database: causeway_traffic.
+
+1. Period scored
+   First target scored: 2026-11-24T15:55:00Z (2026-11-24 23:55 SGT).
+   Last target scored:  2026-11-25T15:00:00Z (2026-11-25 23:00 SGT).
+   Distinct Singapore dates: 2 (2026-11-24, 2026-11-25).
+   The scored targets span 23.1 hours over the Singapore days Tuesday 2026-11-24, Wednesday 2026-11-25; no Saturday or Sunday. Public holidays are not checked here.
+
+2. Every loaded row, by group (check C-2: they add up)
+   Rows loaded: 8960. Synthetic rows before the cutoff: 0.
+   excluded    incomplete               7
+   excluded    no_rows                  27
+   excluded    not_ended                156
+   not_scored  h0_nowcast               8
+   not_scored  h0_observation           1112
+   not_scored  paired_estimate          4480
+   scored      historical_average       134
+   scored      random_forest            3036
+   Total: 8960
+   +0 rows are observations or nowcasts: never scored (an observation would score
+   about 100 % by construction). paired_estimate rows (JB_CIQ, SECOND_LINK) have no
+   camera level and are never scored.
+
+3. Class scores: model against persistence on exactly the same rows
+   Persistence = the observed level of the anchor bucket (target - horizon), or of the
+   bucket 5 minutes before it. A breakdown with n < 30 is marked inconclusive.
+
+   historical_average: historical-average forecasts served before the Random Forest (fallback after the collection gap). Never pooled with random_forest.
+   +30 min: loaded 45, scored n=44
+     model:       accuracy 0.6591, macro-F1 0.2648 (classes in the mean: LOW, MODERATE, SEVERE)
+     persistence: accuracy 0.6818, macro-F1 0.3063 (classes in the mean: LOW, MODERATE, HIGH, SEVERE)
+     model minus persistence: macro-F1 -0.0415, accuracy -0.0227
+     per-class F1 (model / persistence): LOW 0.795 / 0.825 (support 29); MODERATE 0.000 / 0.400 (support 14); HIGH undefined / 0.000 (support 0); SEVERE 0.000 / 0.000 (support 1)
+     confusion matrix of the model (rows observed, columns forecast LOW MOD HIGH SEV):
+       LOW           29      0      0      0
+       MODERATE      14      0      0      0
+       HIGH           0      0      0      0
+       SEVERE         1      0      0      0
+     pair          TUAS/MY_TO_SG        n=11    model F1 1.0000 | persistence F1 1.0000 inconclusive
+     pair          TUAS/SG_TO_MY        n=11    model F1 1.0000 | persistence F1 1.0000 inconclusive
+     pair          WOODLANDS/MY_TO_SG   n=11    model F1 0.2143 | persistence F1 0.1964 inconclusive
+     pair          WOODLANDS/SG_TO_MY   n=11    model F1 0.1778 | persistence F1 0.2500 inconclusive
+     peak          all                  n=1     model F1 0.0000 | persistence F1 1.0000 inconclusive
+     off_peak      all                  n=43    model F1 0.2685 | persistence F1 0.2897
+     peak_pair     TUAS/MY_TO_SG        n=0     model F1 undefined | persistence F1 undefined inconclusive
+     peak_pair     TUAS/SG_TO_MY        n=0     model F1 undefined | persistence F1 undefined inconclusive
+     peak_pair     WOODLANDS/MY_TO_SG   n=1     model F1 0.0000 | persistence F1 1.0000 inconclusive
+     peak_pair     WOODLANDS/SG_TO_MY   n=0     model F1 undefined | persistence F1 undefined inconclusive
+     off_peak_pair TUAS/MY_TO_SG        n=11    model F1 1.0000 | persistence F1 1.0000 inconclusive
+     off_peak_pair TUAS/SG_TO_MY        n=11    model F1 1.0000 | persistence F1 1.0000 inconclusive
+     off_peak_pair WOODLANDS/MY_TO_SG   n=10    model F1 0.2308 | persistence F1 0.1714 inconclusive
+     off_peak_pair WOODLANDS/SG_TO_MY   n=11    model F1 0.1778 | persistence F1 0.2500 inconclusive
+   +60 min: loaded 45, scored n=45
+     model:       accuracy 0.7333, macro-F1 0.2821 (classes in the mean: LOW, MODERATE, HIGH)
+     persistence: accuracy 0.6000, macro-F1 0.1985 (classes in the mean: LOW, MODERATE, HIGH, SEVERE)
+     model minus persistence: macro-F1 +0.0835, accuracy +0.1333
+     per-class F1 (model / persistence): LOW 0.846 / 0.794 (support 33); MODERATE 0.000 / 0.000 (support 10); HIGH 0.000 / 0.000 (support 2); SEVERE undefined / 0.000 (support 0)
+     confusion matrix of the model (rows observed, columns forecast LOW MOD HIGH SEV):
+       LOW           33      0      0      0
+       MODERATE      10      0      0      0
+       HIGH           2      0      0      0
+       SEVERE         0      0      0      0
+     pair          TUAS/MY_TO_SG        n=11    model F1 1.0000 | persistence F1 1.0000 inconclusive
+     pair          TUAS/SG_TO_MY        n=12    model F1 1.0000 | persistence F1 1.0000 inconclusive
+     pair          WOODLANDS/MY_TO_SG   n=11    model F1 0.2083 | persistence F1 0.1111 inconclusive
+     pair          WOODLANDS/SG_TO_MY   n=11    model F1 0.3125 | persistence F1 0.1026 inconclusive
+     peak          all                  n=0     model F1 undefined | persistence F1 undefined inconclusive
+     off_peak      all                  n=45    model F1 0.2821 | persistence F1 0.1985
+     peak_pair     TUAS/MY_TO_SG        n=0     model F1 undefined | persistence F1 undefined inconclusive
+     peak_pair     TUAS/SG_TO_MY        n=0     model F1 undefined | persistence F1 undefined inconclusive
+     peak_pair     WOODLANDS/MY_TO_SG   n=0     model F1 undefined | persistence F1 undefined inconclusive
+     peak_pair     WOODLANDS/SG_TO_MY   n=0     model F1 undefined | persistence F1 undefined inconclusive
+     off_peak_pair TUAS/MY_TO_SG        n=11    model F1 1.0000 | persistence F1 1.0000 inconclusive
+     off_peak_pair TUAS/SG_TO_MY        n=12    model F1 1.0000 | persistence F1 1.0000 inconclusive
+     off_peak_pair WOODLANDS/MY_TO_SG   n=11    model F1 0.2083 | persistence F1 0.1111 inconclusive
+     off_peak_pair WOODLANDS/SG_TO_MY   n=11    model F1 0.3125 | persistence F1 0.1026 inconclusive
+   +120 min: loaded 45, scored n=45
+     model:       accuracy 0.8889, macro-F1 0.3137 (classes in the mean: LOW, MODERATE, HIGH)
+     persistence: accuracy 0.7556, macro-F1 0.4300 (classes in the mean: LOW, MODERATE, HIGH, SEVERE)
+     model minus persistence: macro-F1 -0.1163, accuracy +0.1333
+     per-class F1 (model / persistence): LOW 0.941 / 0.853 (support 40); MODERATE 0.000 / 0.200 (support 4); HIGH 0.000 / 0.667 (support 1); SEVERE undefined / 0.000 (support 0)
+     confusion matrix of the model (rows observed, columns forecast LOW MOD HIGH SEV):
+       LOW           40      0      0      0
+       MODERATE       4      0      0      0
+       HIGH           1      0      0      0
+       SEVERE         0      0      0      0
+     pair          TUAS/MY_TO_SG        n=11    model F1 0.4762 | persistence F1 0.4762 inconclusive
+     pair          TUAS/SG_TO_MY        n=12    model F1 1.0000 | persistence F1 1.0000 inconclusive
+     pair          WOODLANDS/MY_TO_SG   n=11    model F1 0.2807 | persistence F1 0.3750 inconclusive
+     pair          WOODLANDS/SG_TO_MY   n=11    model F1 0.4762 | persistence F1 0.2593 inconclusive
+     peak          all                  n=0     model F1 undefined | persistence F1 undefined inconclusive
+     off_peak      all                  n=45    model F1 0.3137 | persistence F1 0.4300
+     peak_pair     TUAS/MY_TO_SG        n=0     model F1 undefined | persistence F1 undefined inconclusive
+     peak_pair     TUAS/SG_TO_MY        n=0     model F1 undefined | persistence F1 undefined inconclusive
+     peak_pair     WOODLANDS/MY_TO_SG   n=0     model F1 undefined | persistence F1 undefined inconclusive
+     peak_pair     WOODLANDS/SG_TO_MY   n=0     model F1 undefined | persistence F1 undefined inconclusive
+     off_peak_pair TUAS/MY_TO_SG        n=11    model F1 0.4762 | persistence F1 0.4762 inconclusive
+     off_peak_pair TUAS/SG_TO_MY        n=12    model F1 1.0000 | persistence F1 1.0000 inconclusive
+     off_peak_pair WOODLANDS/MY_TO_SG   n=11    model F1 0.2807 | persistence F1 0.3750 inconclusive
+     off_peak_pair WOODLANDS/SG_TO_MY   n=11    model F1 0.4762 | persistence F1 0.2593 inconclusive
+
+   random_forest: the serving forecaster's real forecasts.
+   +30 min: loaded 1075, scored n=1044
+     model:       accuracy 0.5374, macro-F1 0.4800 (classes in the mean: LOW, MODERATE, HIGH, SEVERE)
+     persistence: accuracy 0.4962, macro-F1 0.4187 (classes in the mean: LOW, MODERATE, HIGH, SEVERE)
+     model minus persistence: macro-F1 +0.0613, accuracy +0.0412
+     per-class F1 (model / persistence): LOW 0.700 / 0.666 (support 511); MODERATE 0.453 / 0.329 (support 248); HIGH 0.384 / 0.331 (support 175); SEVERE 0.383 / 0.349 (support 110)
+     confusion matrix of the model (rows observed, columns forecast LOW MOD HIGH SEV):
+       LOW          311    120     56     24
+       MODERATE      49    130     59     10
+       HIGH          15     55     80     25
+       SEVERE         2     21     47     40
+     pair          TUAS/MY_TO_SG        n=261   model F1 0.3123 | persistence F1 0.3389
+     pair          TUAS/SG_TO_MY        n=260   model F1 0.6987 | persistence F1 0.5975
+     pair          WOODLANDS/MY_TO_SG   n=262   model F1 0.3658 | persistence F1 0.3352
+     pair          WOODLANDS/SG_TO_MY   n=261   model F1 0.4861 | persistence F1 0.3092
+     peak          all                  n=277   model F1 0.3300 | persistence F1 0.3621
+     off_peak      all                  n=767   model F1 0.4496 | persistence F1 0.3642
+     peak_pair     TUAS/MY_TO_SG        n=72    model F1 0.1478 | persistence F1 0.2450
+     peak_pair     TUAS/SG_TO_MY        n=72    model F1 0.4984 | persistence F1 0.4714
+     peak_pair     WOODLANDS/MY_TO_SG   n=61    model F1 0.2093 | persistence F1 0.3019
+     peak_pair     WOODLANDS/SG_TO_MY   n=72    model F1 0.3526 | persistence F1 0.2218
+     off_peak_pair TUAS/MY_TO_SG        n=189   model F1 0.2795 | persistence F1 0.2767
+     off_peak_pair TUAS/SG_TO_MY        n=188   model F1 0.6719 | persistence F1 0.4788
+     off_peak_pair WOODLANDS/MY_TO_SG   n=201   model F1 0.3793 | persistence F1 0.3095
+     off_peak_pair WOODLANDS/SG_TO_MY   n=189   model F1 0.3009 | persistence F1 0.2947
+   +60 min: loaded 1075, scored n=1020
+     model:       accuracy 0.5147, macro-F1 0.4396 (classes in the mean: LOW, MODERATE, HIGH, SEVERE)
+     persistence: accuracy 0.4588, macro-F1 0.3770 (classes in the mean: LOW, MODERATE, HIGH, SEVERE)
+     model minus persistence: macro-F1 +0.0626, accuracy +0.0559
+     per-class F1 (model / persistence): LOW 0.695 / 0.644 (support 490); MODERATE 0.442 / 0.291 (support 246); HIGH 0.379 / 0.257 (support 173); SEVERE 0.242 / 0.316 (support 111)
+     confusion matrix of the model (rows observed, columns forecast LOW MOD HIGH SEV):
+       LOW          289    125     63     13
+       MODERATE      38    128     69     11
+       HIGH          12     63     88     10
+       SEVERE         3     17     71     20
+     pair          TUAS/MY_TO_SG        n=255   model F1 0.3755 | persistence F1 0.3554
+     pair          TUAS/SG_TO_MY        n=254   model F1 0.5775 | persistence F1 0.4355
+     pair          WOODLANDS/MY_TO_SG   n=256   model F1 0.3067 | persistence F1 0.3157
+     pair          WOODLANDS/SG_TO_MY   n=255   model F1 0.3587 | persistence F1 0.3508
+     peak          all                  n=277   model F1 0.3047 | persistence F1 0.3470
+     off_peak      all                  n=743   model F1 0.4010 | persistence F1 0.3265
+     peak_pair     TUAS/MY_TO_SG        n=72    model F1 0.2295 | persistence F1 0.2632
+     peak_pair     TUAS/SG_TO_MY        n=72    model F1 0.3617 | persistence F1 0.4333
+     peak_pair     WOODLANDS/MY_TO_SG   n=61    model F1 0.1898 | persistence F1 0.2676
+     peak_pair     WOODLANDS/SG_TO_MY   n=72    model F1 0.2252 | persistence F1 0.3249
+     off_peak_pair TUAS/MY_TO_SG        n=183   model F1 0.3140 | persistence F1 0.2884
+     off_peak_pair TUAS/SG_TO_MY        n=182   model F1 0.4406 | persistence F1 0.3218
+     off_peak_pair WOODLANDS/MY_TO_SG   n=195   model F1 0.3164 | persistence F1 0.3122
+     off_peak_pair WOODLANDS/SG_TO_MY   n=183   model F1 0.3006 | persistence F1 0.2581
+   +120 min: loaded 1075, scored n=972
+     model:       accuracy 0.4866, macro-F1 0.4208 (classes in the mean: LOW, MODERATE, HIGH, SEVERE)
+     persistence: accuracy 0.4167, macro-F1 0.3241 (classes in the mean: LOW, MODERATE, HIGH, SEVERE)
+     model minus persistence: macro-F1 +0.0967, accuracy +0.0700
+     per-class F1 (model / persistence): LOW 0.658 / 0.607 (support 451); MODERATE 0.458 / 0.297 (support 241); HIGH 0.343 / 0.225 (support 169); SEVERE 0.225 / 0.168 (support 111)
+     confusion matrix of the model (rows observed, columns forecast LOW MOD HIGH SEV):
+       LOW          242    131     66     12
+       MODERATE      32    137     57     15
+       HIGH           9     66     74     20
+       SEVERE         2     23     66     20
+     pair          TUAS/MY_TO_SG        n=243   model F1 0.3256 | persistence F1 0.2656
+     pair          TUAS/SG_TO_MY        n=242   model F1 0.5164 | persistence F1 0.2858
+     pair          WOODLANDS/MY_TO_SG   n=244   model F1 0.3009 | persistence F1 0.3377
+     pair          WOODLANDS/SG_TO_MY   n=243   model F1 0.4650 | persistence F1 0.3333
+     peak          all                  n=274   model F1 0.3230 | persistence F1 0.2422
+     off_peak      all                  n=698   model F1 0.3909 | persistence F1 0.3323
+     peak_pair     TUAS/MY_TO_SG        n=69    model F1 0.2466 | persistence F1 0.2143
+     peak_pair     TUAS/SG_TO_MY        n=72    model F1 0.3015 | persistence F1 0.1176
+     peak_pair     WOODLANDS/MY_TO_SG   n=61    model F1 0.1879 | persistence F1 0.2620
+     peak_pair     WOODLANDS/SG_TO_MY   n=72    model F1 0.3754 | persistence F1 0.3101
+     off_peak_pair TUAS/MY_TO_SG        n=174   model F1 0.3004 | persistence F1 0.2576
+     off_peak_pair TUAS/SG_TO_MY        n=170   model F1 0.4631 | persistence F1 0.3041
+     off_peak_pair WOODLANDS/MY_TO_SG   n=183   model F1 0.3040 | persistence F1 0.3482
+     off_peak_pair WOODLANDS/SG_TO_MY   n=171   model F1 0.3033 | persistence F1 0.2535
+
+   Peak hours used (Singapore hours, from final_run._peak_hours on the training block):
+     TUAS/MY_TO_SG: [8, 9, 15, 16, 17, 18]
+     TUAS/SG_TO_MY: [10, 11, 12, 16, 17, 18]
+     WOODLANDS/MY_TO_SG: [9, 17, 18, 21, 22, 23]
+     WOODLANDS/SG_TO_MY: [9, 10, 16, 17, 18, 19]
+
+4. Confidence-level check: do HIGH forecasts hit more often than LOW ones?
+   Only +30, +60 and +120 and only the rows matched above (never +0).
+   Version 2 (historical_average/sept-nov-v1-r20261124t145947) caps every forecast at LOW at horizons [0, 30, 60, 120] (coverage_caps.classes). There, LOW does not mean that the model was unsure about the row.
+   Version 3 (random_forest/sept-nov-v1-r20261124t145947) caps every forecast at LOW at horizons [60, 120] (coverage_caps.classes). There, LOW does not mean that the model was unsure about the row.
+   historical_average  +30   LOW         n=44    hits=29    hit rate 0.6591
+   historical_average  +60   LOW         n=45    hits=33    hit rate 0.7333
+   historical_average  +120  LOW         n=45    hits=40    hit rate 0.8889
+   random_forest       +30   HIGH        n=323   hits=262   hit rate 0.8111
+   random_forest       +30   MEDIUM      n=489   hits=231   hit rate 0.4724
+   random_forest       +30   LOW         n=232   hits=68    hit rate 0.2931
+   random_forest       +60   LOW         n=1020  hits=525   hit rate 0.5147
+   random_forest       +120  LOW         n=972   hits=473   hit rate 0.4866
+   A HIGH that hits less often than LOW is reported as it is.
+
+5. Real lead time (target_time - generated_at), matched rows
+   historical_average  +30   n=44    min 1202 s, median 1322 s, max 1322 s
+   historical_average  +60   n=45    min 3002 s, median 3122 s, max 3122 s
+   historical_average  +120  n=45    min 6602 s, median 6722 s, max 6722 s
+   random_forest       +30   n=1044  min 1202 s, median 1322 s, max 1322 s
+   random_forest       +60   n=1020  min 3002 s, median 3122 s, max 3122 s
+   random_forest       +120  n=972   min 6602 s, median 6722 s, max 6722 s
+
+6. Checks
+   C-1 stored +0 observation levels against the levels computed here: n=1112, agree 1112, disagree 0, no level computed 0.
+       TUAS/MY_TO_SG        n=278, agree 278, disagree 0, no level 0
+       TUAS/SG_TO_MY        n=277, agree 277, disagree 0, no level 0
+       WOODLANDS/MY_TO_SG   n=279, agree 279, disagree 0, no level 0
+       WOODLANDS/SG_TO_MY   n=278, agree 278, disagree 0, no level 0
+   C-2 counts add up: 8960 = 8960 rows loaded.
+   C-3 thresholds and references against the artifact files: see thresholds_used.json.
+       version 2 (historical_average/sept-nov-v1-r20261124t145947): artifact found
+         TUAS/MY_TO_SG        thresholds equal; references equal; database thresholds [0.0, 12.554835884444445, 54.75033945542259]
+         note: the first threshold of TUAS/MY_TO_SG is 0.0. LOW needs a score of exactly 0, so LOW is almost impossible there.
+         TUAS/SG_TO_MY        thresholds equal; references equal; database thresholds [3.9196634444444443, 31.666720889008914, 61.18497670117143]
+         WOODLANDS/MY_TO_SG   thresholds equal; references equal; database thresholds [9.89193644047619, 39.912296075429886, 56.40566120807541]
+         WOODLANDS/SG_TO_MY   thresholds equal; references equal; database thresholds [11.368601059988277, 24.06554212659985, 37.12534511489945]
+       version 3 (random_forest/sept-nov-v1-r20261124t145947): artifact found
+         TUAS/MY_TO_SG        thresholds equal; references equal; database thresholds [0.0, 12.554835884444445, 54.75033945542259]
+         note: the first threshold of TUAS/MY_TO_SG is 0.0. LOW needs a score of exactly 0, so LOW is almost impossible there.
+         TUAS/SG_TO_MY        thresholds equal; references equal; database thresholds [3.9196634444444443, 31.666720889008914, 61.18497670117143]
+         WOODLANDS/MY_TO_SG   thresholds equal; references equal; database thresholds [9.89193644047619, 39.912296075429886, 56.40566120807541]
+         WOODLANDS/SG_TO_MY   thresholds equal; references equal; database thresholds [11.368601059988277, 24.06554212659985, 37.12534511489945]
+       The scored versions use the same thresholds and references in the database, so a difference between their tables is not a threshold effect.
+   C-4 traffic rows of the buckets used by persistence that were created after the forecast was made: 0 (in 0 scored rows).
+   C-5 traffic rows written at or after the cutoff for buckets before it: 0.
+       C-5 is 0: a re-run with the same cutoff is expected to give the same numbers.
+   C-6 targets forecast more than once (same location, direction, target time, horizon and method), all scored: 0 target(s), 0 row(s).
+
+7. Waiting time
+   wait_observations rows before the cutoff: 0. Accepted car labels from field timing or user reports: 0.
+   No waiting-time score: 0 accepted labels, 0 forecast rows with a waiting time.
+
+8. Target (or anchor) buckets that gave no level (also in excluded_buckets.csv)
+   TUAS/MY_TO_SG version 3 2026-11-24T18:45:00Z (2026-11-25 02:45 SGT): no_rows, 3 row(s)
+   TUAS/MY_TO_SG version 3 2026-11-24T22:25:00Z (2026-11-25 06:25 SGT): no_rows, 3 row(s)
+   TUAS/MY_TO_SG version 3 2026-11-25T05:25:00Z (2026-11-25 13:25 SGT): no_rows, 3 row(s)
+   TUAS/SG_TO_MY version 2 2026-11-24T16:00:00Z (2026-11-25 00:00 SGT): incomplete, 1 row(s)
+   TUAS/SG_TO_MY version 3 2026-11-24T22:25:00Z (2026-11-25 06:25 SGT): no_rows, 3 row(s)
+   TUAS/SG_TO_MY version 3 2026-11-24T23:00:00Z (2026-11-25 07:00 SGT): incomplete, 3 row(s)
+   TUAS/SG_TO_MY version 3 2026-11-25T05:25:00Z (2026-11-25 13:25 SGT): no_rows, 3 row(s)
+   WOODLANDS/MY_TO_SG version 3 2026-11-24T22:25:00Z (2026-11-25 06:25 SGT): no_rows, 3 row(s)
+   WOODLANDS/MY_TO_SG version 3 2026-11-25T05:25:00Z (2026-11-25 13:25 SGT): no_rows, 3 row(s)
+   WOODLANDS/SG_TO_MY version 3 2026-11-24T22:25:00Z (2026-11-25 06:25 SGT): no_rows, 3 row(s)
+   WOODLANDS/SG_TO_MY version 3 2026-11-24T23:00:00Z (2026-11-25 07:00 SGT): incomplete, 3 row(s)
+   WOODLANDS/SG_TO_MY version 3 2026-11-25T05:25:00Z (2026-11-25 13:25 SGT): no_rows, 3 row(s)
+
+9. Warnings
+   - The live sample is short (section 1 gives its length and the Singapore days it covers). The figures are noisy.
+   - Forecasts are made every 5 minutes, so their target windows overlap. The rows are not independent, and n overstates how much evidence there is.
+   - A short live sample may leave classes out of the macro mean, so the live macro-F1 is not directly comparable with the final-run macro-F1 (test block 10 to 22 November).
+   - camera_regions has no updated_at column: a region change during the live window cannot be seen in the table. Check C-1 per pair is the only check of it.
+   - The congestion score is a proxy from 0 to 100, never a waiting time.

@@ -1,0 +1,36 @@
+{
+  "written_utc": "2026-11-25T00:37:46Z",
+  "note": "process ids and creation times of this run; no environment is stored",
+  "entries": [
+    {
+      "role": "api_manual",
+      "kind": "wrapped",
+      "launcher_pid": 20252,
+      "launcher_created": 1795566827.8302865,
+      "started_utc": "2026-11-25T00:33:47Z",
+      "started_monotonic": 75185.0939412,
+      "max_seconds": 2400,
+      "command": [
+        "C:\\Users\\hadip\\FYP\\traffic_prediction_app\\.venv\\Scripts\\python.exe",
+        "-m",
+        "uvicorn",
+        "app.main:app",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8011"
+      ],
+      "stop_file": "C:\\Users\\hadip\\AppData\\Local\\Temp\\claude\\6752488434730f17\\02f0e6f1-4068-4ab9-9e92-2b959598ceff\\scratchpad\\phase10\\final\\runs\\manual_states\\logs\\api_manual.stop",
+      "pid_file": "C:\\Users\\hadip\\AppData\\Local\\Temp\\claude\\6752488434730f17\\02f0e6f1-4068-4ab9-9e92-2b959598ceff\\scratchpad\\phase10\\final\\runs\\manual_states\\logs\\api_manual.pid",
+      "log_file": "C:\\Users\\hadip\\AppData\\Local\\Temp\\claude\\6752488434730f17\\02f0e6f1-4068-4ab9-9e92-2b959598ceff\\scratchpad\\phase10\\final\\runs\\manual_states\\logs\\api_manual.log",
+      "state": "stopped",
+      "wrapper_pid": 22272,
+      "wrapper_created": 1795566827.9533117,
+      "child_pid": 22952,
+      "child_created": 1795566828.4021144,
+      "stopped_utc": "2026-11-25T00:37:46Z",
+      "how_stopped": "stopped on request with Ctrl+Break",
+      "exit_code": 3
+    }
+  ]
+}

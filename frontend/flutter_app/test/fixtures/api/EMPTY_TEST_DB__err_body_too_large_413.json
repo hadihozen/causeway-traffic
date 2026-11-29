@@ -1,0 +1,22 @@
+{
+  "label": "EMPTY_TEST_DB",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "auth": "none",
+    "body": "<20 kB password field>"
+  },
+  "status": 413,
+  "elapsed_ms_on_shared_cpu": 5,
+  "headers": {
+    "content-length": "94",
+    "content-type": "application/json"
+  },
+  "body": {
+    "error": {
+      "code": "payload_too_large",
+      "message": "The request body is too large.",
+      "details": []
+    }
+  }
+}

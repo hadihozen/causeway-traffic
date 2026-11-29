@@ -1,0 +1,9 @@
+# Release signing key file (Phase 12, contract A1). Template only: no values.
+# Copy to key.properties (ignored by Git), or point CAUSEWAY_KEY_PROPERTIES at a file outside the project. Never commit a password.
+# Write storeFile with forward slashes, for example C:/Users/<user>/upload-keystore.jks. A single backslash is an escape in this file.
+# A relative storeFile is read from the folder of the key file.
+# Without a usable key file, a release build fails on purpose. The debug key is never used for a release build.
+storeFile=
+storePassword=
+keyAlias=
+keyPassword=

@@ -1,0 +1,54 @@
+{
+  "label": "EMPTY_TEST_DB",
+  "note": "API started with ACCESS_TOKEN_EXPIRE_MINUTES=1; 65 s wait",
+  "steps": [
+    [
+      "guest",
+      201,
+      {
+        "access_token": "<redacted len=188>",
+        "token_type": "bearer",
+        "expires_in": 60,
+        "refresh_token": "<redacted len=43>"
+      }
+    ],
+    [
+      "planner_history_with_expired_access",
+      401,
+      {
+        "error": {
+          "code": "token_expired",
+          "message": "The access token has expired.",
+          "details": []
+        }
+      },
+      "Bearer"
+    ],
+    [
+      "refresh_after_expiry",
+      200,
+      {
+        "access_token": "<redacted len=188>",
+        "token_type": "bearer",
+        "expires_in": 60,
+        "refresh_token": "<redacted len=43>"
+      }
+    ],
+    [
+      "planner_history_with_new_access",
+      200,
+      {
+        "items": [],
+        "next_before_id": null
+      }
+    ],
+    [
+      "me_same_guest",
+      200,
+      {
+        "is_guest": true,
+        "same_id_as_before": null
+      }
+    ]
+  ]
+}

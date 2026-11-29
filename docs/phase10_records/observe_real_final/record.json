@@ -1,0 +1,354 @@
+{
+  "record_version": 1,
+  "run_name": "observe_real_final",
+  "mode": "observe",
+  "who": "Phase 10 fix-and-final-runs agent",
+  "app_env": "not read",
+  "database_mode": "not read",
+  "database": "causeway_traffic",
+  "started_utc": "2026-11-25T00:39:23Z",
+  "finished_utc": "2026-11-25T00:39:33Z",
+  "started_sgt": "2026-11-25T08:39:23+08:00",
+  "finished_sgt": "2026-11-25T08:39:33+08:00",
+  "options": {
+    "api_base": "http://127.0.0.1:8000",
+    "recent_means": "within the last 30 minutes",
+    "requests": "at most 4 GET requests; read-only SELECTs"
+  },
+  "honesty": [
+    "READ-ONLY OBSERVATION of the real system on 25 November 2026. No step was run by this record: each line says what was seen in the database or in the API at the time given. It is not one of the clean-start runs and it says nothing about forecast quality. Steps 12 to 14 were not run there."
+  ],
+  "preparation": [],
+  "steps": [
+    {
+      "step": 1,
+      "title": "Start PostgreSQL",
+      "what": "PostgreSQL looked at (not started)",
+      "commands": [
+        "docker ps",
+        "pg_isready",
+        "SELECT current_database()"
+      ],
+      "result": "seen_ok",
+      "note": "seen running; nothing started",
+      "evidence": [
+        "container status: Up 11 hours (healthy)",
+        "pg_isready exit code 0",
+        "SELECT current_database(): causeway_traffic at 2026-11-25T00:39:25.248764Z"
+      ],
+      "row_ids": {},
+      "started_utc": "2026-11-25T00:39:25Z",
+      "finished_utc": "2026-11-25T00:39:25Z",
+      "mode": "read-only",
+      "database": "causeway_traffic",
+      "who": "Phase 10 fix-and-final-runs agent"
+    },
+    {
+      "step": 2,
+      "title": "Start the FastAPI backend",
+      "what": "the health answer of the owner's API",
+      "commands": [
+        "GET /api/v1/health"
+      ],
+      "result": "seen_ok",
+      "note": "seen answering; it was never started or stopped by the helper",
+      "evidence": [
+        "GET /api/v1/health -> 200: database_mode real, demo_mode False, server_time 2026-11-25T00:39:25.495515Z"
+      ],
+      "row_ids": {},
+      "started_utc": "2026-11-25T00:39:25Z",
+      "finished_utc": "2026-11-25T00:39:25Z",
+      "mode": "read-only",
+      "database": "causeway_traffic",
+      "who": "Phase 10 fix-and-final-runs agent"
+    },
+    {
+      "step": 3,
+      "title": "Run the scheduled collectors",
+      "what": "the newest api_collection_logs row of each job",
+      "commands": [
+        "SELECT (read-only)"
+      ],
+      "result": "seen_ok",
+      "note": "the owner's collector, seen through its log rows",
+      "evidence": [
+        "backfill_images: newest log id 5668, status partial, started 2026-11-22T00:25:13.660428Z",
+        "backfill_weather: newest log id 3212, status success, started 2026-11-19T15:34:17.318015Z",
+        "collect_images: newest log id 8155, status success, started 2026-11-25T00:38:57.885863Z",
+        "sync_holidays: newest log id 7729, status success, started 2026-11-24T18:00:15.703519Z",
+        "sync_weather: newest log id 8149, status success, started 2026-11-25T00:32:57.880577Z"
+      ],
+      "row_ids": {},
+      "started_utc": "2026-11-25T00:39:26Z",
+      "finished_utc": "2026-11-25T00:39:26Z",
+      "mode": "read-only",
+      "database": "causeway_traffic",
+      "who": "Phase 10 fix-and-final-runs agent"
+    },
+    {
+      "step": 4,
+      "title": "Retrieve camera images",
+      "what": "traffic_images: newest row and the recent count",
+      "commands": [
+        "SELECT (read-only)"
+      ],
+      "result": "seen_ok",
+      "note": "",
+      "evidence": [
+        "newest traffic_images id 141200, captured 2026-11-25T00:36:15.000000Z; rows of the last 30 minutes: 36"
+      ],
+      "row_ids": {
+        "traffic_images": {
+          "last": "141200"
+        }
+      },
+      "started_utc": "2026-11-25T00:39:27Z",
+      "finished_utc": "2026-11-25T00:39:27Z",
+      "mode": "read-only",
+      "database": "causeway_traffic",
+      "who": "Phase 10 fix-and-final-runs agent"
+    },
+    {
+      "step": 5,
+      "title": "Retrieve weather and holiday data",
+      "what": "weather, holiday and school-holiday rows",
+      "commands": [
+        "SELECT (read-only)"
+      ],
+      "result": "seen_ok",
+      "note": "",
+      "evidence": [
+        "newest weather_records id 4535, valid 2026-11-25T00:30:00.000000Z; rows of the last 2 hours: 16",
+        "holiday_records 69 rows; school_holiday_periods 37 rows"
+      ],
+      "row_ids": {},
+      "started_utc": "2026-11-25T00:39:27Z",
+      "finished_utc": "2026-11-25T00:39:27Z",
+      "mode": "read-only",
+      "database": "causeway_traffic",
+      "who": "Phase 10 fix-and-final-runs agent"
+    },
+    {
+      "step": 6,
+      "title": "Process images through YOLO",
+      "what": "recent traffic_images by status",
+      "commands": [
+        "SELECT (read-only)"
+      ],
+      "result": "seen_ok",
+      "note": "",
+      "evidence": [
+        "frames of the last 30 minutes by status: processed 36"
+      ],
+      "row_ids": {},
+      "started_utc": "2026-11-25T00:39:28Z",
+      "finished_utc": "2026-11-25T00:39:28Z",
+      "mode": "read-only",
+      "database": "causeway_traffic",
+      "who": "Phase 10 fix-and-final-runs agent"
+    },
+    {
+      "step": 7,
+      "title": "Save traffic features",
+      "what": "recent traffic_records",
+      "commands": [
+        "SELECT (read-only)"
+      ],
+      "result": "seen_ok",
+      "note": "",
+      "evidence": [
+        "traffic_records of the last 30 minutes: ids 164287..164328 (42 rows), newest created 2026-11-25T00:37:00.669549Z"
+      ],
+      "row_ids": {
+        "traffic_records": {
+          "first": "164287",
+          "last": "164328",
+          "count": "42"
+        }
+      },
+      "started_utc": "2026-11-25T00:39:28Z",
+      "finished_utc": "2026-11-25T00:39:28Z",
+      "mode": "read-only",
+      "database": "causeway_traffic",
+      "who": "Phase 10 fix-and-final-runs agent"
+    },
+    {
+      "step": 8,
+      "title": "Retrieve historical data",
+      "what": "the look-back the forecast reads (last 2 hours)",
+      "commands": [
+        "SELECT (read-only)"
+      ],
+      "result": "seen_ok",
+      "note": "the history route is not called (it is not in the allowed list)",
+      "evidence": [
+        "24 of the 24 five-minute buckets the forecast reads hold rows"
+      ],
+      "row_ids": {},
+      "started_utc": "2026-11-25T00:39:29Z",
+      "finished_utc": "2026-11-25T00:39:29Z",
+      "mode": "read-only",
+      "database": "causeway_traffic",
+      "who": "Phase 10 fix-and-final-runs agent"
+    },
+    {
+      "step": 9,
+      "title": "Generate LSTM or baseline predictions",
+      "what": "the newest forecast cycle",
+      "commands": [
+        "SELECT (read-only)"
+      ],
+      "result": "seen_ok",
+      "note": "the serving model answered: random_forest/sept-nov-v1-r20261124t145947",
+      "evidence": [
+        "newest forecast cycle generated_at 2026-11-25T00:37:57.833393Z",
+        "paired_estimate by random_forest/sept-nov-v1-r20261124t145947: 16 rows, 0 with 'fallback' in the confidence basis",
+        "random_forest by random_forest/sept-nov-v1-r20261124t145947: 16 rows, 0 with 'fallback' in the confidence basis"
+      ],
+      "row_ids": {},
+      "started_utc": "2026-11-25T00:39:29Z",
+      "finished_utc": "2026-11-25T00:39:29Z",
+      "mode": "read-only",
+      "database": "causeway_traffic",
+      "who": "Phase 10 fix-and-final-runs agent"
+    },
+    {
+      "step": 10,
+      "title": "Save prediction results",
+      "what": "the rows of that cycle",
+      "commands": [
+        "SELECT (read-only)"
+      ],
+      "result": "seen_ok",
+      "note": "",
+      "evidence": [
+        "prediction_results of that cycle: ids 3457..3488 (32 rows)"
+      ],
+      "row_ids": {
+        "prediction_results": {
+          "first": 3457,
+          "last": 3488,
+          "count": 32,
+          "generated_at": "2026-11-25T00:37:57.833393Z"
+        }
+      },
+      "started_utc": "2026-11-25T00:39:29Z",
+      "finished_utc": "2026-11-25T00:39:29Z",
+      "mode": "read-only",
+      "database": "causeway_traffic",
+      "who": "Phase 10 fix-and-final-runs agent"
+    },
+    {
+      "step": 11,
+      "title": "Request results through FastAPI",
+      "what": "the three read-only answers of the owner's API",
+      "commands": [
+        "GET /api/v1/predictions/current",
+        "GET /api/v1/traffic/current",
+        "GET /api/v1/health/models"
+      ],
+      "result": "seen_ok",
+      "note": "",
+      "evidence": [
+        "GET /api/v1/predictions/current -> 200: statuses ok x8; generated_at 2026-11-25T00:37:57.833393Z",
+        "GET /api/v1/traffic/current -> 200: statuses no_camera x4, ok x4",
+        "GET /api/v1/health/models -> 200: status ok, serving_in_latest_cycle True, latest generated_at 2026-11-25T00:37:57.833393Z",
+        "generated_at is the cycle of step 9 or a newer one: yes"
+      ],
+      "row_ids": {},
+      "started_utc": "2026-11-25T00:39:30Z",
+      "finished_utc": "2026-11-25T00:39:30Z",
+      "mode": "read-only",
+      "database": "causeway_traffic",
+      "who": "Phase 10 fix-and-final-runs agent"
+    },
+    {
+      "step": 12,
+      "title": "Display results in Flutter",
+      "what": "nothing",
+      "commands": [],
+      "result": "not_applicable",
+      "note": "by design: the helper never drives the app against the real API; owner's step P10-O4",
+      "evidence": [],
+      "row_ids": {},
+      "started_utc": "2026-11-25T00:39:30Z",
+      "finished_utc": "2026-11-25T00:39:30Z",
+      "mode": "read-only",
+      "database": "causeway_traffic",
+      "who": "Phase 10 fix-and-final-runs agent"
+    },
+    {
+      "step": 13,
+      "title": "Submit a user waiting-time report",
+      "what": "nothing; this mode has no POST",
+      "commands": [],
+      "result": "not_applicable",
+      "note": "entry is closed (decision 9); no real report exists and none may be made",
+      "evidence": [],
+      "row_ids": {},
+      "started_utc": "2026-11-25T00:39:30Z",
+      "finished_utc": "2026-11-25T00:39:30Z",
+      "mode": "read-only",
+      "database": "causeway_traffic",
+      "who": "Phase 10 fix-and-final-runs agent"
+    },
+    {
+      "step": 14,
+      "title": "Verify the report is stored in PostgreSQL",
+      "what": "the count only",
+      "commands": [
+        "SELECT count(*) FROM wait_observations"
+      ],
+      "result": "not_applicable",
+      "note": "entry is closed (decision 9); no real report exists and none may be made",
+      "evidence": [
+        "wait_observations holds 0 rows"
+      ],
+      "row_ids": {},
+      "started_utc": "2026-11-25T00:39:30Z",
+      "finished_utc": "2026-11-25T00:39:30Z",
+      "mode": "read-only",
+      "database": "causeway_traffic",
+      "who": "Phase 10 fix-and-final-runs agent"
+    }
+  ],
+  "checks": [],
+  "processes": [],
+  "owner_system": {
+    "duplicate_queries_last_2_hours": {
+      "result": "seen_ok",
+      "a_runs_less_than_30_s_apart": 0,
+      "b_runs_that_overlap": 0,
+      "f_two_cycles_for_one_anchor": 0,
+      "collector_log_rows": 128,
+      "forecast_cycles": 24,
+      "sentence": "duplicate queries on the real database, last 2 hours (128 collector log rows and 24 forecast cycles in that time): (a) two runs of one job and source less than 30 s apart: 0; (b) two runs that overlap: 0; (f) two forecast cycles for one anchor: 0 -> seen_ok (information only; seen, not run)"
+    }
+  },
+  "external_requests": {},
+  "not_run": [
+    {
+      "what": "step 12 Display results in Flutter",
+      "result": "not_applicable",
+      "reason": "by design: the helper never drives the app against the real API; owner's step P10-O4"
+    },
+    {
+      "what": "step 13 Submit a user waiting-time report",
+      "result": "not_applicable",
+      "reason": "entry is closed (decision 9); no real report exists and none may be made"
+    },
+    {
+      "what": "step 14 Verify the report is stored in PostgreSQL",
+      "result": "not_applicable",
+      "reason": "entry is closed (decision 9); no real report exists and none may be made"
+    }
+  ],
+  "never_done": [],
+  "timings_note": "measured once, on a PC shared with the owner's collector, detector, forecast job and API",
+  "closing": [
+    "observed 11 of 14; steps 12, 13 and 14 were not run here",
+    "GET requests sent: /api/v1/health, /api/v1/predictions/current, /api/v1/traffic/current, /api/v1/health/models",
+    "duplicate queries on the real database, last 2 hours (128 collector log rows and 24 forecast cycles in that time): (a) two runs of one job and source less than 30 s apart: 0; (b) two runs that overlap: 0; (f) two forecast cycles for one anchor: 0 -> seen_ok (information only; seen, not run)"
+  ],
+  "exit_code": 0
+}

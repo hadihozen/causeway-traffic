@@ -1,0 +1,79 @@
+# backend/requirements.txt
+# Runtime packages of the API process (uvicorn app.main:app).
+#
+# Python:  3.13
+# Pinned:  2026-11-11 (latest stable releases on that date)
+# Status:  this set was assembled from package metadata. It has NOT been
+#          installed yet. The first real install in Phase 1 is the
+#          compatibility test. If pip reports a conflict, fix the pin
+#          here and record the change in docs/architecture.md section 4.
+#
+# Why exact pins (==): every install, on this PC and in Docker, gets the
+# same versions, so a result can be reproduced and defended later.
+#
+# This file must stay free of PyTorch and Ultralytics. The API only reads
+# precomputed results from the database, which keeps its image small.
+# Those packages are in requirements-ml.txt.
+#
+# Install (PowerShell, virtual environment active, from the project root):
+#     python -m pip install -r backend\requirements.txt
+
+# --- Web framework ---------------------------------------------------
+# Plain "fastapi", not "fastapi[standard]": the standard extra now also
+# installs httpx2, which this project does not use.
+fastapi==0.162.4
+uvicorn[standard]==0.54.0
+# Parses HTML form bodies. FastAPI needs it for the OAuth2 password form,
+# which is what the "Authorize" button in Swagger UI (/docs) submits.
+# UNPINNED on purpose: its version was not part of the verified research.
+# After the first install, read the installed version with
+# "python -m pip show python-multipart" and pin it here.
+python-multipart==0.0.33
+
+# --- Database --------------------------------------------------------
+# Synchronous sessions only, so the "asyncio" extra is not needed.
+sqlalchemy==2.1.8
+alembic==1.20.1
+# psycopg 3. The "binary" extra ships a prebuilt driver, so no C compiler
+# and no PostgreSQL client libraries are needed on Windows.
+psycopg[binary]==3.3.8
+
+# --- Validation and settings -----------------------------------------
+pydantic==2.14.3
+pydantic-settings==2.16.2
+
+# --- Security --------------------------------------------------------
+# PyJWT signs and checks access tokens (HS256).
+pyjwt==2.15.1
+# pwdlib hashes passwords with Argon2id. passlib is deliberately not
+# used: no release since October 2020, and the pwdlib README states that
+# it stops working from Python 3.13 (not tested here).
+pwdlib[argon2]==0.3.1
+
+# --- HTTP client and retries -----------------------------------------
+httpx==0.28.1
+tenacity==9.2.1
+
+# --- Scheduling ------------------------------------------------------
+# Version 3 on purpose. APScheduler 4 exists only as alpha releases.
+apscheduler==3.11.3
+
+# --- Time zones ------------------------------------------------------
+# The collector works in Singapore time (zoneinfo.ZoneInfo("Asia/Singapore")).
+# Windows has no time zone data of its own, so Python reads it from this
+# package. It was installed only because pandas and psycopg ask for it on
+# Windows; it is pinned here so that the worker does not depend on that,
+# and so that the Linux image of Phase 12 gets the same data.
+# Pinned on 15 November 2026 to the version that was already installed
+# (read with importlib.metadata; nothing was installed for this line).
+tzdata==2026.6
+
+# --- Holidays --------------------------------------------------------
+# Malaysian public holidays (Johor subdivision). Nager.Date has no
+# Malaysian data.
+holidays==0.108
+
+# --- Images and data -------------------------------------------------
+pillow==13.0.0
+numpy==2.5.4
+pandas==3.1.1

@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Label pool - labelling page</title>
+<style>
+  :root {
+    --bg: #f4f5f7;
+    --panel: #ffffff;
+    --text: #1d2330;
+    --muted: #5b6476;
+    --line: #d6dae2;
+    --accent: #1f6feb;
+    --ok: #1a7f37;
+    --warn: #9a6700;
+    --bad: #cf222e;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+    padding: 8px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+  header h1 { font-size: 16px; margin: 0; }
+  .mode { font-weight: 600; padding: 2px 8px; border-radius: 4px; background: #e7f0ff; }
+  .mode.relabel { background: #fff4d6; }
+  #progress { color: var(--muted); }
+  details#strata { font-size: 12px; }
+  details#strata table { border-collapse: collapse; margin-top: 4px; }
+  details#strata td, details#strata th { border: 1px solid var(--line); padding: 1px 6px; }
+  main { flex: 1; display: flex; min-height: 0; }
+  aside {
+    width: 270px;
+    background: var(--panel);
+    border-right: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  aside .filters { padding: 8px; display: flex; gap: 6px; flex-wrap: wrap; }
+  aside select { flex: 1; }
+  #frames { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1; }
+  #frames li {
+    padding: 5px 8px;
+    border-top: 1px solid var(--line);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  #frames li.current { background: #e7f0ff; }
+  #frames li.waiting { color: var(--muted); cursor: not-allowed; }
+  .badge { font-size: 11px; padding: 0 5px; border-radius: 3px; border: 1px solid var(--line); }
+  .badge.done { color: var(--ok); border-color: var(--ok); }
+  .badge.in_progress { color: var(--warn); border-color: var(--warn); }
+  .badge.frozen { color: var(--bad); border-color: var(--bad); }
+  section#work { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  #toolbar {
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+    padding: 6px 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  #toolbar .group { display: flex; gap: 4px; align-items: center; }
+  button {
+    font: inherit;
+    padding: 3px 9px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: #fff;
+    cursor: pointer;
+  }
+  button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button:disabled { opacity: 0.5; cursor: default; }
+  #stage { flex: 1; overflow: auto; position: relative; background: #222; }
+  #canvas { display: block; margin: 0 auto; cursor: crosshair; }
+  #message { padding: 4px 10px; min-height: 24px; }
+  #message.error { color: var(--bad); }
+  #message.ok { color: var(--ok); }
+  #banner { padding: 6px 10px; font-weight: 600; display: none; }
+  #banner.show { display: block; }
+  #banner.frozen { background: #ffebe9; color: var(--bad); }
+  #banner.relabel { background: #fff4d6; color: var(--warn); }
+  #help { font-size: 12px; color: var(--muted); padding: 4px 10px; border-top: 1px solid var(--line);
+          background: var(--panel); }
+  #queue button { min-width: 90px; }
+  .cls-2 { border-left: 6px solid #00c8ff; }
+  .cls-3 { border-left: 6px solid #ff9f1c; }
+  .cls-5 { border-left: 6px solid #2ec4b6; }
+  .cls-7 { border-left: 6px solid #e71d36; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Labelling page</h1>
+  <span id="mode" class="mode">label mode</span>
+  <span id="progress">loading...</span>
+  <details id="strata"><summary>progress per stratum</summary><div id="strataTable"></div></details>
+</header>
+<main>
+  <aside>
+    <div class="filters">
+      <select id="statusFilter" title="label status">
+        <option value="all">all frames</option>
+        <option value="todo">to do</option>
+        <option value="in_progress">in progress</option>
+        <option value="done">done</option>
+      </select>
+      <select id="cameraFilter" title="camera"><option value="">all cameras</option></select>
+    </div>
+    <ul id="frames"></ul>
+  </aside>
+  <section id="work">
+    <div id="banner"></div>
+    <div id="toolbar">
+      <div class="group" id="classes">
+        <span>class:</span>
+        <button data-class="2" class="cls-2">1 car</button>
+        <button data-class="3" class="cls-3">2 motorcycle</button>
+        <button data-class="5" class="cls-5">3 bus</button>
+        <button data-class="7" class="cls-7">4 truck</button>
+      </div>
+      <div class="group" id="queue"></div>
+      <div class="group" id="congestion">
+        <span>congestion:</span>
+        <button data-congestion="low">L low</button>
+        <button data-congestion="medium">M medium</button>
+        <button data-congestion="high">H high</button>
+      </div>
+      <div class="group" id="weather">
+        <span>weather:</span>
+        <button data-weather="rain">R rain</button>
+        <button data-weather="dry">Y dry</button>
+        <span id="poolWeather"></span>
+      </div>
+      <div class="group">
+        <button id="saveButton">S save</button>
+        <button id="doneButton">D done</button>
+        <button id="prevButton">P previous</button>
+        <button id="nextButton">N next</button>
+      </div>
+      <span id="frameInfo"></span>
+    </div>
+    <div id="message"></div>
+    <div id="stage"><canvas id="canvas" width="960" height="540"></canvas></div>
+    <div id="help">
+      Draw: press and drag. Select: click a box. Resize: drag a corner of the selected box.
+      Keys: 1 car, 2 motorcycle, 3 bus, 4 truck (also changes the selected box);
+      Delete or Backspace delete the box; Escape deselect; arrows move the box by one pixel
+      (Shift+arrows grow it); Ctrl+Z undo; Q, W, E queue of region 1, 2, 3
+      (unknown, yes, no); L, M, H congestion; R rain, Y dry; D done; N next; P previous;
+      S save now. Label every vehicle whose bottom-centre (the dot) lies in a region:
+      a green dot is inside, a red dot is outside. No detector result is ever shown here.
+    </div>
+  </section>
+</main>
+<script>
+"use strict";
+
+const CLASS_NAMES = {2: "car", 3: "motorcycle", 5: "bus", 7: "truck"};
+const CLASS_LETTERS = {2: "C", 3: "M", 5: "B", 7: "T"};
+const CLASS_COLOURS = {2: "#00c8ff", 3: "#ff9f1c", 5: "#2ec4b6", 7: "#e71d36"};
+const KEY_CLASSES = {"1": 2, "2": 3, "3": 5, "4": 7};
+const QUEUE_KEYS = ["q", "w", "e"];
+const MIN_BOX_PIXELS = 2;
+const HANDLE_PIXELS = 8;
+const AUTOSAVE_MS = 1000;
+
+const state = {
+  mode: "label",
+  frames: [],
+  index: -1,
+  frame: null,
+  image: null,
+  boxes: [],
+  queue: {},
+  congestion: null,
+  weather: null,
+  status: "in_progress",
+  currentClass: 2,
+  selected: -1,
+  undo: [],
+  dirty: false,
+  readOnly: false,
+  saveTimer: null,
+  scale: 1,
+  drag: null,
+};
+
+const canvas = document.getElementById("canvas");
+const context = canvas.getContext("2d");
+
+function api(path, options) {
+  return fetch("/api/" + path, options);
+}
+
+function showMessage(text, kind) {
+  const element = document.getElementById("message");
+  element.textContent = text;
+  element.className = kind || "";
+}
+
+async function readError(response) {
+  try {
+    const body = await response.json();
+    if (body && body.error) {
+      const details = (body.error.details || []).map(function (item) {
+        return (item.loc || []).join(".") + ": " + item.msg;
+      });
+      return body.error.message + (details.length ? " (" + details.join("; ") + ")" : "");
+    }
+  } catch (error) {
+    // not JSON
+  }
+  return "the request failed with status " + response.status;
+}
+
+// ---------------------------------------------------------------- lists
+async function loadProgress() {
+  const response = await api("progress");
+  if (!response.ok) { return; }
+  const body = await response.json();
+  let text = "done " + body.done + " / in progress " + body.in_progress +
+      " / pool frames " + body.pool_frames;
+  if (body.mode === "relabel") {
+    text += " | relabelled " + body.relabel_done + " of target " + body.relabel_target;
+  }
+  document.getElementById("progress").textContent = text;
+  const rows = body.by_stratum.map(function (item) {
+    return "<tr><td>" + escapeHtml(item.camera) + "</td><td>" + escapeHtml(item.daylight) +
+        "</td><td>" + escapeHtml(item.weather) + "</td><td>" +
+        escapeHtml(item.congestion_by_eye === null ? "-" : item.congestion_by_eye) +
+        "</td><td>" + item.done + "</td><td>" + item.in_progress + "</td></tr>";
+  });
+  document.getElementById("strataTable").innerHTML =
+      "<table><tr><th>camera</th><th>day/night</th><th>weather</th><th>congestion</th>" +
+      "<th>done</th><th>in progress</th></tr>" + rows.join("") + "</table>";
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, function (ch) {
+    return {"&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"}[ch];
+  });
+}
+
+async function loadFrames() {
+  const status = document.getElementById("statusFilter").value;
+  const camera = document.getElementById("cameraFilter").value;
+  let query = "frames?status=" + encodeURIComponent(status);
+  if (camera) { query += "&camera=" + encodeURIComponent(camera); }
+  const response = await api(query);
+  if (!response.ok) { showMessage(await readError(response), "error"); return; }
+  const body = await response.json();
+  state.mode = body.mode;
+  const modeElement = document.getElementById("mode");
+  modeElement.textContent = body.mode === "relabel" ? "relabel mode (blind second label)" : "label mode";
+  modeElement.className = "mode" + (body.mode === "relabel" ? " relabel" : "");
+  state.frames = body.frames;
+  fillCameraFilter(body.frames);
+  renderFrameList();
+}
+
+function fillCameraFilter(frames) {
+  const select = document.getElementById("cameraFilter");
+  const known = new Set(Array.from(select.options).map(function (option) { return option.value; }));
+  frames.forEach(function (frame) {
+    if (!known.has(frame.camera)) {
+      const option = document.createElement("option");
+      option.value = frame.camera;
+      option.textContent = "camera " + frame.camera;
+      select.appendChild(option);
+      known.add(frame.camera);
+    }
+  });
+}
+
+function renderFrameList() {
+  const list = document.getElementById("frames");
+  list.innerHTML = "";
+  state.frames.forEach(function (frame, index) {
+    const item = document.createElement("li");
+    const label = document.createElement("span");
+    label.textContent = frame.name + " (" + frame.daylight + ", " + frame.weather + ")";
+    item.appendChild(label);
+    const badge = document.createElement("span");
+    if (!frame.has_confirmed_region) {
+      badge.textContent = "waiting for a confirmed region";
+      badge.className = "badge";
+      item.className = "waiting";
+    } else if (frame.frozen && state.mode === "label") {
+      badge.textContent = "frozen";
+      badge.className = "badge frozen";
+    } else {
+      badge.textContent = frame.label_status;
+      badge.className = "badge " + frame.label_status;
+    }
+    item.appendChild(badge);
+    if (state.frame && state.frame.name === frame.name) { item.classList.add("current"); }
+    item.addEventListener("click", function () { openFrame(index); });
+    list.appendChild(item);
+  });
+}
+
+// ---------------------------------------------------------------- one frame
+async function openFrame(index) {
+  if (index < 0 || index >= state.frames.length) { return; }
+  const entry = state.frames[index];
+  if (!entry.has_confirmed_region) {
+    showMessage("camera " + entry.camera + " has no confirmed region yet: wait for the owner " +
+        "to confirm one (python -m app.cvtools.regions confirm).", "error");
+    return;
+  }
+  if (state.dirty && !state.readOnly) { await saveNow("in_progress"); }
+  const response = await api("frames/" + encodeURIComponent(entry.name));
+  if (!response.ok) { showMessage(await readError(response), "error"); return; }
+  const frame = await response.json();
+  const imageResponse = await api("frames/" + encodeURIComponent(entry.name) + "/image");
+  if (!imageResponse.ok) { showMessage(await readError(imageResponse), "error"); return; }
+  const blob = await imageResponse.blob();
+  const image = new Image();
+  const url = URL.createObjectURL(blob);
+  await new Promise(function (resolve, reject) {
+    image.onload = resolve;
+    image.onerror = reject;
+    image.src = url;
+  });
+  state.index = index;
+  state.frame = frame;
+  state.image = image;
+  state.selected = -1;
+  state.undo = [];
+  state.dirty = false;
+  state.readOnly = Boolean(frame.frozen) && state.mode === "label";
+  loadLabelIntoState(frame.label);
+  updateBanner(entry);
+  document.getElementById("frameInfo").textContent = frame.name + " | " + frame.captured_at +
+      " | " + frame.daylight;
+  document.getElementById("poolWeather").textContent = "(pool says: " + frame.weather + ")";
+  buildQueueButtons();
+  fitCanvas();
+  renderFrameList();
+  refreshButtons();
+  draw();
+  showMessage(state.readOnly ? "This frame is read-only." : "", "");
+}
+
+function updateBanner(entry) {
+  const banner = document.getElementById("banner");
+  if (state.readOnly) {
+    banner.textContent = "This frame belongs to a frozen evaluation set; its label cannot change.";
+    banner.className = "show frozen";
+  } else if (state.mode === "relabel") {
+    banner.textContent = "Relabel mode: draw this frame again from nothing. The first label is " +
+        "not shown on purpose.";
+    banner.className = "show relabel";
+  } else {
+    banner.textContent = "";
+    banner.className = "";
+  }
+}
+
+function loadLabelIntoState(label) {
+  const width = state.frame.width;
+  const height = state.frame.height;
+  state.boxes = [];
+  state.queue = {};
+  state.frame.regions.forEach(function (region) { state.queue[region.key] = null; });
+  state.congestion = null;
+  state.weather = null;
+  state.status = "in_progress";
+  if (!label) { return; }
+  label.boxes.forEach(function (box) {
+    state.boxes.push({c: box.c, x1: box.b[0] * width, y1: box.b[1] * height,
+                      x2: box.b[2] * width, y2: box.b[3] * height});
+  });
+  (label.regions || []).forEach(function (region) {
+    if (region.key in state.queue) { state.queue[region.key] = region.queue_reaches_upstream_edge; }
+  });
+  state.congestion = label.congestion_by_eye;
+  state.weather = label.weather_by_eye;
+  state.status = label.status;
+}
+
+function buildQueueButtons() {
+  const group = document.getElementById("queue");
+  group.innerHTML = "<span>queue reaches the upstream end:</span>";
+  state.frame.regions.forEach(function (region, index) {
+    const button = document.createElement("button");
+    button.dataset.key = region.key;
+    button.title = region.key;
+    button.addEventListener("click", function () { cycleQueue(index); });
+    group.appendChild(button);
+  });
+}
+
+function queueText(value) {
+  if (value === true) { return "yes"; }
+  if (value === false) { return "no"; }
+  return "unknown";
+}
+
+function refreshButtons() {
+  document.querySelectorAll("#classes button").forEach(function (button) {
+    button.classList.toggle("on", Number(button.dataset.class) === state.currentClass);
+  });
+  document.querySelectorAll("#congestion button").forEach(function (button) {
+    button.classList.toggle("on", button.dataset.congestion === state.congestion);
+  });
+  document.querySelectorAll("#weather button").forEach(function (button) {
+    button.classList.toggle("on", button.dataset.weather === state.weather);
+  });
+  if (state.frame) {
+    document.querySelectorAll("#queue button").forEach(function (button, index) {
+      const key = button.dataset.key;
+      const letter = QUEUE_KEYS[index] ? QUEUE_KEYS[index].toUpperCase() + " " : "";
+      button.textContent = letter + state.frame.regions[index].name + ": " + queueText(state.queue[key]);
+      button.classList.toggle("on", state.queue[key] === true);
+    });
+  }
+  document.getElementById("doneButton").classList.toggle("on", state.status === "done");
+  const disabled = state.readOnly || !state.frame;
+  document.querySelectorAll("#toolbar button").forEach(function (button) {
+    if (button.id === "prevButton" || button.id === "nextButton") { return; }
+    button.disabled = disabled;
+  });
+}
+
+// ---------------------------------------------------------------- drawing
+function fitCanvas() {
+  if (!state.image) { return; }
+  const stage = document.getElementById("stage");
+  const available = Math.max(200, stage.clientWidth - 4);
+  state.scale = Math.min(1, available / state.frame.width);
+  canvas.width = Math.round(state.frame.width * state.scale);
+  canvas.height = Math.round(state.frame.height * state.scale);
+}
+
+function insideAnyRegion(x, y) {
+  const width = state.frame.width;
+  const height = state.frame.height;
+  return state.frame.regions.some(function (region) {
+    return pointInPolygon(x, y, region.polygon.map(function (point) {
+      return [point[0] * width, point[1] * height];
+    }));
+  });
+}
+
+function pointInPolygon(x, y, points) {
+  let inside = false;
+  for (let i = 0, j = points.length - 1; i < points.length; j = i++) {
+    const xi = points[i][0], yi = points[i][1], xj = points[j][0], yj = points[j][1];
+    if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) {
+      inside = !inside;
+    }
+  }
+  return inside;
+}
+
+function draw() {
+  context.clearRect(0, 0, canvas.width, canvas.height);
+  if (!state.image) { return; }
+  const s = state.scale;
+  context.drawImage(state.image, 0, 0, canvas.width, canvas.height);
+  const width = state.frame.width;
+  const height = state.frame.height;
+  state.frame.regions.forEach(function (region) {
+    context.beginPath();
+    region.polygon.forEach(function (point, index) {
+      const x = point[0] * width * s;
+      const y = point[1] * height * s;
+      if (index === 0) { context.moveTo(x, y); } else { context.lineTo(x, y); }
+    });
+    context.closePath();
+    context.lineWidth = 2;
+    context.strokeStyle = "#ffff00";
+    context.stroke();
+    const a0 = region.lane_axis[0];
+    const a1 = region.lane_axis[1];
+    dot(a0[0] * width * s, a0[1] * height * s, 6, "#00dc00");
+    dot(a1[0] * width * s, a1[1] * height * s, 6, "#e60000");
+    context.fillStyle = "#ffffff";
+    context.font = "12px sans-serif";
+    context.fillText(region.name, region.polygon[0][0] * width * s + 4,
+        region.polygon[0][1] * height * s - 4);
+  });
+  state.boxes.forEach(function (box, index) {
+    const colour = CLASS_COLOURS[box.c];
+    context.lineWidth = index === state.selected ? 3 : 2;
+    context.strokeStyle = colour;
+    context.strokeRect(box.x1 * s, box.y1 * s, (box.x2 - box.x1) * s, (box.y2 - box.y1) * s);
+    context.fillStyle = colour;
+    context.font = "bold 12px sans-serif";
+    context.fillText(CLASS_LETTERS[box.c], box.x1 * s + 2, box.y1 * s + 12);
+    const bx = (box.x1 + box.x2) / 2;
+    const by = box.y2;
+    dot(bx * s, by * s, 4, insideAnyRegion(bx, by) ? "#00ff40" : "#ff2020");
+    if (index === state.selected) {
+      corners(box).forEach(function (corner) {
+        context.fillStyle = "#ffffff";
+        context.fillRect(corner[0] * s - 4, corner[1] * s - 4, 8, 8);
+      });
+    }
+  });
+  if (state.drag && state.drag.kind === "draw" && state.drag.current) {
+    const r = normalise(state.drag.start, state.drag.current);
+    context.setLineDash([5, 4]);
+    context.strokeStyle = CLASS_COLOURS[state.currentClass];
+    context.lineWidth = 2;
+    context.strokeRect(r.x1 * s, r.y1 * s, (r.x2 - r.x1) * s, (r.y2 - r.y1) * s);
+    context.setLineDash([]);
+  }
+}
+
+function dot(x, y, radius, colour) {
+  context.beginPath();
+  context.arc(x, y, radius, 0, Math.PI * 2);
+  context.fillStyle = colour;
+  context.fill();
+  context.lineWidth = 1;
+  context.strokeStyle = "#000000";
+  context.stroke();
+}
+
+function corners(box) {
+  return [[box.x1, box.y1], [box.x2, box.y1], [box.x1, box.y2], [box.x2, box.y2]];
+}
+
+function normalise(a, b) {
+  return {x1: Math.min(a[0], b[0]), y1: Math.min(a[1], b[1]),
+          x2: Math.max(a[0], b[0]), y2: Math.max(a[1], b[1])};
+}
+
+function clampBox(box) {
+  const width = state.frame.width;
+  const height = state.frame.height;
+  box.x1 = Math.max(0, Math.min(width, box.x1));
+  box.x2 = Math.max(0, Math.min(width, box.x2));
+  box.y1 = Math.max(0, Math.min(height, box.y1));
+  box.y2 = Math.max(0, Math.min(height, box.y2));
+  return box;
+}
+
+// ---------------------------------------------------------------- editing
+function snapshot() {
+  return JSON.stringify({boxes: state.boxes, queue: state.queue, congestion: state.congestion,
+                         weather: state.weather, status: state.status});
+}
+
+function beforeChange() {
+  state.undo.push(snapshot());
+  if (state.undo.length > 200) { state.undo.shift(); }
+}
+
+function changed() {
+  state.dirty = true;
+  state.status = "in_progress";
+  refreshButtons();
+  draw();
+  if (state.saveTimer) { clearTimeout(state.saveTimer); }
+  state.saveTimer = setTimeout(function () { saveNow("in_progress"); }, AUTOSAVE_MS);
+}
+
+function undo() {
+  if (!state.undo.length || state.readOnly) { return; }
+  const previous = JSON.parse(state.undo.pop());
+  state.boxes = previous.boxes;
+  state.queue = previous.queue;
+  state.congestion = previous.congestion;
+  state.weather = previous.weather;
+  state.selected = -1;
+  changed();
+}
+
+function imagePoint(event) {
+  const rect = canvas.getBoundingClientRect();
+  return [(event.clientX - rect.left) / state.scale, (event.clientY - rect.top) / state.scale];
+}
+
+function handleAt(point) {
+  if (state.selected < 0) { return -1; }
+  const box = state.boxes[state.selected];
+  const tolerance = HANDLE_PIXELS / state.scale;
+  const list = corners(box);
+  for (let i = 0; i < list.length; i++) {
+    if (Math.abs(list[i][0] - point[0]) <= tolerance && Math.abs(list[i][1] - point[1]) <= tolerance) {
+      return i;
+    }
+  }
+  return -1;
+}
+
+function boxAt(point) {
+  let best = -1;
+  let bestArea = Infinity;
+  state.boxes.forEach(function (box, index) {
+    if (point[0] >= box.x1 && point[0] <= box.x2 && point[1] >= box.y1 && point[1] <= box.y2) {
+      const area = (box.x2 - box.x1) * (box.y2 - box.y1);
+      if (area < bestArea) { best = index; bestArea = area; }
+    }
+  });
+  return best;
+}
+
+canvas.addEventListener("mousedown", function (event) {
+  if (!state.frame || state.readOnly || event.button !== 0) { return; }
+  const point = imagePoint(event);
+  const handle = handleAt(point);
+  if (handle >= 0) {
+    beforeChange();
+    state.drag = {kind: "resize", handle: handle, start: point};
+  } else {
+    state.drag = {kind: "pending", start: point, screen: [event.clientX, event.clientY]};
+  }
+});
+
+window.addEventListener("mousemove", function (event) {
+  if (!state.drag) { return; }
+  const point = imagePoint(event);
+  if (state.drag.kind === "pending") {
+    const dx = event.clientX - state.drag.screen[0];
+    const dy = event.clientY - state.drag.screen[1];
+    if (Math.abs(dx) + Math.abs(dy) > 3) { state.drag.kind = "draw"; }
+  }
+  if (state.drag.kind === "draw") {
+    state.drag.current = point;
+    draw();
+  } else if (state.drag.kind === "resize") {
+    const box = state.boxes[state.selected];
+    const handle = state.drag.handle;
+    if (handle === 0 || handle === 2) { box.x1 = point[0]; } else { box.x2 = point[0]; }
+    if (handle === 0 || handle === 1) { box.y1 = point[1]; } else { box.y2 = point[1]; }
+    draw();
+  }
+});
+
+window.addEventListener("mouseup", function (event) {
+  if (!state.drag) { return; }
+  const drag = state.drag;
+  state.drag = null;
+  if (drag.kind === "pending") {
+    state.selected = boxAt(drag.start);
+    draw();
+    return;
+  }
+  if (drag.kind === "draw" && drag.current) {
+    const box = clampBox(normalise(drag.start, drag.current));
+    if (box.x2 - box.x1 >= MIN_BOX_PIXELS && box.y2 - box.y1 >= MIN_BOX_PIXELS) {
+      beforeChange();
+      box.c = state.currentClass;
+      state.boxes.push(box);
+      state.selected = state.boxes.length - 1;
+      changed();
+    } else {
+      draw();
+    }
+    return;
+  }
+  if (drag.kind === "resize") {
+    const box = state.boxes[state.selected];
+    const fixed = clampBox(normalise([box.x1, box.y1], [box.x2, box.y2]));
+    box.x1 = fixed.x1; box.y1 = fixed.y1; box.x2 = fixed.x2; box.y2 = fixed.y2;
+    if (box.x2 - box.x1 < MIN_BOX_PIXELS || box.y2 - box.y1 < MIN_BOX_PIXELS) {
+      undo();
+      return;
+    }
+    changed();
+  }
+});
+
+function setClass(classId) {
+  state.currentClass = classId;
+  if (state.selected >= 0 && !state.readOnly && state.boxes[state.selected].c !== classId) {
+    beforeChange();
+    state.boxes[state.selected].c = classId;
+    changed();
+  }
+  refreshButtons();
+  draw();
+}
+
+function cycleQueue(index) {
+  if (!state.frame || state.readOnly) { return; }
+  const region = state.frame.regions[index];
+  if (!region) { return; }
+  const value = state.queue[region.key];
+  beforeChange();
+  state.queue[region.key] = value === null || value === undefined ? true : (value === true ? false : null);
+  changed();
+}
+
+function setCongestion(value) {
+  if (!state.frame || state.readOnly) { return; }
+  beforeChange();
+  state.congestion = value;
+  changed();
+}
+
+function setWeather(value) {
+  if (!state.frame || state.readOnly) { return; }
+  beforeChange();
+  state.weather = value;
+  changed();
+}
+
+function moveSelected(dx, dy, grow) {
+  if (state.selected < 0 || state.readOnly) { return; }
+  beforeChange();
+  const box = state.boxes[state.selected];
+  if (grow) {
+    if (dx < 0) { box.x1 += dx; } else { box.x2 += dx; }
+    if (dy < 0) { box.y1 += dy; } else { box.y2 += dy; }
+  } else {
+    box.x1 += dx; box.x2 += dx; box.y1 += dy; box.y2 += dy;
+  }
+  clampBox(box);
+  changed();
+}
+
+// ---------------------------------------------------------------- saving
+function labelBody(status) {
+  const width = state.frame.width;
+  const height = state.frame.height;
+  function round6(value) { return Math.round(value * 1e6) / 1e6; }
+  return {
+    boxes: state.boxes.map(function (box) {
+      return {c: box.c, b: [round6(box.x1 / width), round6(box.y1 / height),
+                            round6(box.x2 / width), round6(box.y2 / height)]};
+    }),
+    queue_reaches_upstream_edge: state.queue,
+    congestion_by_eye: state.congestion,
+    weather_by_eye: state.weather,
+    status: status,
+  };
+}
+
+async function saveNow(status) {
+  if (!state.frame || state.readOnly) { return false; }
+  if (state.saveTimer) { clearTimeout(state.saveTimer); state.saveTimer = null; }
+  const name = state.frame.name;
+  const response = await api("labels/" + encodeURIComponent(name), {
+    method: "PUT",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(labelBody(status)),
+  });
+  if (!response.ok) {
+    showMessage("not saved: " + await readError(response), "error");
+    return false;
+  }
+  const saved = await response.json();
+  if (state.frame && state.frame.name === name) {
+    state.status = saved.status;
+    state.dirty = false;
+    refreshButtons();
+  }
+  const entry = state.frames.find(function (item) { return item.name === name; });
+  if (entry) { entry.label_status = saved.status; }
+  renderFrameList();
+  showMessage("saved " + name + " (" + saved.status + ") at " + saved.saved_at, "ok");
+  loadProgress();
+  return true;
+}
+
+async function markDone() {
+  if (!state.frame || state.readOnly) { return; }
+  await saveNow("done");
+}
+
+async function step(offset) {
+  let index = state.index;
+  for (let tries = 0; tries < state.frames.length; tries++) {
+    index += offset;
+    if (index < 0 || index >= state.frames.length) { return; }
+    if (state.frames[index].has_confirmed_region) { await openFrame(index); return; }
+  }
+}
+
+// ---------------------------------------------------------------- keyboard
+window.addEventListener("keydown", function (event) {
+  if (event.target && (event.target.tagName === "SELECT" || event.target.tagName === "INPUT")) { return; }
+  const key = event.key;
+  const lower = key.length === 1 ? key.toLowerCase() : key;
+  if ((event.ctrlKey || event.metaKey) && lower === "z") { event.preventDefault(); undo(); return; }
+  if (event.ctrlKey || event.metaKey || event.altKey) { return; }
+  if (key in KEY_CLASSES) { setClass(KEY_CLASSES[key]); return; }
+  if (key === "Delete" || key === "Backspace") {
+    if (state.selected >= 0 && !state.readOnly) {
+      event.preventDefault();
+      beforeChange();
+      state.boxes.splice(state.selected, 1);
+      state.selected = -1;
+      changed();
+    }
+    return;
+  }
+  if (key === "Escape") { state.selected = -1; draw(); return; }
+  const arrows = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]};
+  if (key in arrows) {
+    if (state.selected >= 0) {
+      event.preventDefault();
+      moveSelected(arrows[key][0], arrows[key][1], event.shiftKey);
+    }
+    return;
+  }
+  const queueIndex = QUEUE_KEYS.indexOf(lower);
+  if (queueIndex >= 0) { cycleQueue(queueIndex); return; }
+  if (lower === "l") { setCongestion("low"); return; }
+  if (lower === "m") { setCongestion("medium"); return; }
+  if (lower === "h") { setCongestion("high"); return; }
+  if (lower === "r") { setWeather("rain"); return; }
+  if (lower === "y") { setWeather("dry"); return; }
+  if (lower === "d") { markDone(); return; }
+  if (lower === "n") { step(1); return; }
+  if (lower === "p") { step(-1); return; }
+  if (lower === "s") { saveNow(state.status === "done" && !state.dirty ? "done" : "in_progress"); }
+});
+
+// ---------------------------------------------------------------- buttons
+document.querySelectorAll("#classes button").forEach(function (button) {
+  button.addEventListener("click", function () { setClass(Number(button.dataset.class)); });
+});
+document.querySelectorAll("#congestion button").forEach(function (button) {
+  button.addEventListener("click", function () { setCongestion(button.dataset.congestion); });
+});
+document.querySelectorAll("#weather button").forEach(function (button) {
+  button.addEventListener("click", function () { setWeather(button.dataset.weather); });
+});
+document.getElementById("saveButton").addEventListener("click", function () {
+  saveNow(state.status === "done" && !state.dirty ? "done" : "in_progress");
+});
+document.getElementById("doneButton").addEventListener("click", markDone);
+document.getElementById("nextButton").addEventListener("click", function () { step(1); });
+document.getElementById("prevButton").addEventListener("click", function () { step(-1); });
+document.getElementById("statusFilter").addEventListener("change", loadFrames);
+document.getElementById("cameraFilter").addEventListener("change", loadFrames);
+window.addEventListener("resize", function () { fitCanvas(); draw(); });
+window.addEventListener("beforeunload", function (event) {
+  if (state.dirty && !state.readOnly) { event.preventDefault(); }
+});
+
+refreshButtons();
+loadFrames();
+loadProgress();
+</script>
+</body>
+</html>

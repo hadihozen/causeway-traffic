@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Release builds only (Phase 12, contract A1): no plain HTTP. The
+         INTERNET permission comes from the main manifest. -->
+    <application android:networkSecurityConfig="@xml/network_security_config"/>
+</manifest>

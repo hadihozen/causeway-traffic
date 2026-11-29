@@ -1,0 +1,45 @@
+INFO:     Started server process [10476]
+INFO:     Waiting for application startup.
+2026-11-25 00:27:01,568 INFO app.main API starting: app_env=test database_mode=test database=causeway_traffic_test
+2026-11-25 00:27:02,232 INFO app.main database-mode guard passed: connected to 'causeway_traffic_test' in mode 'test'
+2026-11-25 00:27:02,266 INFO app.main deleted 0 expired refresh token(s) at start-up
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8011 (Press CTRL+C to quit)
+2026-11-25 00:27:02,484 INFO app.main GET /api/v1/health -> 200 (12 ms)
+INFO:     127.0.0.1:63575 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-11-25 00:27:02,490 INFO app.main GET /api/v1/health -> 200 (3 ms)
+INFO:     127.0.0.1:63575 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-11-25 00:27:02,504 INFO app.main GET /api/v1/health/database -> 200 (12 ms)
+INFO:     127.0.0.1:63575 - "GET /api/v1/health/database HTTP/1.1" 200 OK
+2026-11-25 00:27:05,232 INFO app.main GET /api/v1/predictions/current -> 200 (464 ms)
+INFO:     127.0.0.1:63575 - "GET /api/v1/predictions/current HTTP/1.1" 200 OK
+2026-11-25 00:27:05,420 INFO app.main GET /api/v1/traffic/current -> 200 (183 ms)
+INFO:     127.0.0.1:63575 - "GET /api/v1/traffic/current HTTP/1.1" 200 OK
+2026-11-25 00:27:05,821 INFO app.main GET /api/v1/health -> 200 (3 ms)
+INFO:     127.0.0.1:63575 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-11-25 00:27:05,863 INFO app.services.auth guest created user_id=c7429765-0fd2-4499-a3f2-1f879600634f family_id=cf5fb16b-f02e-4c47-9002-4e965f9d9451
+2026-11-25 00:27:05,864 INFO app.main POST /api/v1/auth/guest -> 201 (41 ms)
+INFO:     127.0.0.1:63575 - "POST /api/v1/auth/guest HTTP/1.1" 201 Created
+2026-11-25 00:27:05,897 INFO app.main POST /api/v1/observations -> 403 (30 ms)
+INFO:     127.0.0.1:63575 - "POST /api/v1/observations HTTP/1.1" 403 Forbidden
+2026-11-25 00:30:01,980 INFO app.services.auth guest created user_id=f1041909-0098-4bda-91a1-8e7b2277e74d family_id=7febbed9-2b19-49af-8143-67e3cff5e75e
+2026-11-25 00:30:01,983 INFO app.main POST /api/v1/auth/guest -> 201 (38 ms)
+INFO:     127.0.0.1:57014 - "POST /api/v1/auth/guest HTTP/1.1" 201 Created
+2026-11-25 00:30:02,308 INFO app.main GET /api/v1/auth/me -> 200 (19 ms)
+INFO:     127.0.0.1:57014 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+2026-11-25 00:30:03,545 INFO app.main GET /api/v1/users/preferences -> 200 (30 ms)
+INFO:     127.0.0.1:57014 - "GET /api/v1/users/preferences HTTP/1.1" 200 OK
+2026-11-25 00:30:03,702 INFO app.main GET /api/v1/traffic/current -> 200 (78 ms)
+INFO:     127.0.0.1:57014 - "GET /api/v1/traffic/current HTTP/1.1" 200 OK
+2026-11-25 00:30:03,806 INFO app.main GET /api/v1/predictions/current -> 200 (148 ms)
+INFO:     127.0.0.1:57015 - "GET /api/v1/predictions/current HTTP/1.1" 200 OK
+2026-11-25 00:30:04,053 INFO app.main GET /api/v1/users/notification-settings -> 200 (25 ms)
+INFO:     127.0.0.1:57014 - "GET /api/v1/users/notification-settings HTTP/1.1" 200 OK
+2026-11-25 00:30:09,313 INFO app.main GET /api/v1/health -> 200 (4 ms)
+INFO:     127.0.0.1:57017 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-11-25 00:30:21,680 INFO app.main POST /api/v1/observations -> 403 (20 ms)
+INFO:     127.0.0.1:61896 - "POST /api/v1/observations HTTP/1.1" 403 Forbidden
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [10476]

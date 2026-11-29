@@ -1,0 +1,15 @@
+Training run of dataset sept_nov_v1 (real mode)
+Modelled pairs: WOODLANDS/SG_TO_MY, WOODLANDS/MY_TO_SG, TUAS/SG_TO_MY, TUAS/MY_TO_SG
+Windows: train 54072, validation 13730, calibration 9177 (the test block was not used: its rows are checked for format and then dropped)
+Waiting-time models: none (the label policy of ml_plan 5 passed for no pair)
+Random Forest: max_depth 24, min_samples_leaf 5
+LSTM: hidden size 32, best epoch 8 of 13
+Training seconds: historical_average 2.1, random_forest 81.6, lstm 177.1 (measured on the development PC with the CPU shared with the collector)
+Validation deciding metric (validation block: it selects the LSTM size and epoch only; not a test result):
+  persistence: 0.3875
+  historical_average: 0.3403
+  random_forest: 0.4705
+  lstm: 0.4474
+Report folder: ml/evaluation/results/sept_nov_v1/training_sept-nov-v1-r20261124t145947
+Version: sept-nov-v1-r20261124t145947
+Next: python ml\evaluation\final_run.py --dataset sept_nov_v1 --version sept-nov-v1-r20261124t145947 (run ONCE)

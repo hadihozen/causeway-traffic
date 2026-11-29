@@ -1,0 +1,293 @@
+{
+  "format": "detector_benchmark_v1",
+  "first_line": "Measurements of this PC with the settings below. Not a result for any other PC.",
+  "created_at": "2026-11-25T15:40:12.616242+00:00",
+  "environment": {
+    "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "logical_cpus": 16,
+    "physical_cores": 12,
+    "ram_bytes": 16852705280,
+    "power": {
+      "plugged_in": true,
+      "percent": 100.0
+    },
+    "power_source": "mains",
+    "power_scheme": "6b9a95cc-9168-4be7-90d9-0972d22f3fd5 (Acer)",
+    "python": "3.13.17",
+    "libraries": {
+      "torch": "2.14.1+cpu",
+      "ultralytics": "8.4.210",
+      "opencv-python": "5.0.0.93",
+      "numpy": "2.5.4"
+    },
+    "threads": 12,
+    "collector_running": "yes",
+    "worker_detection": "unknown",
+    "device": "cpu",
+    "threads_tested": [
+      12
+    ]
+  },
+  "weights": {
+    "yolov10n": {
+      "file": "pretrained/yolov10n.pt",
+      "sha256": "11287ed0735678e7ba1ac2a9b3098c049155b3fde123992e724c1264bcc16b6f",
+      "bytes": 5860383
+    }
+  },
+  "frames": [
+    {
+      "name": "2701_20261122_00.jpg",
+      "camera": "2701",
+      "regions": 1
+    },
+    {
+      "name": "2702_20261122_00.jpg",
+      "camera": "2702",
+      "regions": 2
+    },
+    {
+      "name": "2704_20261122_00.jpg",
+      "camera": "2704",
+      "regions": 1
+    },
+    {
+      "name": "4703_20261122_00.jpg",
+      "camera": "4703",
+      "regions": 1
+    },
+    {
+      "name": "4712_20261122_00.jpg",
+      "camera": "4712",
+      "regions": 1
+    },
+    {
+      "name": "4713_20261122_00.jpg",
+      "camera": "4713",
+      "regions": 1
+    },
+    {
+      "name": "2701_20261121_23.jpg",
+      "camera": "2701",
+      "regions": 1
+    },
+    {
+      "name": "2702_20261121_23.jpg",
+      "camera": "2702",
+      "regions": 2
+    },
+    {
+      "name": "2704_20261121_23.jpg",
+      "camera": "2704",
+      "regions": 1
+    },
+    {
+      "name": "4703_20261121_23.jpg",
+      "camera": "4703",
+      "regions": 1
+    },
+    {
+      "name": "4712_20261121_23.jpg",
+      "camera": "4712",
+      "regions": 1
+    },
+    {
+      "name": "4713_20261121_23.jpg",
+      "camera": "4713",
+      "regions": 1
+    },
+    {
+      "name": "2701_20261121_22.jpg",
+      "camera": "2701",
+      "regions": 1
+    },
+    {
+      "name": "2702_20261121_22.jpg",
+      "camera": "2702",
+      "regions": 2
+    },
+    {
+      "name": "2704_20261121_22.jpg",
+      "camera": "2704",
+      "regions": 1
+    },
+    {
+      "name": "4703_20261121_22.jpg",
+      "camera": "4703",
+      "regions": 1
+    },
+    {
+      "name": "4712_20261121_22.jpg",
+      "camera": "4712",
+      "regions": 1
+    },
+    {
+      "name": "4713_20261121_22.jpg",
+      "camera": "4713",
+      "regions": 1
+    },
+    {
+      "name": "2701_20261121_21.jpg",
+      "camera": "2701",
+      "regions": 1
+    },
+    {
+      "name": "2702_20261121_21.jpg",
+      "camera": "2702",
+      "regions": 2
+    },
+    {
+      "name": "2704_20261121_21.jpg",
+      "camera": "2704",
+      "regions": 1
+    },
+    {
+      "name": "4703_20261121_21.jpg",
+      "camera": "4703",
+      "regions": 1
+    },
+    {
+      "name": "4712_20261121_21.jpg",
+      "camera": "4712",
+      "regions": 1
+    },
+    {
+      "name": "4713_20261121_21.jpg",
+      "camera": "4713",
+      "regions": 1
+    },
+    {
+      "name": "2701_20261121_20.jpg",
+      "camera": "2701",
+      "regions": 1
+    },
+    {
+      "name": "2702_20261121_20.jpg",
+      "camera": "2702",
+      "regions": 2
+    },
+    {
+      "name": "2704_20261121_20.jpg",
+      "camera": "2704",
+      "regions": 1
+    },
+    {
+      "name": "4703_20261121_20.jpg",
+      "camera": "4703",
+      "regions": 1
+    },
+    {
+      "name": "4712_20261121_20.jpg",
+      "camera": "4712",
+      "regions": 1
+    },
+    {
+      "name": "4713_20261121_20.jpg",
+      "camera": "4713",
+      "regions": 1
+    },
+    {
+      "name": "2701_20261121_19.jpg",
+      "camera": "2701",
+      "regions": 1
+    },
+    {
+      "name": "2702_20261121_19.jpg",
+      "camera": "2702",
+      "regions": 2
+    },
+    {
+      "name": "2704_20261121_19.jpg",
+      "camera": "2704",
+      "regions": 1
+    },
+    {
+      "name": "4703_20261121_19.jpg",
+      "camera": "4703",
+      "regions": 1
+    },
+    {
+      "name": "4712_20261121_19.jpg",
+      "camera": "4712",
+      "regions": 1
+    },
+    {
+      "name": "4713_20261121_19.jpg",
+      "camera": "4713",
+      "regions": 1
+    }
+  ],
+  "region_file": "given",
+  "method": {
+    "warm_up_runs": 10,
+    "timed_runs": 100,
+    "timer": "time.perf_counter",
+    "p95_method": "numpy.percentile(x, 95), default linear method",
+    "frame_ms": "decoded image in, features of every proposed region of the camera out",
+    "pass_rule": "p95 of frame_ms at most 300 ms"
+  },
+  "results": [
+    {
+      "config": "n1280",
+      "variant": "yolov10n",
+      "imgsz": 1280,
+      "tile": false,
+      "threads": 12,
+      "predict_arguments": {
+        "imgsz": 1280,
+        "conf": 0.25,
+        "iou": 0.5,
+        "max_det": 300,
+        "classes": [
+          2,
+          3,
+          5,
+          7
+        ],
+        "device": "cpu",
+        "tile": false,
+        "verbose": false,
+        "save": false
+      },
+      "decode_ms": {
+        "n": 100,
+        "unit": "ms",
+        "median": 27.29784999974072,
+        "min": 17.799000008380972,
+        "max": 276.94559999508783,
+        "mean": 35.55915799952345,
+        "p95": 68.10619999159825,
+        "p95_method": "numpy.percentile(x, 95), default linear method"
+      },
+      "detector_ms": {
+        "n": 100,
+        "unit": "ms",
+        "median": 1207.2144499979913,
+        "min": 329.99470000504516,
+        "max": 2650.318200001493,
+        "mean": 1185.4712640005164,
+        "p95": 2308.273400003236,
+        "p95_method": "numpy.percentile(x, 95), default linear method"
+      },
+      "frame_ms": {
+        "n": 100,
+        "unit": "ms",
+        "median": 1220.516100001987,
+        "min": 335.7624000054784,
+        "max": 2660.4328000103123,
+        "mean": 1198.4354720002739,
+        "p95": 2326.1516200058395,
+        "p95_method": "numpy.percentile(x, 95), default linear method"
+      },
+      "target_ms": 300.0,
+      "p95_frame_ms_passes": false,
+      "frames_at_max_det": {
+        "count": 0,
+        "names": []
+      },
+      "warm_up_runs": 10,
+      "timed_runs": 100
+    }
+  ],
+  "accuracy": "not measured: a benchmark measures speed only"
+}

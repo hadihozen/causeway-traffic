@@ -1,0 +1,24 @@
+{
+  "format": "final_run_registry_v1",
+  "runs": [
+    {
+      "command_line": [
+        "--dataset",
+        "sept_nov_v1",
+        "--version",
+        "sept-nov-v1-r20261124t145947"
+      ],
+      "dataset": "sept_nov_v1",
+      "final_run_sha256": "e36c8ce5411c9e14bc3a01628a5c5735bcb24f238c9c7c9e06b98cd960ee41e8",
+      "finished_at": "2026-11-24T15:08:23Z",
+      "manifest_sha256": "b0acf1fbd42c493ca513effd64fa1236c147cb41310a7f9f4ee1cdbf4ec64e7c",
+      "output_folder": "sept_nov_v1/final_run",
+      "override_reason": null,
+      "run": 1,
+      "started_at": "2026-11-24T15:07:55Z",
+      "test_first_bucket": "2026-11-10T07:00:00Z",
+      "test_last_bucket": "2026-11-22T15:55:00Z",
+      "version": "sept-nov-v1-r20261124t145947"
+    }
+  ]
+}

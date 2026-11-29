@@ -1,0 +1,3 @@
+2026-11-25 16:45:01,483 INFO app.workers.ml_startup provenance_check starting: app_env=development database_mode=real database=causeway_traffic
+2026-11-25 16:45:01,911 INFO app.workers.startup database-mode guard passed: connected to 'causeway_traffic' in mode 'real'
+2026-11-25 16:45:01,955 INFO app.demo.provenance_check provenance check PASS on 'causeway_traffic'

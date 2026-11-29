@@ -1,0 +1,81 @@
+{
+  "label": "P10_TEST_MADEUP",
+  "note": "TEST MODE on the test database causeway_traffic_test. Camera frames, weather and holidays are real. The forecaster is trained on a MADE-UP dataset; every level, score and forecast class is a pipeline value, not a traffic condition; a report or an account in this file is MADE-UP. Not a result.",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/traffic/WOODLANDS/images?per_camera=1",
+    "auth": "none",
+    "body": null
+  },
+  "status": 200,
+  "body": {
+    "checkpoint_code": "WOODLANDS",
+    "checkpoint_name": "Woodlands Checkpoint",
+    "has_camera_coverage": true,
+    "paired_checkpoint": {
+      "id": 3,
+      "code": "JB_CIQ",
+      "name": "Bangunan Sultan Iskandar (Johor Bahru CIQ)"
+    },
+    "retrieved_at": "2026-11-25T00:22:17.425325Z",
+    "cameras": [
+      {
+        "camera_id": "2701",
+        "description": "Woodlands Causeway (Towards Johor)",
+        "latitude": 1.447023728,
+        "longitude": 103.7716543,
+        "newest_captured_at": "2026-11-25T00:16:14Z",
+        "images": [
+          {
+            "id": 1,
+            "captured_at": "2026-11-25T00:16:14Z",
+            "fetched_at": "2026-11-25T00:17:21.530500Z",
+            "width": 1920,
+            "height": 1080,
+            "file_size_bytes": 170651,
+            "status": "processed",
+            "file_url": "/api/v1/traffic/images/1/file"
+          }
+        ]
+      },
+      {
+        "camera_id": "2702",
+        "description": "Woodlands Checkpoint",
+        "latitude": 1.445554109,
+        "longitude": 103.7683397,
+        "newest_captured_at": "2026-11-25T00:16:14Z",
+        "images": [
+          {
+            "id": 2,
+            "captured_at": "2026-11-25T00:16:14Z",
+            "fetched_at": "2026-11-25T00:17:21.692676Z",
+            "width": 1920,
+            "height": 1080,
+            "file_size_bytes": 170661,
+            "status": "pending",
+            "file_url": "/api/v1/traffic/images/2/file"
+          }
+        ]
+      },
+      {
+        "camera_id": "2704",
+        "description": "BKE (Woodlands Checkpoint) - Woodlands F/O",
+        "latitude": 1.429588536,
+        "longitude": 103.769311,
+        "newest_captured_at": "2026-11-25T00:16:14Z",
+        "images": [
+          {
+            "id": 3,
+            "captured_at": "2026-11-25T00:16:14Z",
+            "fetched_at": "2026-11-25T00:17:21.860649Z",
+            "width": 1920,
+            "height": 1080,
+            "file_size_bytes": 235146,
+            "status": "pending",
+            "file_url": "/api/v1/traffic/images/3/file"
+          }
+        ]
+      }
+    ]
+  }
+}

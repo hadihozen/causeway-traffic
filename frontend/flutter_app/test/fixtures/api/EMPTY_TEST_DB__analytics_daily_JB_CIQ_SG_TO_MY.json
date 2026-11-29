@@ -1,0 +1,51 @@
+{
+  "label": "EMPTY_TEST_DB",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/analytics/daily?checkpoint=JB_CIQ&direction=SG_TO_MY",
+    "auth": "none",
+    "body": null
+  },
+  "status": 200,
+  "elapsed_ms_on_shared_cpu": 28,
+  "headers": {
+    "content-length": "1060",
+    "content-type": "application/json"
+  },
+  "body": {
+    "kind": "daily",
+    "retrieved_at": "2026-11-21T16:25:44.670972Z",
+    "timezone": "Asia/Singapore",
+    "start_date": "2026-11-16",
+    "end_date": "2026-11-22",
+    "bucket_seconds": 300,
+    "min_buckets_per_figure": 30,
+    "data_source": "real",
+    "notice": null,
+    "level_rule": {
+      "rule": "no_serving_forecaster",
+      "serving_model_version": null,
+      "training_data_source": null,
+      "note": "No serving forecaster: no congestion level or score is given; the figures are counts only."
+    },
+    "score_note": "The congestion score is a proxy from 0 to 100 built from camera counts; it is never a waiting time.",
+    "wait_note": "Analytics show congestion from camera counts only; no waiting time is shown (not enough measured data yet).",
+    "grouping_note": "One figure per Singapore calendar date.",
+    "pairs": [
+      {
+        "checkpoint_code": "JB_CIQ",
+        "checkpoint_name": "Bangunan Sultan Iskandar (Johor Bahru CIQ)",
+        "direction": "SG_TO_MY",
+        "is_paired_estimate": true,
+        "source_checkpoint": "WOODLANDS",
+        "paired_checkpoint": "WOODLANDS",
+        "regions_confirmed": 0,
+        "status": "no_confirmed_region",
+        "weather_area": null,
+        "peak_hours": null,
+        "peak_measure": null,
+        "figures": []
+      }
+    ]
+  }
+}

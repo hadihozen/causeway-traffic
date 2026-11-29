@@ -1,0 +1,74 @@
+00:00 +0: loading C:/Users/hadip/FYP/traffic_prediction_app/frontend/flutter_app/integration_test/p10_e2e_test.dart
+Running Gradle task 'assembleDebug'...                            153.4s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...           6.0s
+00:00 +0: IT10-1 Home, server mode, MADE-UP account, MADE-UP report stored
+P10-MARK hometext WOODLANDS SG_TO_MY 01 "Singapore to Malaysia"
+P10-MARK hometext WOODLANDS SG_TO_MY 02 "Measured now"
+P10-MARK hometext WOODLANDS SG_TO_MY 03 "Congestion: Low"
+P10-MARK hometext WOODLANDS SG_TO_MY 04 "Vehicles: 0"
+P10-MARK hometext WOODLANDS SG_TO_MY 05 "Observed: 25 Nov 2026, 08:01 SGT"
+P10-MARK hometext WOODLANDS SG_TO_MY 06 "Confidence: not rated for camera counts."
+P10-MARK hometext WOODLANDS SG_TO_MY 07 "Detector: provisional; accuracy: not measured: no labelled frame exists."
+P10-MARK hometext WOODLANDS SG_TO_MY 08 "Forecast"
+P10-MARK hometext WOODLANDS SG_TO_MY 09 "30-minute forecast"
+P10-MARK hometext WOODLANDS SG_TO_MY 10 "Congestion: High"
+P10-MARK hometext WOODLANDS SG_TO_MY 11 "Confidence: Low"
+P10-MARK hometext WOODLANDS SG_TO_MY 12 "Waiting time: not enough measured data yet"
+P10-MARK hometext WOODLANDS SG_TO_MY 13 "For: 25 Nov 2026, 08:25 SGT"
+P10-MARK hometext WOODLANDS SG_TO_MY 14 "Forecast made: 25 Nov 2026, 08:02 SGT"
+P10-MARK home WOODLANDS SG_TO_MY 14
+P10-MARK hometext WOODLANDS MY_TO_SG 01 "Malaysia to Singapore"
+P10-MARK hometext WOODLANDS MY_TO_SG 02 "Measured now"
+P10-MARK hometext WOODLANDS MY_TO_SG 03 "Congestion: Low"
+P10-MARK hometext WOODLANDS MY_TO_SG 04 "Vehicles: 0"
+P10-MARK hometext WOODLANDS MY_TO_SG 05 "Observed: 25 Nov 2026, 08:01 SGT"
+P10-MARK hometext WOODLANDS MY_TO_SG 06 "Confidence: not rated for camera counts."
+P10-MARK hometext WOODLANDS MY_TO_SG 07 "Detector: provisional; accuracy: not measured: no labelled frame exists."
+P10-MARK hometext WOODLANDS MY_TO_SG 08 "Forecast"
+P10-MARK hometext WOODLANDS MY_TO_SG 09 "30-minute forecast"
+P10-MARK hometext WOODLANDS MY_TO_SG 10 "Congestion: High"
+P10-MARK hometext WOODLANDS MY_TO_SG 11 "Confidence: Low"
+P10-MARK hometext WOODLANDS MY_TO_SG 12 "Waiting time: not enough measured data yet"
+P10-MARK hometext WOODLANDS MY_TO_SG 13 "For: 25 Nov 2026, 08:25 SGT"
+P10-MARK hometext WOODLANDS MY_TO_SG 14 "Forecast made: 25 Nov 2026, 08:02 SGT"
+P10-MARK home WOODLANDS MY_TO_SG 14
+P10-MARK hometext TUAS SG_TO_MY 01 "Singapore to Malaysia"
+P10-MARK hometext TUAS SG_TO_MY 02 "Measured now"
+P10-MARK hometext TUAS SG_TO_MY 03 "Congestion: Low"
+P10-MARK hometext TUAS SG_TO_MY 04 "Vehicles: 0"
+P10-MARK hometext TUAS SG_TO_MY 05 "Observed: 25 Nov 2026, 08:01 SGT"
+P10-MARK hometext TUAS SG_TO_MY 06 "Confidence: not rated for camera counts."
+P10-MARK hometext TUAS SG_TO_MY 07 "Detector: provisional; accuracy: not measured: no labelled frame exists."
+P10-MARK hometext TUAS SG_TO_MY 08 "Forecast"
+P10-MARK hometext TUAS SG_TO_MY 09 "30-minute forecast"
+P10-MARK hometext TUAS SG_TO_MY 10 "Congestion: High"
+P10-MARK hometext TUAS SG_TO_MY 11 "Confidence: Low"
+P10-MARK hometext TUAS SG_TO_MY 12 "Waiting time: not enough measured data yet"
+P10-MARK hometext TUAS SG_TO_MY 13 "For: 25 Nov 2026, 08:25 SGT"
+P10-MARK hometext TUAS SG_TO_MY 14 "Forecast made: 25 Nov 2026, 08:02 SGT"
+P10-MARK home TUAS SG_TO_MY 14
+P10-MARK hometext TUAS MY_TO_SG 01 "Malaysia to Singapore"
+P10-MARK hometext TUAS MY_TO_SG 02 "Measured now"
+P10-MARK hometext TUAS MY_TO_SG 03 "Congestion: Low"
+P10-MARK hometext TUAS MY_TO_SG 04 "Vehicles: 0"
+P10-MARK hometext TUAS MY_TO_SG 05 "Observed: 25 Nov 2026, 08:01 SGT"
+P10-MARK hometext TUAS MY_TO_SG 06 "Confidence: not rated for camera counts."
+P10-MARK hometext TUAS MY_TO_SG 07 "Detector: provisional; accuracy: not measured: no labelled frame exists."
+P10-MARK hometext TUAS MY_TO_SG 08 "Forecast"
+P10-MARK hometext TUAS MY_TO_SG 09 "30-minute forecast"
+P10-MARK hometext TUAS MY_TO_SG 10 "Congestion: High"
+P10-MARK hometext TUAS MY_TO_SG 11 "Confidence: Low"
+P10-MARK hometext TUAS MY_TO_SG 12 "Waiting time: not enough measured data yet"
+P10-MARK hometext TUAS MY_TO_SG 13 "For: 25 Nov 2026, 08:25 SGT"
+P10-MARK hometext TUAS MY_TO_SG 14 "Forecast made: 25 Nov 2026, 08:02 SGT"
+P10-MARK home TUAS MY_TO_SG 14
+P10-MARK shot home
+P10-MARK shot checkpoint_detail
+P10-MARK shot settings
+P10-MARK shot report_form
+P10-MARK shot madeup_report_filled
+P10-MARK report {"id":1,"title":"Report stored.","status_text":"Status: stored and accepted by the automatic check.","observed_at_utc":"2026-11-24T23:36:00.000Z","wait_minutes":12}
+P10-MARK shot madeup_report_stored
+01:29 +1: (tearDownAll)
+01:32 +1: All tests passed!

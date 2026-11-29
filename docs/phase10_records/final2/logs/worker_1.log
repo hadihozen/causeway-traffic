@@ -1,0 +1,47 @@
+2026-11-25 00:17:05,105 INFO app.workers.startup scheduler starting: app_env=test database_mode=test database=causeway_traffic_test traffic_image_source=datagovsg
+2026-11-25 00:17:05,255 INFO app.workers.startup database-mode guard passed: connected to 'causeway_traffic_test' in mode 'test'
+2026-11-25 00:17:05,324 INFO app.workers.startup no leftover 'running' log row to close
+2026-11-25 00:17:20,842 INFO app.services.detection_service detection ready: detector=yolov10n-coco-1280-p1 threads=4 imgsz=1280 conf=0.25 pool=on
+2026-11-25 00:17:20,842 INFO app.workers.forecast_job forecast job off (FORECAST_ENABLED=false)
+2026-11-25 00:17:20,868 INFO app.workers.scheduler scheduler started; next runs: collect_images=2026-11-25T00:17:20.867654+00:00, sync_weather=2026-11-25T00:17:20.867814+00:00, retain_images=2026-11-25T00:17:20.867874+00:00, sync_holidays=2026-11-25T00:17:20.867917+00:00, detect_frames=2026-11-25T00:17:20.867957+00:00
+2026-11-25 00:17:20,934 INFO app.services.image_retention retention finished: rows_seen=0 files_deleted=0 files_already_gone=0 rows_cleared=0 errors=0 temp_files_deleted=0
+2026-11-25 00:17:20,964 INFO app.services.detection_service detection finished: frames_analysed=0 rows_written=0 invalid=0 expired_missing=0 expired_no_region=0 failed=0 skipped=0 given_up=0 pool_copied=0 pending_left=0 stopped=done seconds=0.1
+2026-11-25 00:17:21,302 INFO app.services.http_client GET date.nager.at/api/v3/PublicHolidays/2026/SG -> 200 (attempts=1, 109 ms)
+2026-11-25 00:17:21,313 INFO app.services.http_client GET api.data.gov.sg/v1/transport/traffic-images -> 200 (attempts=1, 78 ms)
+2026-11-25 00:17:21,368 INFO app.services.http_client GET nagerholidays.com/api/v4/Holidays/SG/2026 -> 200 (attempts=1, 66 ms)
+2026-11-25 00:17:21,388 INFO app.services.http_client GET date.nager.at/api/v3/PublicHolidays/2027/SG -> 200 (attempts=1, 19 ms)
+2026-11-25 00:17:21,398 INFO app.services.http_client GET images.data.gov.sg/api/traffic-images/2026/11/46fd8317-6a26-42c3-93e7-98dcba77552f.jpg -> 200 (attempts=1, 61 ms)
+2026-11-25 00:17:21,411 INFO app.services.http_client GET nagerholidays.com/api/v4/Holidays/SG/2027 -> 200 (attempts=1, 22 ms)
+2026-11-25 00:17:21,483 INFO app.services.collection_runs run finished: source=nager_date job_name=sync_holidays status=success records_fetched=44 records_inserted=26 attempt_count=1 http_status=200 duration_ms=320 log_id=2
+2026-11-25 00:17:21,644 INFO app.services.http_client GET images.data.gov.sg/api/traffic-images/2026/11/e57bcce8-d3a0-46c4-bfd1-02df888614a2.jpg -> 200 (attempts=1, 70 ms)
+2026-11-25 00:17:21,788 INFO app.services.http_client GET images.data.gov.sg/api/traffic-images/2026/11/46151fd9-a049-4f43-8a38-7c6047edc10c.jpg -> 200 (attempts=1, 28 ms)
+2026-11-25 00:17:21,818 INFO app.services.http_client GET api.open-meteo.com/v1/forecast -> 200 (attempts=1, 623 ms)
+2026-11-25 00:17:21,863 INFO app.services.collection_runs run finished: source=open_meteo job_name=sync_weather status=success records_fetched=2 records_inserted=2 attempt_count=1 http_status=200 duration_ms=698 log_id=1
+2026-11-25 00:17:21,919 INFO app.services.http_client GET images.data.gov.sg/api/traffic-images/2026/11/ae020163-0e35-48e9-bf90-5135749385ef.jpg -> 200 (attempts=1, 25 ms)
+2026-11-25 00:17:22,026 INFO app.services.http_client GET images.data.gov.sg/api/traffic-images/2026/11/3665be2a-440f-4bc3-b48a-7d2871b2d5e7.jpg -> 200 (attempts=1, 25 ms)
+2026-11-25 00:17:22,125 INFO app.services.http_client GET images.data.gov.sg/api/traffic-images/2026/11/c717ded2-4ebd-4369-a473-37bf76a38576.jpg -> 200 (attempts=1, 22 ms)
+2026-11-25 00:17:22,202 INFO app.services.collection_runs run finished: source=datagovsg job_name=collect_images status=success records_fetched=6 records_inserted=6 attempt_count=1 http_status=200 duration_ms=1036 log_id=3
+2026-11-25 00:17:23,199 INFO app.services.holiday_service holidays library: 43 Johor pair(s) for 2 year(s); 2 national-only pair(s) not stored
+2026-11-25 00:17:23,268 INFO app.services.collection_runs run finished: source=holidays_library job_name=sync_holidays status=success records_fetched=43 records_inserted=43 attempt_count=1 http_status=None duration_ms=1783 log_id=4
+2026-11-25 00:17:23,350 INFO app.services.collection_runs run finished: source=school_calendar_csv job_name=sync_holidays status=success records_fetched=37 records_inserted=37 attempt_count=1 http_status=None duration_ms=82 log_id=5
+2026-11-25 00:17:23,749 INFO app.services.detection_service detection finished: frames_analysed=2 rows_written=4 invalid=0 expired_missing=0 expired_no_region=0 failed=0 skipped=0 given_up=0 pool_copied=0 pending_left=4 stopped=done seconds=1.5
+2026-11-25 00:18:22,273 INFO app.services.detection_service detection finished: frames_analysed=0 rows_written=0 invalid=0 expired_missing=0 expired_no_region=0 failed=0 skipped=0 given_up=0 pool_copied=0 pending_left=4 stopped=done seconds=0.1
+2026-11-25 00:19:22,280 INFO app.services.detection_service detection finished: frames_analysed=0 rows_written=0 invalid=0 expired_missing=0 expired_no_region=0 failed=0 skipped=0 given_up=0 pool_copied=0 pending_left=4 stopped=done seconds=0.1
+2026-11-25 00:20:22,274 INFO app.services.detection_service detection finished: frames_analysed=0 rows_written=0 invalid=0 expired_missing=0 expired_no_region=0 failed=0 skipped=0 given_up=0 pool_copied=0 pending_left=4 stopped=done seconds=0.1
+2026-11-25 00:21:22,275 INFO app.services.detection_service detection finished: frames_analysed=0 rows_written=0 invalid=0 expired_missing=0 expired_no_region=0 failed=0 skipped=0 given_up=0 pool_copied=0 pending_left=4 stopped=done seconds=0.1
+2026-11-25 00:22:21,013 INFO app.services.http_client GET api.data.gov.sg/v1/transport/traffic-images -> 200 (attempts=1, 80 ms)
+2026-11-25 00:22:21,114 INFO app.services.http_client GET images.data.gov.sg/api/traffic-images/2026/11/cb146e13-87f1-43ef-af51-7b092403053b.jpg -> 200 (attempts=1, 81 ms)
+2026-11-25 00:22:21,204 INFO app.services.http_client GET images.data.gov.sg/api/traffic-images/2026/11/9343357e-3402-4f8b-8452-a463dd3c090d.jpg -> 200 (attempts=1, 28 ms)
+2026-11-25 00:22:21,289 INFO app.services.http_client GET images.data.gov.sg/api/traffic-images/2026/11/b70eaf64-26d4-4bac-b00e-33956e7932fe.jpg -> 200 (attempts=1, 28 ms)
+2026-11-25 00:22:21,377 INFO app.services.http_client GET images.data.gov.sg/api/traffic-images/2026/11/d7ca14a7-e056-4aa5-84c5-8d4259b6700e.jpg -> 200 (attempts=1, 27 ms)
+2026-11-25 00:22:21,467 INFO app.services.http_client GET images.data.gov.sg/api/traffic-images/2026/11/40c2350d-ce1b-4fed-b07d-368d591e4a2c.jpg -> 200 (attempts=1, 29 ms)
+2026-11-25 00:22:21,554 INFO app.services.http_client GET images.data.gov.sg/api/traffic-images/2026/11/966471b7-267e-464f-9e3b-f1635f1fbd15.jpg -> 200 (attempts=1, 21 ms)
+2026-11-25 00:22:21,614 INFO app.services.collection_runs run finished: source=datagovsg job_name=collect_images status=success records_fetched=6 records_inserted=6 attempt_count=1 http_status=200 duration_ms=715 log_id=6
+2026-11-25 00:22:22,802 INFO app.services.detection_service detection finished: frames_analysed=2 rows_written=4 invalid=0 expired_missing=0 expired_no_region=0 failed=0 skipped=0 given_up=0 pool_copied=0 pending_left=8 stopped=done seconds=1.2
+2026-11-25 00:23:21,703 INFO app.services.detection_service detection finished: frames_analysed=0 rows_written=0 invalid=0 expired_missing=0 expired_no_region=0 failed=0 skipped=0 given_up=0 pool_copied=0 pending_left=8 stopped=done seconds=0.1
+2026-11-25 00:24:21,702 INFO app.services.detection_service detection finished: frames_analysed=0 rows_written=0 invalid=0 expired_missing=0 expired_no_region=0 failed=0 skipped=0 given_up=0 pool_copied=0 pending_left=8 stopped=done seconds=0.1
+2026-11-25 00:25:21,705 INFO app.services.detection_service detection finished: frames_analysed=0 rows_written=0 invalid=0 expired_missing=0 expired_no_region=0 failed=0 skipped=0 given_up=0 pool_copied=0 pending_left=8 stopped=done seconds=0.1
+2026-11-25 00:26:22,285 INFO app.services.detection_service detection finished: frames_analysed=0 rows_written=0 invalid=0 expired_missing=0 expired_no_region=0 failed=0 skipped=0 given_up=0 pool_copied=0 pending_left=8 stopped=done seconds=0.7
+2026-11-25 00:26:23,537 INFO app.workers.scheduler SIGBREAK received: stopping after the running jobs have finished
+2026-11-25 00:26:23,537 INFO app.workers.scheduler stopping: no new run starts; waiting for the running jobs to finish
+2026-11-25 00:26:23,552 INFO app.workers.scheduler stopped cleanly

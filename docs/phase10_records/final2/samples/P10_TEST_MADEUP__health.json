@@ -1,0 +1,18 @@
+{
+  "label": "P10_TEST_MADEUP",
+  "note": "TEST MODE on the test database causeway_traffic_test. Camera frames, weather and holidays are real. The forecaster is trained on a MADE-UP dataset; every level, score and forecast class is a pipeline value, not a traffic condition; a report or an account in this file is MADE-UP. Not a result.",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/health",
+    "auth": "none",
+    "body": null
+  },
+  "status": 200,
+  "body": {
+    "status": "ok",
+    "app_env": "test",
+    "demo_mode": false,
+    "database_mode": "test",
+    "server_time": "2026-11-25T00:22:17.492841Z"
+  }
+}

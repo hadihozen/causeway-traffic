@@ -1,0 +1,52 @@
+{
+  "label": "SYNTHETIC_DEMO",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/traffic/WOODLANDS/images",
+    "auth": "none",
+    "body": null
+  },
+  "status": 200,
+  "elapsed_ms_on_shared_cpu": 125,
+  "headers": {
+    "content-length": "717",
+    "content-type": "application/json"
+  },
+  "body": {
+    "checkpoint_code": "WOODLANDS",
+    "checkpoint_name": "Woodlands Checkpoint",
+    "has_camera_coverage": true,
+    "paired_checkpoint": {
+      "id": 3,
+      "code": "JB_CIQ",
+      "name": "Bangunan Sultan Iskandar (Johor Bahru CIQ)"
+    },
+    "retrieved_at": "2026-11-21T16:29:07.150381Z",
+    "cameras": [
+      {
+        "camera_id": "2701",
+        "description": "Woodlands Causeway (Towards Johor)",
+        "latitude": 1.447023728,
+        "longitude": 103.7716543,
+        "newest_captured_at": null,
+        "images": []
+      },
+      {
+        "camera_id": "2702",
+        "description": "Woodlands Checkpoint",
+        "latitude": 1.445554109,
+        "longitude": 103.7683397,
+        "newest_captured_at": null,
+        "images": []
+      },
+      {
+        "camera_id": "2704",
+        "description": "BKE (Woodlands Checkpoint) - Woodlands F/O",
+        "latitude": 1.429588536,
+        "longitude": 103.769311,
+        "newest_captured_at": null,
+        "images": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+INFO:     Started server process [27448]
+INFO:     Waiting for application startup.
+2026-11-25 00:33:54,336 INFO app.main API starting: app_env=test database_mode=test database=causeway_traffic_test
+2026-11-25 00:33:54,815 INFO app.main database-mode guard passed: connected to 'causeway_traffic_test' in mode 'test'
+2026-11-25 00:33:54,827 INFO app.main deleted 0 expired refresh token(s) at start-up
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8011 (Press CTRL+C to quit)
+2026-11-25 00:33:55,146 INFO app.main GET /api/v1/health -> 200 (14 ms)
+INFO:     127.0.0.1:63035 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-11-25 00:33:55,153 INFO app.main GET /api/v1/health -> 200 (3 ms)
+INFO:     127.0.0.1:63035 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-11-25 00:34:41,140 INFO app.services.auth guest created user_id=a9015831-d828-42a1-bca1-e82c6084a7af family_id=a8aecb48-867b-46fd-9ed7-ad3722ee881a
+2026-11-25 00:34:41,142 INFO app.main POST /api/v1/auth/guest -> 201 (118 ms)
+INFO:     127.0.0.1:61778 - "POST /api/v1/auth/guest HTTP/1.1" 201 Created
+2026-11-25 00:34:41,582 INFO app.main GET /api/v1/auth/me -> 200 (34 ms)
+INFO:     127.0.0.1:61778 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+2026-11-25 00:34:42,055 INFO app.main GET /api/v1/users/preferences -> 200 (51 ms)
+INFO:     127.0.0.1:61778 - "GET /api/v1/users/preferences HTTP/1.1" 200 OK
+2026-11-25 00:34:56,929 INFO app.main GET /api/v1/traffic/current -> 200 (250 ms)
+INFO:     127.0.0.1:61809 - "GET /api/v1/traffic/current HTTP/1.1" 200 OK
+2026-11-25 00:34:57,028 INFO app.main GET /api/v1/predictions/current -> 200 (314 ms)
+INFO:     127.0.0.1:61810 - "GET /api/v1/predictions/current HTTP/1.1" 200 OK
+2026-11-25 00:34:57,721 INFO app.main GET /api/v1/users/notification-settings -> 200 (22 ms)
+INFO:     127.0.0.1:61809 - "GET /api/v1/users/notification-settings HTTP/1.1" 200 OK
+2026-11-25 00:35:04,458 INFO app.main GET /api/v1/health -> 200 (5 ms)
+INFO:     127.0.0.1:61834 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [27448]

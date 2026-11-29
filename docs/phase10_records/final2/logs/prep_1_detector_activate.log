@@ -1,0 +1,4 @@
+2026-11-25 00:13:17,352 INFO app.workers.startup register_detector starting: app_env=test database_mode=test database=causeway_traffic_test
+2026-11-25 00:13:17,721 INFO app.workers.startup database-mode guard passed: connected to 'causeway_traffic_test' in mode 'test'
+2026-11-25 00:13:17,803 INFO app.workers.register_detector detector version yolov10n-coco-1280-p1 is now the active detector of this database; restart the worker to load it
+detector version yolov10n-coco-1280-p1 is now the active detector of this database; restart the worker to load it

@@ -1,0 +1,28 @@
+{
+  "label": "SYNTHETIC_DEMO",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/observations",
+    "auth": "guest bearer",
+    "body": {
+      "checkpoint": "WOODLANDS",
+      "direction": "SG_TO_MY",
+      "travel_mode": "car",
+      "observed_at": "2026-11-22T00:09:24+08:00",
+      "wait_minutes": 15
+    }
+  },
+  "status": 403,
+  "elapsed_ms_on_shared_cpu": 7,
+  "headers": {
+    "content-length": "135",
+    "content-type": "application/json"
+  },
+  "body": {
+    "error": {
+      "code": "demo_mode_read_only",
+      "message": "This is the demonstration API: entering observations is switched off.",
+      "details": []
+    }
+  }
+}

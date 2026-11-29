@@ -1,0 +1,20 @@
+{
+  "_about": "Record of a real error. LTA DataMall Traffic-Imagesv2 called with the header AccountKey set to a placeholder text that is not a key. The plan expected 401; the server answered 500 at this moment. 'body_text' holds the JSON body exactly as received.",
+  "request": {
+    "method": "GET",
+    "url": "https://datamall2.mytransport.sg/ltaodataservice/Traffic-Imagesv2",
+    "headers": {
+      "User-Agent": "traffic-collector/0.1",
+      "AccountKey": "<placeholder, not a key>",
+      "accept": "application/json"
+    }
+  },
+  "fetched_at_utc": "2026-11-14T17:46:23+00:00",
+  "status": 500,
+  "headers": {
+    "content-type": "application/json",
+    "content-length": "207",
+    "cache-control": "max-age=0, no-cache, no-store"
+  },
+  "body_text": "{\"fault\":{\"faultstring\":\"Execution of ServiceCallout Service-Callout-Validate-Account-Key failed. Reason: ResponseCode 503 is treated as error\",\"detail\":{\"errorcode\":\"steps.servicecallout.ExecutionFailed\"}}}"
+}

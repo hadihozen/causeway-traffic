@@ -1,0 +1,52 @@
+{
+  "label": "EMPTY_TEST_DB",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/traffic/WOODLANDS/history?hours=1",
+    "auth": "none",
+    "body": null
+  },
+  "status": 200,
+  "elapsed_ms_on_shared_cpu": 36,
+  "headers": {
+    "content-length": "869",
+    "content-type": "application/json"
+  },
+  "body": {
+    "checkpoint_code": "WOODLANDS",
+    "checkpoint_name": "Woodlands Checkpoint",
+    "has_camera_coverage": true,
+    "paired_checkpoint": {
+      "id": 3,
+      "code": "JB_CIQ",
+      "name": "Bangunan Sultan Iskandar (Johor Bahru CIQ)"
+    },
+    "retrieved_at": "2026-11-21T16:25:43.706456Z",
+    "window_start": "2026-11-21T15:25:43.706456Z",
+    "window_end": "2026-11-21T16:25:43.706456Z",
+    "bucket_seconds": 300,
+    "data_source": "real",
+    "directions": [
+      {
+        "direction": "SG_TO_MY",
+        "status": "no_confirmed_region",
+        "regions_confirmed": 0,
+        "regions_unconfirmed": 0,
+        "buckets": []
+      },
+      {
+        "direction": "MY_TO_SG",
+        "status": "no_confirmed_region",
+        "regions_confirmed": 0,
+        "regions_unconfirmed": 0,
+        "buckets": []
+      }
+    ],
+    "level_rule": {
+      "rule": "provisional_detector",
+      "serving_model_version": null,
+      "training_data_source": null,
+      "note": "No serving forecaster: a level is shown only from the provisional thresholds of the rows' own detector version, and it is marked provisional."
+    }
+  }
+}

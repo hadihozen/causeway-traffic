@@ -1,0 +1,15 @@
+Seeding the database 'causeway_traffic_test' as role 'causeway' ...
+ causeway-db-1 Copying .\database\seed.sql to causeway-db-1:/tmp/causeway_seed.sql
+ causeway-db-1 Copied .\database\seed.sql to causeway-db-1:/tmp/causeway_seed.sql
+    BEGIN
+    INSERT 0 4
+    UPDATE 4
+    INSERT 0 6
+    COMMIT
+
+Rows now in 'causeway_traffic_test':
+    locations                  4   (expected 4)
+    locations with a pairing   4   (expected 4)
+    cameras                    6   (expected 6)
+
+Seed finished. A first run prints INSERT 0 4, UPDATE 4 and INSERT 0 6 above; a repeated run prints INSERT 0 0, UPDATE 0 and INSERT 0 0.

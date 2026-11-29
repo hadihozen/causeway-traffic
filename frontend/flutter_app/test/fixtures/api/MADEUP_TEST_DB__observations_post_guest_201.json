@@ -1,0 +1,32 @@
+{
+  "label": "MADEUP_TEST_DB",
+  "note": "MADE-UP test data: recorded on 24 November 2026 (UTC) from the test-mode API (APP_ENV=test, database causeway_traffic_test, report entry open in that process only) by the Phase 10 probe. The account and the waiting-time report are made up; no person measured this wait. Not a result.",
+  "probe_step": "guest_report_madeup",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/observations",
+    "auth": "guest bearer",
+    "body": {
+      "checkpoint": "WOODLANDS",
+      "direction": "SG_TO_MY",
+      "travel_mode": "car",
+      "observed_at": "2026-11-24T15:40:01+00:00",
+      "wait_minutes": "10.00"
+    }
+  },
+  "status": 201,
+  "elapsed_ms_on_shared_cpu": 91,
+  "body": {
+    "id": 1,
+    "checkpoint": "WOODLANDS",
+    "direction": "SG_TO_MY",
+    "travel_mode": "car",
+    "observed_at": "2026-11-24T15:40:01Z",
+    "cleared_at": null,
+    "wait_minutes": 10.0,
+    "source": "user_report",
+    "quality_status": "pending",
+    "reviewed_at": null,
+    "created_at": "2026-11-24T16:20:01.863590Z"
+  }
+}

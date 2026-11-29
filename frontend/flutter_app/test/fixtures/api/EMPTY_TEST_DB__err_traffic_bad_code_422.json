@@ -1,0 +1,31 @@
+{
+  "label": "EMPTY_TEST_DB",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/traffic/bad-code",
+    "auth": "none",
+    "body": null
+  },
+  "status": 422,
+  "elapsed_ms_on_shared_cpu": 12,
+  "headers": {
+    "content-length": "209",
+    "content-type": "application/json"
+  },
+  "body": {
+    "error": {
+      "code": "validation_error",
+      "message": "The request is not valid.",
+      "details": [
+        {
+          "loc": [
+            "path",
+            "checkpoint_id"
+          ],
+          "msg": "String should match pattern '^[A-Z][A-Z0-9_]*$'",
+          "type": "string_pattern_mismatch"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "label": "EMPTY_TEST_DB",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/predictions/JB_CIQ",
+    "auth": "none",
+    "body": null
+  },
+  "status": 200,
+  "elapsed_ms_on_shared_cpu": 57,
+  "headers": {
+    "content-length": "616",
+    "content-type": "application/json"
+  },
+  "body": {
+    "retrieved_at": "2026-11-21T16:25:44.229253Z",
+    "max_age_seconds": 900,
+    "data_source": "real",
+    "serving_model": null,
+    "checkpoint": {
+      "checkpoint_code": "JB_CIQ",
+      "checkpoint_name": "Bangunan Sultan Iskandar (Johor Bahru CIQ)",
+      "has_camera_coverage": false,
+      "paired_checkpoint": "WOODLANDS",
+      "directions": [
+        {
+          "direction": "SG_TO_MY",
+          "status": "no_forecast_yet",
+          "generated_at": null,
+          "age_seconds": null,
+          "is_paired_estimate": true,
+          "source_checkpoint": "WOODLANDS",
+          "horizons": []
+        },
+        {
+          "direction": "MY_TO_SG",
+          "status": "no_forecast_yet",
+          "generated_at": null,
+          "age_seconds": null,
+          "is_paired_estimate": true,
+          "source_checkpoint": "WOODLANDS",
+          "horizons": []
+        }
+      ]
+    }
+  }
+}

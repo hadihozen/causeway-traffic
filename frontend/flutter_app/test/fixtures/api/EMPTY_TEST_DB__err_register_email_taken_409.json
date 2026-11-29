@@ -1,0 +1,25 @@
+{
+  "label": "EMPTY_TEST_DB",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/auth/register",
+    "auth": "none",
+    "body": {
+      "email": "made-up-guest2@example.test",
+      "password": "<made-up>"
+    }
+  },
+  "status": 409,
+  "elapsed_ms_on_shared_cpu": 22,
+  "headers": {
+    "content-length": "113",
+    "content-type": "application/json"
+  },
+  "body": {
+    "error": {
+      "code": "email_already_registered",
+      "message": "This e-mail address is already registered.",
+      "details": []
+    }
+  }
+}

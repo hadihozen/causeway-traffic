@@ -1,0 +1,26 @@
+# .dockerignore for the two images of Phase 12 (backend/Dockerfile and
+# backend/Dockerfile.worker). The build context is the project root.
+#
+# Written, not built (Phase 12 preparation, 26 November 2026 local). That a
+# file re-included inside an excluded folder reaches the build is UNVERIFIED
+# until the first build (runbook R-5).
+#
+# Allow-list form: everything is excluded first, then only the files the
+# images need are let back in. So .env, .env.example, .venv, backend/storage,
+# backend/tests, ml/ (data, models, results), backups/, *.dump, frontend/,
+# docs/, deploy/ and scripts/ never enter the build context. Model files are
+# NOT baked into an image; a worker container gets them through a read-only
+# mount (deploy/docker-compose.prod.yml).
+*
+!backend/app/
+!backend/alembic/
+!backend/alembic.ini
+!backend/requirements.txt
+!backend/requirements-ml.txt
+# The worker's school-calendar job reads this file (holiday_service.py).
+!ml/data/reference/school_holidays.csv
+# Excluded again, even inside the folders let back in above.
+**/__pycache__/
+**/*.pyc
+**/.env
+**/.env.*

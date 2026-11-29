@@ -1,0 +1,26 @@
+{
+  "label": "EMPTY_TEST_DB",
+  "request": {
+    "method": "PUT",
+    "path": "/api/v1/users/profile",
+    "auth": "guest bearer",
+    "body": {
+      "display_name": "  Made Up Guest  "
+    }
+  },
+  "status": 200,
+  "elapsed_ms_on_shared_cpu": 48,
+  "headers": {
+    "content-length": "208",
+    "content-type": "application/json"
+  },
+  "body": {
+    "id": "9b173da8-d2c8-40c8-b801-bafd197cbe0f",
+    "email": null,
+    "display_name": "Made Up Guest",
+    "is_guest": true,
+    "role": "user",
+    "created_at": "2026-11-21T16:25:43.173349Z",
+    "last_login_at": "2026-11-21T16:25:43.130486Z"
+  }
+}

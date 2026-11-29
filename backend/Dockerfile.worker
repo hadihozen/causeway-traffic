@@ -1,0 +1,61 @@
+# backend/Dockerfile.worker - the worker image (python -m app.workers.scheduler).
+#
+# Written, not built (Phase 12 preparation, 26 November 2026 local). The base
+# image was not downloaded. No "docker build" and no "docker pull" was run.
+# The owner builds it later from the PROJECT ROOT:
+#     docker build -f backend/Dockerfile.worker -t causeway-worker:local .
+#
+# The plan of record runs the worker from .venv on the development PC, not in
+# a container. This file is for a later VM.
+#
+# - Build context: the project root; PROJECT_ROOT (config.py) is /app.
+# - Installs backend/requirements-ml.txt, which includes requirements.txt and
+#   pulls CPU-only PyTorch from the extra index named in that file.
+# - Model files are NOT copied. A container gets ml/models through a
+#   read-only mount (deploy/docker-compose.prod.yml).
+# - Copied from ml/: only the school-holiday calendar, which the
+#   school-calendar job reads.
+# - Other files that worker jobs may read from the project tree (for example
+#   the folders of the forecast job) were NOT traced. A container may need
+#   more mounts. UNVERIFIED.
+# - The start command forces APP_ENV=production. DEMO_MODE=true is then
+#   refused by the settings, and the collector refuses demonstration mode.
+# - No secret is written here. Values come from the environment at run time.
+# - "useradd" in the slim image is UNVERIFIED until the first build.
+
+ARG PYTHON_IMAGE=python:3.13-slim
+FROM ${PYTHON_IMAGE}
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    APP_ENV=production
+
+# System libraries that opencv-python may need on a slim image.
+# UNVERIFIED: confirm at the first build, then remove the "#" if needed.
+# RUN apt-get update && apt-get install -y --no-install-recommends libgl1 libglib2.0-0 && rm -rf /var/lib/apt/lists/*
+
+# A system user without a login shell and without a home folder.
+RUN useradd --system --uid 10001 --no-create-home --shell /usr/sbin/nologin causeway
+
+WORKDIR /app/backend
+
+# requirements-ml.txt starts with "-r requirements.txt", so both are copied.
+COPY backend/requirements.txt backend/requirements-ml.txt /app/backend/
+RUN pip install -r requirements-ml.txt
+
+COPY backend/app /app/backend/app
+COPY ml/data/reference/school_holidays.csv /app/ml/data/reference/school_holidays.csv
+
+# The folders the worker writes to (defaults of IMAGE_STORAGE_DIR,
+# ULTRALYTICS_CONFIG_DIR and LABEL_POOL_DIR) and the mount point of ml/models,
+# owned by the worker user.
+RUN mkdir -p /app/backend/storage/images /app/ml/data/interim/ultralytics \
+        /app/ml/data/raw/label_pool /app/ml/models \
+    && chown -R 10001:10001 /app/backend/storage /app/ml/data/interim \
+        /app/ml/data/raw /app/ml/models
+
+USER 10001
+
+CMD ["sh", "-c", "export APP_ENV=production; exec python -m app.workers.scheduler"]

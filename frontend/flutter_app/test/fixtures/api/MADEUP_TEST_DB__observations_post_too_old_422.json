@@ -1,0 +1,35 @@
+{
+  "label": "MADEUP_TEST_DB",
+  "note": "MADE-UP test data: recorded on 24 November 2026 (UTC) from the test-mode API (APP_ENV=test, database causeway_traffic_test, report entry open in that process only) by the Phase 10 probe. The account and the waiting-time report are made up; no person measured this wait. Not a result.",
+  "probe_step": "refused_older_than_24h",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/observations",
+    "auth": "registered bearer",
+    "body": {
+      "checkpoint": "WOODLANDS",
+      "direction": "SG_TO_MY",
+      "travel_mode": "car",
+      "observed_at": "2026-11-23T15:20:01+00:00",
+      "wait_minutes": "12.50"
+    }
+  },
+  "status": 422,
+  "elapsed_ms_on_shared_cpu": 45,
+  "body": {
+    "error": {
+      "code": "validation_error",
+      "message": "The request is not valid.",
+      "details": [
+        {
+          "loc": [
+            "body",
+            "observed_at"
+          ],
+          "msg": "This time is too far in the past.",
+          "type": "too_old"
+        }
+      ]
+    }
+  }
+}

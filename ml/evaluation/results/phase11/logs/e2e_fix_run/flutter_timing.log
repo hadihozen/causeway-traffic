@@ -1,0 +1,49 @@
+00:00 +0: loading C:/Users/hadip/FYP/traffic_prediction_app/frontend/flutter_app/integration_test/p11_timing_test.dart
+Running Gradle task 'assembleDebug'...                            368.6s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...          56.5s
+00:00 +0: P11 E2E-1 first display and 20 refreshes on the demo API
+P11TIMING kind=first i=0 ms=1766.6 ok=true tick=false
+P11DETAIL kind=first i=0 woodlands=true tuas=true loading=false forecast_text=false error=false
+P11TIMING kind=refresh i=1 ms=971.8 ok=true tick=false
+P11DETAIL kind=refresh i=1 stopped=true finished=true indicator=false woodlands=true tuas_in_list=true loading=false error=false
+P11TIMING kind=refresh i=2 ms=965.0 ok=true tick=false
+P11DETAIL kind=refresh i=2 stopped=true finished=true indicator=false woodlands=true tuas_in_list=true loading=false error=false
+P11TIMING kind=refresh i=3 ms=1735.9 ok=true tick=false
+P11DETAIL kind=refresh i=3 stopped=true finished=true indicator=false woodlands=true tuas_in_list=true loading=false error=false
+P11TIMING kind=refresh i=4 ms=876.1 ok=true tick=false
+P11DETAIL kind=refresh i=4 stopped=true finished=true indicator=false woodlands=true tuas_in_list=true loading=false error=false
+P11TIMING kind=refresh i=5 ms=828.2 ok=true tick=false
+P11DETAIL kind=refresh i=5 stopped=true finished=true indicator=false woodlands=true tuas_in_list=true loading=false error=false
+P11TIMING kind=refresh i=6 ms=844.2 ok=true tick=false
+P11DETAIL kind=refresh i=6 stopped=true finished=true indicator=false woodlands=true tuas_in_list=true loading=false error=false
+P11TIMING kind=refresh i=7 ms=864.8 ok=true tick=false
+P11DETAIL kind=refresh i=7 stopped=true finished=true indicator=false woodlands=true tuas_in_list=true loading=false error=false
+P11TIMING kind=refresh i=8 ms=859.8 ok=true tick=false
+P11DETAIL kind=refresh i=8 stopped=true finished=true indicator=false woodlands=true tuas_in_list=true loading=false error=false
+P11TIMING kind=refresh i=9 ms=950.7 ok=true tick=false
+P11DETAIL kind=refresh i=9 stopped=true finished=true indicator=false woodlands=true tuas_in_list=true loading=false error=false
+P11TIMING kind=refresh i=10 ms=1025.5 ok=true tick=false
+P11DETAIL kind=refresh i=10 stopped=true finished=true indicator=false woodlands=true tuas_in_list=true loading=false error=false
+P11TIMING kind=refresh i=11 ms=2502.0 ok=true tick=false
+P11DETAIL kind=refresh i=11 stopped=true finished=true indicator=false woodlands=true tuas_in_list=true loading=false error=false
+P11TIMING kind=refresh i=12 ms=889.4 ok=true tick=false
+P11DETAIL kind=refresh i=12 stopped=true finished=true indicator=false woodlands=true tuas_in_list=true loading=false error=false
+P11TIMING kind=refresh i=13 ms=882.4 ok=true tick=false
+P11DETAIL kind=refresh i=13 stopped=true finished=true indicator=false woodlands=true tuas_in_list=true loading=false error=false
+P11TIMING kind=refresh i=14 ms=483.3 ok=true tick=true
+P11DETAIL kind=refresh i=14 stopped=true finished=true indicator=false woodlands=true tuas_in_list=true loading=false error=false
+P11TIMING kind=refresh i=15 ms=858.0 ok=true tick=false
+P11DETAIL kind=refresh i=15 stopped=true finished=true indicator=false woodlands=true tuas_in_list=true loading=false error=false
+P11TIMING kind=refresh i=16 ms=811.7 ok=true tick=false
+P11DETAIL kind=refresh i=16 stopped=true finished=true indicator=false woodlands=true tuas_in_list=true loading=false error=false
+P11TIMING kind=refresh i=17 ms=817.4 ok=true tick=false
+P11DETAIL kind=refresh i=17 stopped=true finished=true indicator=false woodlands=true tuas_in_list=true loading=false error=false
+P11TIMING kind=refresh i=18 ms=897.2 ok=true tick=false
+P11DETAIL kind=refresh i=18 stopped=true finished=true indicator=false woodlands=true tuas_in_list=true loading=false error=false
+P11TIMING kind=refresh i=19 ms=908.8 ok=true tick=false
+P11DETAIL kind=refresh i=19 stopped=true finished=true indicator=false woodlands=true tuas_in_list=true loading=false error=false
+P11TIMING kind=refresh i=20 ms=856.8 ok=true tick=false
+P11DETAIL kind=refresh i=20 stopped=true finished=true indicator=false woodlands=true tuas_in_list=true loading=false error=false
+01:49 +1: (tearDownAll)
+01:51 +1: All tests passed!

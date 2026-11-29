@@ -1,0 +1,318 @@
+{
+  "code_sha256": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "api_timing.py": "fe5dc0a5a9250e3f5691a17af349f5568fb6b2305f7b1854f59091dad0f65bfd",
+    "detector_service.py": "74f514e14c05c0e84267871c32e7f29fc6ded0124516b8ede8aee0a818448665",
+    "readonly.py": "f9be9a9a038c07019e2e4732d5b27877d9fe04ea1e4ca0e80e42367108d375f9",
+    "stored_scoring.py": "959af0ed46b76870a0c7c6aeee5a157a99f1d19a3c9bacb21f52c2d2ea997e32",
+    "timing_summary.py": "22ba50304d89590fb52e538bfbc5f36bce857458f7ddd680b0ae84d63a022440"
+  },
+  "database_name": "causeway_traffic",
+  "end": "2026-11-25T15:05:00Z",
+  "name": "detector time per frame seen in service (detector plus region features), CPU shared with the owner's collector, power state of those hours not recorded",
+  "p95_method": "numpy.percentile(x, 95), default linear method",
+  "read_only_checks": {
+    "default_transaction_read_only": "on",
+    "transaction_read_only": "on"
+  },
+  "snapshot_time": "2026-11-25T16:46:10.124513Z",
+  "start": "2026-11-24T14:41:00Z",
+  "started_at": "2026-11-25T16:46:09.737277Z",
+  "summary": {
+    "all_hours": {
+      "max_ms": 19317.7,
+      "median_ms": 325.95,
+      "n": 1738,
+      "over_300_ms": 909,
+      "p95_ms": 3855.8099999999963
+    },
+    "outside_agent_windows": {
+      "max_ms": 12237.7,
+      "median_ms": 253.35,
+      "n": 1024,
+      "over_300_ms": 456,
+      "p95_ms": 2663.114999999997
+    },
+    "per_hour": [
+      {
+        "max_ms": 5265.8,
+        "median_ms": 194.9,
+        "n": 71,
+        "over_300_ms": 23,
+        "p95_ms": 1037.95,
+        "singapore_hour": 0
+      },
+      {
+        "max_ms": 6226.9,
+        "median_ms": 741.05,
+        "n": 72,
+        "over_300_ms": 72,
+        "p95_ms": 4685.710000000005,
+        "singapore_hour": 1
+      },
+      {
+        "max_ms": 12237.7,
+        "median_ms": 1915.0,
+        "n": 71,
+        "over_300_ms": 71,
+        "p95_ms": 6262.25,
+        "singapore_hour": 2
+      },
+      {
+        "max_ms": 2688.7,
+        "median_ms": 686.0,
+        "n": 72,
+        "over_300_ms": 72,
+        "p95_ms": 1870.7700000000004,
+        "singapore_hour": 3
+      },
+      {
+        "max_ms": 3297.3,
+        "median_ms": 1026.6,
+        "n": 72,
+        "over_300_ms": 72,
+        "p95_ms": 2244.9700000000003,
+        "singapore_hour": 4
+      },
+      {
+        "max_ms": 16100.0,
+        "median_ms": 1389.75,
+        "n": 72,
+        "over_300_ms": 72,
+        "p95_ms": 13382.600000000004,
+        "singapore_hour": 5
+      },
+      {
+        "max_ms": 19317.7,
+        "median_ms": 2417.6499999999996,
+        "n": 66,
+        "over_300_ms": 66,
+        "p95_ms": 15610.7,
+        "singapore_hour": 6
+      },
+      {
+        "max_ms": 3851.4,
+        "median_ms": 306.25,
+        "n": 70,
+        "over_300_ms": 36,
+        "p95_ms": 2044.2049999999992,
+        "singapore_hour": 7
+      },
+      {
+        "max_ms": 495.9,
+        "median_ms": 201.2,
+        "n": 72,
+        "over_300_ms": 18,
+        "p95_ms": 387.535,
+        "singapore_hour": 8
+      },
+      {
+        "max_ms": 1472.7,
+        "median_ms": 201.8,
+        "n": 72,
+        "over_300_ms": 22,
+        "p95_ms": 1208.345,
+        "singapore_hour": 9
+      },
+      {
+        "max_ms": 428.8,
+        "median_ms": 201.7,
+        "n": 72,
+        "over_300_ms": 9,
+        "p95_ms": 354.845,
+        "singapore_hour": 10
+      },
+      {
+        "max_ms": 439.4,
+        "median_ms": 202.0,
+        "n": 72,
+        "over_300_ms": 13,
+        "p95_ms": 391.63500000000005,
+        "singapore_hour": 11
+      },
+      {
+        "max_ms": 647.1,
+        "median_ms": 255.9,
+        "n": 72,
+        "over_300_ms": 24,
+        "p95_ms": 513.105,
+        "singapore_hour": 12
+      },
+      {
+        "max_ms": 6250.1,
+        "median_ms": 347.4,
+        "n": 66,
+        "over_300_ms": 36,
+        "p95_ms": 3221.4500000000003,
+        "singapore_hour": 13
+      },
+      {
+        "max_ms": 3935.9,
+        "median_ms": 236.95,
+        "n": 72,
+        "over_300_ms": 29,
+        "p95_ms": 2211.1000000000004,
+        "singapore_hour": 14
+      },
+      {
+        "max_ms": 500.6,
+        "median_ms": 222.25,
+        "n": 72,
+        "over_300_ms": 14,
+        "p95_ms": 381.97499999999997,
+        "singapore_hour": 15
+      },
+      {
+        "max_ms": 393.2,
+        "median_ms": 185.45,
+        "n": 72,
+        "over_300_ms": 7,
+        "p95_ms": 336.81000000000006,
+        "singapore_hour": 16
+      },
+      {
+        "max_ms": 416.4,
+        "median_ms": 190.7,
+        "n": 72,
+        "over_300_ms": 12,
+        "p95_ms": 371.7550000000001,
+        "singapore_hour": 17
+      },
+      {
+        "max_ms": 500.8,
+        "median_ms": 188.0,
+        "n": 72,
+        "over_300_ms": 12,
+        "p95_ms": 377.23,
+        "singapore_hour": 18
+      },
+      {
+        "max_ms": 456.1,
+        "median_ms": 191.05,
+        "n": 72,
+        "over_300_ms": 12,
+        "p95_ms": 364.12,
+        "singapore_hour": 19
+      },
+      {
+        "max_ms": 2511.2,
+        "median_ms": 224.5,
+        "n": 72,
+        "over_300_ms": 26,
+        "p95_ms": 1847.1500000000015,
+        "singapore_hour": 20
+      },
+      {
+        "max_ms": 3880.8,
+        "median_ms": 730.45,
+        "n": 72,
+        "over_300_ms": 72,
+        "p95_ms": 1930.2250000000008,
+        "singapore_hour": 21
+      },
+      {
+        "max_ms": 10336.4,
+        "median_ms": 932.2,
+        "n": 96,
+        "over_300_ms": 81,
+        "p95_ms": 6433.125,
+        "singapore_hour": 22
+      },
+      {
+        "max_ms": 5555.7,
+        "median_ms": 309.45000000000005,
+        "n": 74,
+        "over_300_ms": 38,
+        "p95_ms": 3900.679999999998,
+        "singapore_hour": 23
+      }
+    ],
+    "windows": [
+      {
+        "end": "2026-11-25T01:07:00Z",
+        "frames_inside": 421,
+        "label": "Phase 10 integration and fix steps (R0 checks 19:10-19:50Z; helper runs rehearsal1, runA, runA2, runB, runC 19:50:45-21:13:14Z; hand checks on the emulator; fix step; final runs 23:54:29-00:31:14Z; whole backend suite 00:47:16-01:06:09Z; clean-up to 01:07Z) - some parts may have been light",
+        "start": "2026-11-24T19:09:00Z",
+        "status": "found"
+      },
+      {
+        "end": "2026-11-25T03:31:26Z",
+        "frames_inside": 24,
+        "label": "demo_waits implement step tests incl. whole backend suite 03:11:33-03:31:26Z",
+        "start": "2026-11-25T03:08:50Z",
+        "status": "found"
+      },
+      {
+        "end": "2026-11-25T04:12:00Z",
+        "frames_inside": 46,
+        "label": "demo_waits rebuild step (dataset build, training, final run, APK build, emulator)",
+        "start": "2026-11-25T03:33:00Z",
+        "status": "found"
+      },
+      {
+        "end": "2026-11-25T04:51:11Z",
+        "frames_inside": 24,
+        "label": "backend suite fix_pytest_full (demo_waits fix step)",
+        "start": "2026-11-25T04:30:21Z",
+        "status": "found"
+      },
+      {
+        "end": "2026-11-25T05:48:00Z",
+        "frames_inside": 9,
+        "label": "pin_notice scout: flutter test on ten files",
+        "start": "2026-11-25T05:42:00Z",
+        "status": "found"
+      },
+      {
+        "end": "2026-11-25T07:04:00Z",
+        "frames_inside": 30,
+        "label": "pin_notice implement: flutter tests and mutation runs",
+        "start": "2026-11-25T06:40:00Z",
+        "status": "found"
+      },
+      {
+        "end": "2026-11-25T07:48:00Z",
+        "frames_inside": 54,
+        "label": "pin_notice emulator step: APK build, emulator, Phase 10 helper pin_notice_e2e",
+        "start": "2026-11-25T07:06:00Z",
+        "status": "found"
+      },
+      {
+        "end": "2026-11-25T08:02:00Z",
+        "frames_inside": 9,
+        "label": "pin_notice review: flutter test probes",
+        "start": "2026-11-25T07:53:00Z",
+        "status": "found"
+      },
+      {
+        "end": "2026-11-25T11:44:00Z",
+        "frames_inside": 20,
+        "label": "pin_notice fix: flutter tests",
+        "start": "2026-11-25T11:27:00Z",
+        "status": "found"
+      },
+      {
+        "end": "2026-11-25T14:26:00Z",
+        "frames_inside": 35,
+        "label": "Phase 11 Build step tests, mutation runs, flutter analyze",
+        "start": "2026-11-25T13:57:00Z",
+        "status": "found"
+      },
+      {
+        "end": "2026-11-25T15:18:25Z",
+        "frames_inside": 42,
+        "label": "Phase 11 Suites step (backend suite, flutter test, analyze, Gradle build, emulator)",
+        "start": "2026-11-25T14:28:51Z",
+        "status": "found"
+      },
+      {
+        "end": null,
+        "frames_inside": 0,
+        "label": "Phase 10 contract and writer steps on 24 Nov before 19:09Z (whether they ran heavy work is not known)",
+        "start": null,
+        "status": "time not found"
+      }
+    ]
+  },
+  "target_ms": 300.0
+}

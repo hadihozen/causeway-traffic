@@ -1,0 +1,26 @@
+{
+  "label": "EMPTY_TEST_DB",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/predictions/WOODLANDS/history?hours=1&horizon=30",
+    "auth": "none",
+    "body": null
+  },
+  "status": 200,
+  "elapsed_ms_on_shared_cpu": 38,
+  "headers": {
+    "content-length": "255",
+    "content-type": "application/json"
+  },
+  "body": {
+    "retrieved_at": "2026-11-21T16:25:44.271307Z",
+    "checkpoint_code": "WOODLANDS",
+    "has_camera_coverage": true,
+    "paired_checkpoint": "JB_CIQ",
+    "start": "2026-11-21T15:25:44.271307Z",
+    "end": "2026-11-21T16:25:44.271307Z",
+    "data_source": "real",
+    "truncated": false,
+    "rows": []
+  }
+}

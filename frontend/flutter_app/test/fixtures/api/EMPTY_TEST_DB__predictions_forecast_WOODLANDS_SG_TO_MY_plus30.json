@@ -1,0 +1,34 @@
+{
+  "label": "EMPTY_TEST_DB",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/predictions/forecast",
+    "auth": "none",
+    "body": {
+      "checkpoint_id": "WOODLANDS",
+      "direction": "SG_TO_MY",
+      "departure_time": "2026-11-22T00:55:44+08:00"
+    }
+  },
+  "status": 200,
+  "elapsed_ms_on_shared_cpu": 36,
+  "headers": {
+    "content-length": "359",
+    "content-type": "application/json"
+  },
+  "body": {
+    "retrieved_at": "2026-11-21T16:25:44.313230Z",
+    "checkpoint_code": "WOODLANDS",
+    "direction": "SG_TO_MY",
+    "departure_time": "2026-11-21T16:55:44Z",
+    "status": "no_forecast_yet",
+    "generated_at": null,
+    "age_seconds": null,
+    "is_paired_estimate": false,
+    "source_checkpoint": null,
+    "offset_minutes": null,
+    "prediction": null,
+    "data_source": "real",
+    "note": "no forecast has been stored yet"
+  }
+}

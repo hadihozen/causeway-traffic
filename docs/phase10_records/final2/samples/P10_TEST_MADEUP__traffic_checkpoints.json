@@ -1,0 +1,75 @@
+{
+  "label": "P10_TEST_MADEUP",
+  "note": "TEST MODE on the test database causeway_traffic_test. Camera frames, weather and holidays are real. The forecaster is trained on a MADE-UP dataset; every level, score and forecast class is a pipeline value, not a traffic condition; a report or an account in this file is MADE-UP. Not a result.",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/traffic/checkpoints",
+    "auth": "none",
+    "body": null
+  },
+  "status": 200,
+  "body": {
+    "checkpoints": [
+      {
+        "id": 1,
+        "code": "WOODLANDS",
+        "name": "Woodlands Checkpoint",
+        "country_code": "SG",
+        "crossing": "CAUSEWAY",
+        "latitude": 1.446,
+        "longitude": 103.7686,
+        "has_camera_coverage": true,
+        "paired_checkpoint": {
+          "id": 3,
+          "code": "JB_CIQ",
+          "name": "Bangunan Sultan Iskandar (Johor Bahru CIQ)"
+        }
+      },
+      {
+        "id": 2,
+        "code": "TUAS",
+        "name": "Tuas Checkpoint",
+        "country_code": "SG",
+        "crossing": "SECOND_LINK",
+        "latitude": 1.3484,
+        "longitude": 103.6358,
+        "has_camera_coverage": true,
+        "paired_checkpoint": {
+          "id": 4,
+          "code": "SECOND_LINK",
+          "name": "Kompleks Sultan Abu Bakar (Second Link CIQ)"
+        }
+      },
+      {
+        "id": 3,
+        "code": "JB_CIQ",
+        "name": "Bangunan Sultan Iskandar (Johor Bahru CIQ)",
+        "country_code": "MY",
+        "crossing": "CAUSEWAY",
+        "latitude": 1.465,
+        "longitude": 103.7667,
+        "has_camera_coverage": false,
+        "paired_checkpoint": {
+          "id": 1,
+          "code": "WOODLANDS",
+          "name": "Woodlands Checkpoint"
+        }
+      },
+      {
+        "id": 4,
+        "code": "SECOND_LINK",
+        "name": "Kompleks Sultan Abu Bakar (Second Link CIQ)",
+        "country_code": "MY",
+        "crossing": "SECOND_LINK",
+        "latitude": 1.3776,
+        "longitude": 103.5989,
+        "has_camera_coverage": false,
+        "paired_checkpoint": {
+          "id": 2,
+          "code": "TUAS",
+          "name": "Tuas Checkpoint"
+        }
+      }
+    ]
+  }
+}

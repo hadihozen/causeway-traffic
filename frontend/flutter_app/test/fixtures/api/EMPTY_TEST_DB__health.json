@@ -1,0 +1,22 @@
+{
+  "label": "EMPTY_TEST_DB",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/health",
+    "auth": "none",
+    "body": null
+  },
+  "status": 200,
+  "elapsed_ms_on_shared_cpu": 13,
+  "headers": {
+    "content-length": "117",
+    "content-type": "application/json"
+  },
+  "body": {
+    "status": "ok",
+    "app_env": "test",
+    "demo_mode": false,
+    "database_mode": "test",
+    "server_time": "2026-11-21T16:25:43.225391Z"
+  }
+}

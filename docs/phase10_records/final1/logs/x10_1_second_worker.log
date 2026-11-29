@@ -1,0 +1,4 @@
+2026-11-25 00:00:28,403 INFO app.workers.startup scheduler starting: app_env=test database_mode=test database=causeway_traffic_test traffic_image_source=datagovsg
+2026-11-25 00:00:28,641 INFO app.workers.startup database-mode guard passed: connected to 'causeway_traffic_test' in mode 'test'
+2026-11-25 00:00:28,701 ERROR app.workers.startup start refused: another 'scheduler' process is already running on this database
+another 'scheduler' process is already running on this database

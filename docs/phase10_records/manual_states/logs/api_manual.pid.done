@@ -1,0 +1,7 @@
+{
+  "exit_code": 3,
+  "asked_why": "stop_file",
+  "forced": false,
+  "seconds_from_ask_to_exit": 0.25,
+  "finished_utc": "2026-11-25T00:37:46Z"
+}

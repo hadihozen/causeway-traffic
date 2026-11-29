@@ -1,0 +1,24 @@
+{
+  "label": "EMPTY_TEST_DB",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "auth": "registered bearer",
+    "body": null
+  },
+  "status": 200,
+  "elapsed_ms_on_shared_cpu": 18,
+  "headers": {
+    "content-length": "228",
+    "content-type": "application/json"
+  },
+  "body": {
+    "id": "f6a7b10f-4bf0-4f35-9a04-6815dd7aa869",
+    "email": "made-up-guest2@example.test",
+    "display_name": "Made Up",
+    "is_guest": false,
+    "role": "user",
+    "created_at": "2026-11-21T16:25:45.316216Z",
+    "last_login_at": "2026-11-21T16:25:45.463326Z"
+  }
+}

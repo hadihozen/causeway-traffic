@@ -1,0 +1,61 @@
+SYNTHETIC DEMONSTRATION DATA - invented, not real traffic, not a result.
+Table 1 (D1). Mean invented car wait in minutes by Singapore hour, whole reset (13 Sept to 24 Nov 2026, all day types).
+hour | WOODLANDS MY_TO_SG | WOODLANDS SG_TO_MY | TUAS MY_TO_SG | TUAS SG_TO_MY
+05 | 35.8 (n=127) | 15.3 (n=122) | 19.4 (n=139) | 10.4 (n=128)
+06 | 42.1 (n=132) | 20.0 (n=129) | 22.2 (n=98) | 11.8 (n=147)
+07 | 35.2 (n=142) | 24.0 (n=117) | 20.2 (n=127) | 13.3 (n=113)
+08 | 26.0 (n=140) | 23.2 (n=138) | 13.4 (n=123) | 14.1 (n=144)
+09 | 16.3 (n=137) | 20.6 (n=123) | 10.4 (n=118) | 12.1 (n=107)
+10 | 12.6 (n=143) | 16.1 (n=129) | 8.8 (n=149) | 10.4 (n=132)
+11 | 11.8 (n=111) | 12.9 (n=125) | 9.0 (n=133) | 8.9 (n=144)
+12 | 11.7 (n=134) | 11.8 (n=116) | 8.1 (n=130) | 9.0 (n=127)
+13 | 14.0 (n=131) | 12.3 (n=114) | 10.0 (n=149) | 9.7 (n=153)
+14 | 16.7 (n=138) | 17.8 (n=115) | 10.0 (n=132) | 10.4 (n=119)
+15 | 21.3 (n=134) | 25.6 (n=125) | 12.3 (n=124) | 14.9 (n=161)
+16 | 24.2 (n=100) | 36.5 (n=124) | 15.7 (n=126) | 19.1 (n=133)
+17 | 27.1 (n=131) | 47.6 (n=112) | 15.6 (n=131) | 24.3 (n=133)
+18 | 27.9 (n=141) | 54.2 (n=132) | 15.2 (n=158) | 27.1 (n=121)
+19 | 21.7 (n=132) | 48.7 (n=122) | 12.2 (n=127) | 26.3 (n=116)
+20 | 15.6 (n=133) | 35.9 (n=124) | 10.7 (n=145) | 20.1 (n=115)
+21 | 13.0 (n=141) | 25.5 (n=126) | 9.0 (n=136) | 14.9 (n=150)
+22 | 12.1 (n=141) | 17.5 (n=138) | 8.2 (n=128) | 10.7 (n=148)
+hours with waits per pair: {'WOODLANDS/MY_TO_SG': (5, 22), 'WOODLANDS/SG_TO_MY': (5, 22), 'TUAS/MY_TO_SG': (5, 22), 'TUAS/SG_TO_MY': (5, 22)}
+
+Table 2 (D2). WORKING_DAY pattern of the active historical average: median wait in minutes (congestion class) by hour.
+hour | WOODLANDS MY_TO_SG | WOODLANDS SG_TO_MY | TUAS MY_TO_SG | TUAS SG_TO_MY
+00 | - | - | - | -
+01 | - | - | - | -
+02 | - | - | - | -
+03 | - | - | - | -
+04 | - | - | - | -
+05 | 41.1 (HIGH, n=45) | 17.2 (LOW, n=32) | 21.3 (HIGH, n=41) | 9.8 (LOW, n=47)
+06 | 47.7 (SEVERE, n=36) | 20.6 (MODERATE, n=37) | 22.0 (SEVERE, n=32) | 11.7 (MODERATE, n=59)
+07 | 41.7 (HIGH, n=42) | 24.5 (MODERATE, n=40) | 22.5 (HIGH, n=27) | 13.8 (MODERATE, n=47)
+08 | 27.5 (MODERATE, n=49) | 21.0 (MODERATE, n=47) | 12.9 (MODERATE, n=40) | 13.3 (MODERATE, n=36)
+09 | 15.8 (LOW, n=39) | 21.9 (MODERATE, n=33) | 9.7 (LOW, n=36) | 11.9 (MODERATE, n=34)
+10 | 13.0 (LOW, n=47) | 14.2 (LOW, n=35) | 10.8 (LOW, n=48) | 10.9 (LOW, n=47)
+11 | 11.1 (LOW, n=32) | 11.7 (LOW, n=45) | 9.0 (LOW, n=40) | 8.7 (LOW, n=48)
+12 | 12.2 (LOW, n=30) | 11.0 (LOW, n=39) | 8.7 (LOW, n=37) | 8.9 (LOW, n=40)
+13 | 12.0 (LOW, n=33) | 13.2 (LOW, n=31) | 12.5 (LOW, n=38) | 9.5 (LOW, n=49)
+14 | 15.1 (LOW, n=46) | 18.5 (LOW, n=41) | 10.0 (LOW, n=25) | 10.1 (LOW, n=43)
+15 | 21.3 (MODERATE, n=45) | 25.3 (MODERATE, n=51) | 12.3 (MODERATE, n=34) | 14.5 (MODERATE, n=56)
+16 | 24.5 (MODERATE, n=37) | 35.5 (HIGH, n=46) | 16.7 (MODERATE, n=41) | 17.9 (HIGH, n=41)
+17 | 26.8 (HIGH, n=44) | 43.6 (HIGH, n=37) | 14.5 (MODERATE, n=43) | 23.8 (HIGH, n=40)
+18 | 29.0 (MODERATE, n=50) | 50.1 (HIGH, n=34) | 14.5 (MODERATE, n=52) | 23.3 (HIGH, n=40)
+19 | 20.8 (MODERATE, n=38) | 44.1 (HIGH, n=45) | 11.1 (MODERATE, n=34) | 25.9 (HIGH, n=38)
+20 | 14.7 (LOW, n=37) | 35.5 (HIGH, n=37) | 11.5 (LOW, n=41) | 20.5 (HIGH, n=34)
+21 | 12.3 (LOW, n=46) | 27.6 (MODERATE, n=37) | 8.0 (LOW, n=45) | 15.5 (MODERATE, n=46)
+22 | 12.0 (LOW, n=46) | 18.7 (LOW, n=38) | 7.2 (LOW, n=40) | 9.4 (LOW, n=50)
+23 | - | - | - | -
+
+Pass rules of the contract (D2):
+  WOODLANDS MY_TO_SG: hours with a median 5 to 22 (18 cells); largest median 47.7 at hour 06; hour 12 median 12.2; ratio 3.91; peak window 5 to 8; PASS; fallback cells 0
+      D1: largest mean 42.1 at hour 06; hour 12 mean 11.7
+  WOODLANDS SG_TO_MY: hours with a median 5 to 22 (18 cells); largest median 50.1 at hour 18; hour 12 median 11.0; ratio 4.55; peak window 17 to 20; PASS; fallback cells 0
+      D1: largest mean 54.2 at hour 18; hour 12 mean 11.8
+  TUAS MY_TO_SG: hours with a median 5 to 22 (18 cells); largest median 22.5 at hour 07; hour 12 median 8.7; ratio 2.59; peak window 5 to 8; PASS; fallback cells 0
+      D1: largest mean 22.2 at hour 06; hour 12 mean 8.1
+  TUAS SG_TO_MY: hours with a median 5 to 22 (18 cells); largest median 25.9 at hour 19; hour 12 median 8.9; ratio 2.91; peak window 17 to 20; PASS; fallback cells 0
+      D1: largest mean 27.1 at hour 18; hour 12 mean 9.0
+cells with a median in total: 72 (contract expects 72)
+night hours 23 and 0 to 4 with a median: 0

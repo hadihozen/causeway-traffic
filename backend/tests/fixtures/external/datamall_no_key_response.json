@@ -1,0 +1,18 @@
+{
+  "_about": "Record of a real refusal. LTA DataMall Traffic-Imagesv2 called with NO AccountKey header. The body is plain text, not JSON; 'body_text' holds it exactly as received.",
+  "request": {
+    "method": "GET",
+    "url": "https://datamall2.mytransport.sg/ltaodataservice/Traffic-Imagesv2",
+    "headers": {
+      "User-Agent": "traffic-collector/0.1"
+    }
+  },
+  "fetched_at_utc": "2026-11-14T17:46:21+00:00",
+  "status": 404,
+  "headers": {
+    "content-type": "text/plain; charset=utf-8",
+    "content-length": "31",
+    "cache-control": "max-age=0, no-cache, no-store"
+  },
+  "body_text": "The requested API was not found"
+}

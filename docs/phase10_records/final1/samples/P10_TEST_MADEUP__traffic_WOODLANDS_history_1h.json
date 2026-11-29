@@ -1,0 +1,100 @@
+{
+  "label": "P10_TEST_MADEUP",
+  "note": "TEST MODE on the test database causeway_traffic_test. Camera frames, weather and holidays are real. The forecaster is trained on a MADE-UP dataset; every level, score and forecast class is a pipeline value, not a traffic condition; a report or an account in this file is MADE-UP. Not a result.",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/traffic/WOODLANDS/history?hours=1",
+    "auth": "none",
+    "body": null
+  },
+  "status": 200,
+  "body": {
+    "checkpoint_code": "WOODLANDS",
+    "checkpoint_name": "Woodlands Checkpoint",
+    "has_camera_coverage": true,
+    "paired_checkpoint": {
+      "id": 3,
+      "code": "JB_CIQ",
+      "name": "Bangunan Sultan Iskandar (Johor Bahru CIQ)"
+    },
+    "retrieved_at": "2026-11-25T00:00:30.040917Z",
+    "window_start": "2026-11-24T23:00:30.040917Z",
+    "window_end": "2026-11-25T00:00:30.040917Z",
+    "bucket_seconds": 300,
+    "data_source": "real",
+    "directions": [
+      {
+        "direction": "SG_TO_MY",
+        "status": "ok",
+        "regions_confirmed": 1,
+        "regions_unconfirmed": 0,
+        "buckets": [
+          {
+            "bucket_start": "2026-11-24T23:55:00Z",
+            "bucket_end": "2026-11-25T00:00:00Z",
+            "is_complete": true,
+            "regions_reporting": 1,
+            "counts": {
+              "car": 0,
+              "motorcycle": 0,
+              "bus": 0,
+              "heavy_vehicle": 1,
+              "total": 1
+            },
+            "vehicle_density": 0.09588403,
+            "median_spacing": null,
+            "saturated_fraction": 0.0,
+            "mean_detection_confidence": 0.3810457,
+            "congestion_score": 6.529467666666666,
+            "congestion_level": "LOW",
+            "level_is_provisional": false,
+            "level_unavailable_reason": null,
+            "detector_version": "yolov10n-coco-1280-p1",
+            "detector_status": "provisional",
+            "detector_accuracy": "not measured: no labelled frame exists",
+            "thresholds_version": "random_forest/madeup-p10-r20261124t235549"
+          }
+        ]
+      },
+      {
+        "direction": "MY_TO_SG",
+        "status": "ok",
+        "regions_confirmed": 1,
+        "regions_unconfirmed": 0,
+        "buckets": [
+          {
+            "bucket_start": "2026-11-24T23:55:00Z",
+            "bucket_end": "2026-11-25T00:00:00Z",
+            "is_complete": true,
+            "regions_reporting": 1,
+            "counts": {
+              "car": 3,
+              "motorcycle": 0,
+              "bus": 0,
+              "heavy_vehicle": 1,
+              "total": 4
+            },
+            "vehicle_density": 0.08783902,
+            "median_spacing": 0.2121791,
+            "saturated_fraction": 0.0,
+            "mean_detection_confidence": 0.36556208,
+            "congestion_score": 42.52199733333333,
+            "congestion_level": "LOW",
+            "level_is_provisional": false,
+            "level_unavailable_reason": null,
+            "detector_version": "yolov10n-coco-1280-p1",
+            "detector_status": "provisional",
+            "detector_accuracy": "not measured: no labelled frame exists",
+            "thresholds_version": "random_forest/madeup-p10-r20261124t235549"
+          }
+        ]
+      }
+    ],
+    "level_rule": {
+      "rule": "serving_forecaster",
+      "serving_model_version": "random_forest/madeup-p10-r20261124t235549",
+      "training_data_source": "real",
+      "note": "Levels are worked out when the rows are read, from a score recomputed with the references and class thresholds of the serving forecaster random_forest/madeup-p10-r20261124t235549; the stored score is not used."
+    }
+  }
+}

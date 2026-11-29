@@ -1,0 +1,22 @@
+{
+  "label": "SYNTHETIC_DEMO",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/traffic/NOPE",
+    "auth": "none",
+    "body": null
+  },
+  "status": 404,
+  "elapsed_ms_on_shared_cpu": 36,
+  "headers": {
+    "content-length": "66",
+    "content-type": "application/json"
+  },
+  "body": {
+    "error": {
+      "code": "not_found",
+      "message": "Not found.",
+      "details": []
+    }
+  }
+}

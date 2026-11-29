@@ -1,0 +1,11 @@
+2026-11-25 00:13:31,041 INFO app.workers.startup regions starting: app_env=test database_mode=test database=causeway_traffic_test
+2026-11-25 00:13:31,454 INFO app.workers.startup database-mode guard passed: connected to 'causeway_traffic_test' in mode 'test'
+inserted (unconfirmed): 2701/madeup_p7_woodlands_sg_to_my
+inserted (unconfirmed): 2701/madeup_p7_woodlands_my_to_sg
+inserted (unconfirmed): 4703/madeup_p7_tuas_sg_to_my
+inserted (unconfirmed): 4703/madeup_p7_tuas_my_to_sg
+camera 2702 has no active region: 0 stored frames older than IMAGE_RETENTION_HOURS will be expired by the detection job (JOBD-8)
+camera 2704 has no active region: 0 stored frames older than IMAGE_RETENTION_HOURS will be expired by the detection job (JOBD-8)
+camera 4712 has no active region: 0 stored frames older than IMAGE_RETENTION_HOURS will be expired by the detection job (JOBD-8)
+camera 4713 has no active region: 0 stored frames older than IMAGE_RETENTION_HOURS will be expired by the detection job (JOBD-8)
+committed: inserted=4 replaced=0 unchanged=0 skipped=0

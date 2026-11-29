@@ -1,0 +1,24 @@
+{
+  "label": "EMPTY_TEST_DB",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/auth/refresh",
+    "auth": "none",
+    "body": {
+      "refresh_token": "<first refresh token again>"
+    }
+  },
+  "status": 200,
+  "elapsed_ms_on_shared_cpu": 52,
+  "headers": {
+    "content-length": "309",
+    "content-type": "application/json",
+    "cache-control": "no-store"
+  },
+  "body": {
+    "access_token": "<redacted len=188>",
+    "token_type": "bearer",
+    "expires_in": 1800,
+    "refresh_token": "<redacted len=43>"
+  }
+}

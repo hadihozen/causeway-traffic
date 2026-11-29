@@ -1,0 +1,31 @@
+{
+  "data_source": "real",
+  "format": "forecaster_benchmark_v1",
+  "hardware": {
+    "cpu_count": 16,
+    "library_versions": {
+      "joblib": "1.6.0",
+      "numpy": "2.5.4",
+      "pandas": "3.1.1",
+      "python": "3.13.17",
+      "scikit_learn": "1.9.1",
+      "torch": "2.14.1+cpu"
+    },
+    "machine": "AMD64",
+    "note": "the CPU may be shared with the collector and the detector; timings are then slower",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "torch_threads": 2
+  },
+  "median_ms": 93.73675000097137,
+  "model_type": "random_forest",
+  "note": "Measurements of this PC with the settings below. Not a result for any other PC.",
+  "notice": null,
+  "p95_ms": 107.19958000045152,
+  "passed": true,
+  "runs": 100,
+  "target_p95_ms": 1000.0,
+  "threads": 2,
+  "timed_unit": "one checkpoint and direction: the sample input of 24 steps in, the calibrated outputs of all four horizons out, model already loaded",
+  "version": "sept-nov-v1-r20261124t145947",
+  "warmups": 10
+}

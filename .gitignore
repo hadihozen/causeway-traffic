@@ -1,0 +1,83 @@
+# ---------- Secrets and local configuration (never commit) ----------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.jks
+*.keystore
+key.properties
+# Filled production settings (Phase 12). Only the template is kept.
+deploy/*.env
+deploy/*.env.*
+!deploy/*.env.example
+google-services.json
+GoogleService-Info.plist
+firebase-service-account*.json
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+.ipynb_checkpoints/
+
+# ---------- Data and model artifacts (large / regenerable) ----------
+# Collected camera images and exported datasets stay out of Git.
+# (Patterns end in /* rather than / so the .gitkeep files can be re-included;
+# Git cannot re-include a file whose parent directory is itself ignored.)
+backend/storage/
+ml/data/raw/*
+ml/data/interim/*
+ml/data/processed/*
+ml/data/synthetic/*
+!ml/data/*/.gitkeep
+# ml/data/reference/ IS committed: it holds small hand-maintained datasets
+# such as the official school-holiday calendar.
+# Trained artifacts are versioned in the model_versions table, not in Git.
+ml/models/*
+!ml/models/.gitkeep
+!ml/models/README.md
+*.pt
+*.onnx
+*.joblib
+runs/
+
+# ---------- Database dumps ----------
+backups/
+*.dump
+*.sql.gz
+
+# ---------- Flutter / Dart ----------
+frontend/flutter_app/.dart_tool/
+frontend/flutter_app/build/
+frontend/flutter_app/.flutter-plugins
+frontend/flutter_app/.flutter-plugins-dependencies
+frontend/flutter_app/android/.gradle/
+frontend/flutter_app/android/local.properties
+frontend/flutter_app/android/app/debug/
+frontend/flutter_app/android/app/profile/
+frontend/flutter_app/android/app/release/
+frontend/flutter_app/ios/Pods/
+frontend/flutter_app/ios/.symlinks/
+frontend/flutter_app/ios/Flutter/Flutter.framework
+frontend/flutter_app/ios/Flutter/Flutter.podspec
+frontend/flutter_app/config/*.json
+!frontend/flutter_app/config/*.example.json
+
+# ---------- Editors / OS ----------
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/launch.json
+Thumbs.db
+Desktop.ini
+.DS_Store

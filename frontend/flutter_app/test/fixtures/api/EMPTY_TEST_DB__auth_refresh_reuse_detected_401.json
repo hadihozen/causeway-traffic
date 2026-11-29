@@ -1,0 +1,25 @@
+{
+  "label": "EMPTY_TEST_DB",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/auth/refresh",
+    "auth": "none",
+    "body": {
+      "refresh_token": "<first refresh token, third time>"
+    }
+  },
+  "status": 401,
+  "elapsed_ms_on_shared_cpu": 41,
+  "headers": {
+    "www-authenticate": "Bearer",
+    "content-length": "99",
+    "content-type": "application/json"
+  },
+  "body": {
+    "error": {
+      "code": "invalid_refresh_token",
+      "message": "The refresh token is not valid.",
+      "details": []
+    }
+  }
+}

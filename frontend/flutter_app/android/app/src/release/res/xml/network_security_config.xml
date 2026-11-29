@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Release builds only (Phase 12, contract A1). No plain HTTP to any host.
+     The Dart rule in lib/config/api_config.dart is the real guard (the Dart
+     HTTP stack does not read this file); this file is a second layer for
+     native code. Debug and profile builds keep their own file. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+</network-security-config>

@@ -1,0 +1,16 @@
+{
+  "_about": "Record of a real response that has NO body. Nager.Date v4 does not cover Malaysia: status 204, empty body. 'body_text' is the body exactly as received (empty).",
+  "request": {
+    "method": "GET",
+    "url": "https://nagerholidays.com/api/v4/Holidays/MY/2026",
+    "headers": {
+      "User-Agent": "traffic-collector/0.1"
+    }
+  },
+  "fetched_at_utc": "2026-11-14T17:46:02+00:00",
+  "status": 204,
+  "headers": {
+    "cache-control": "public,max-age=604800"
+  },
+  "body_text": ""
+}

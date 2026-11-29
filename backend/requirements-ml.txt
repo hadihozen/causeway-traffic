@@ -1,0 +1,68 @@
+# backend/requirements-ml.txt
+# Packages of the worker process (python -m app.workers.scheduler) and of
+# the offline training scripts in ml/. Everything in requirements.txt plus
+# the computer-vision and machine-learning stack.
+#
+# Python:  3.13
+# Pinned:  2026-11-11 (latest stable releases on that date, except torch:
+#          see below)
+# Status:  this set was assembled from package metadata. It has NOT been
+#          installed yet. The first real install in Phase 1 is the
+#          compatibility test.
+#
+# Install (PowerShell, virtual environment active, from the project root):
+#     python -m pip install -r backend\requirements-ml.txt
+# The download is large (PyTorch). Use a stable connection.
+
+-r requirements.txt
+
+# --- Where pip may look for PyTorch ----------------------------------
+# The development PC has no NVIDIA GPU, so the CPU-only build is wanted.
+#   - On Windows, the torch wheels on PyPI appear to be CPU-only (inferred
+#     from their size, not from an install).
+#   - On Linux (the Docker image), the torch wheels on PyPI pull in the
+#     large CUDA libraries. The line below adds PyTorch's own CPU index,
+#     so the Docker/Linux build is CPU-only too.
+# pip looks in both PyPI and this index. The CPU index publishes builds
+# with a "+cpu" suffix. Confirm which build was installed after the first
+# install, on Windows and later inside the Docker image:
+#     python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
+# Expected: a version starting with 2.14.1, and False.
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+# --- Deep learning ---------------------------------------------------
+# torch and torchvision must be a matching pair. 2.14.1 + 0.29.1 is the
+# pair documented by PyTorch. torch 2.15.0 exists but was two weeks old
+# on the pin date and not yet on PyTorch's previous-versions page.
+torch==2.14.1
+torchvision==0.29.1
+
+# --- Detector --------------------------------------------------------
+# YOLOv10 through the Ultralytics package. Licence: AGPL-3.0
+# (see docs/architecture.md section 4.2).
+ultralytics==8.4.210
+# The project's own code imports these three directly (Phase 5), so they are
+# pinned here to the versions that were installed and tested on 15 November
+# 2026 instead of being left to Ultralytics' open ranges:
+# - opencv-python (cv2): it decodes every frame, so it makes the pixels the
+#   detector sees. Another version could change the stored features under the
+#   same detector version. 5.0.0.93 is a new major version; detection, the
+#   tests and the Phase 5 smoke test ran with it.
+# - psutil: the benchmark's record of the CPU, the memory and the power.
+# - matplotlib: imported by Ultralytics itself.
+# The worker (python -m app.workers.scheduler) imports cv2 at start even with
+# DETECTION_ENABLED=false, so the worker needs this file, not only
+# requirements.txt.
+opencv-python==5.0.0.93
+psutil==7.2.2
+matplotlib==3.11.2
+
+# --- Classical ML ----------------------------------------------------
+# Random Forest baseline and saving its artifacts.
+scikit-learn==1.9.1
+joblib==1.6.0
+
+# --- Optional --------------------------------------------------------
+# ONNX Runtime: a possible faster way to run an exported detector. Not
+# needed until Phase 5 shows that it is worth it. Uncomment to try it.
+# onnxruntime==1.31.1

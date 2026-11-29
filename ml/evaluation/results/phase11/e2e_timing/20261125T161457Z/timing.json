@@ -1,0 +1,63 @@
+{
+  "first_display": {
+    "ms": 3275.7,
+    "n": 1,
+    "ok": true
+  },
+  "label": "debug build on the Android emulator (AVD causeway_api35) on the same PC, loopback network, demonstration API and worker with SYNTHETIC data, CPU shared with the collector and the demonstration worker. A timing of the software path only, not a result about traffic and not a phone in the field. It includes the refresh indicator's own animations.",
+  "log": "C:\\Users\\hadip\\AppData\\Local\\Temp\\claude\\6752488434730f17\\02f0e6f1-4068-4ab9-9e92-2b959598ceff\\scratchpad\\phase11\\e2e\\flutter_timing.log",
+  "name": "pull released to refresh indicator gone",
+  "p95_method": "numpy.percentile(x, 95), default linear method",
+  "reasons": [
+    "failed repeats: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]",
+    "worst repeat 30056.0 ms is over 5000 ms"
+  ],
+  "refresh": {
+    "all": {
+      "median_ms": 30016.95,
+      "n": 20,
+      "p95_ms": 30055.145,
+      "worst_ms": 30056.0
+    },
+    "count": 20,
+    "failures": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "flagged": [
+      19
+    ],
+    "ok_only": {
+      "median_ms": null,
+      "n": 0,
+      "p95_ms": null,
+      "worst_ms": null
+    },
+    "without_flagged": {
+      "median_ms": 30017.5,
+      "n": 19,
+      "p95_ms": 30055.19,
+      "worst_ms": 30056.0
+    }
+  },
+  "target_ms": 5000.0,
+  "verdict": "fail"
+}

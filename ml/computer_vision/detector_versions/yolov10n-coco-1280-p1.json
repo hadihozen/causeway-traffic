@@ -1,0 +1,53 @@
+{
+  "format": "detector_version_v1",
+  "model_type": "detector",
+  "version": "yolov10n-coco-1280-p1",
+  "framework": "ultralytics",
+  "artifact_path": "pretrained/yolov10n.pt",
+  "training_data_source": "real",
+  "training_database": null,
+  "trained_at": null,
+  "metrics": {},
+  "hyperparameters": {
+    "detection": {
+      "weights_file": "pretrained/yolov10n.pt",
+      "weights_sha256": "11287ed0735678e7ba1ac2a9b3098c049155b3fde123992e724c1264bcc16b6f",
+      "weights_bytes": 5860383,
+      "weights_source": "github.com/ultralytics/assets release v8.4.0, COCO-pretrained, downloaded 15 November 2026 with the owner's permission",
+      "variant": "yolov10n",
+      "library": "ultralytics",
+      "library_version": "8.4.210",
+      "imgsz": 1280,
+      "conf": 0.25,
+      "iou": 0.5,
+      "max_det": 300,
+      "nms": null,
+      "tile": false,
+      "classes": [2, 3, 5, 7],
+      "class_map": {"2": "car", "3": "motorcycle", "5": "bus", "7": "heavy_vehicle"},
+      "input_colour": "BGR",
+      "device": "cpu"
+    },
+    "features": {
+      "definition": "ml_plan_section_3_v1",
+      "assignment": "bottom_centre",
+      "density": "mask_union",
+      "saturation_bins": 10,
+      "saturation_coverage": 0.8,
+      "spacing_min_vehicles": 3,
+      "keep_detections": true,
+      "box_format": "xyxy_normalised_6dp"
+    },
+    "selection": {
+      "status": "provisional",
+      "chosen_on": "measured speed only (two measurements of 15 November 2026 on the development PC, on battery, collector running; pass or fail against 300 ms not settled)",
+      "accuracy": "not measured: no labelled frame exists",
+      "reason": "The selection rule of docs/ml_plan.md section 1 needs the count error on labelled frames, which do not exist yet. yolov10n at input size 1280 passed the 300 ms p95 target in one benchmark (36 frames, p95 222.1 ms at 12 threads) and failed it in another single-frame run (p95 355.4 ms at 12 threads); pass or fail is to be decided by the project benchmark on mains power. The plan explains why 640 is unsuitable for distant vehicles. The final choice after labelling is a new version."
+    }
+  },
+  "notes": [
+    "Training data source is real: the COCO-pretrained weights were adopted; no data of this project was used for training.",
+    "No scoring key: there are no reference values yet, so every congestion_score of this version is NULL and no level is shown.",
+    "Licence: Ultralytics is AGPL-3.0; confirmation by the supervisor is pending (docs/architecture.md, decision 7)."
+  ]
+}

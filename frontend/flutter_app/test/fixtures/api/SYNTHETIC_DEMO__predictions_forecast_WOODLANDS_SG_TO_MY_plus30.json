@@ -1,0 +1,50 @@
+{
+  "label": "SYNTHETIC_DEMO",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/predictions/forecast",
+    "auth": "none",
+    "body": {
+      "checkpoint_id": "WOODLANDS",
+      "direction": "SG_TO_MY",
+      "departure_time": "2026-11-22T00:59:07+08:00"
+    }
+  },
+  "status": 200,
+  "elapsed_ms_on_shared_cpu": 53,
+  "headers": {
+    "content-length": "1014",
+    "content-type": "application/json"
+  },
+  "body": {
+    "retrieved_at": "2026-11-21T16:29:07.875055Z",
+    "checkpoint_code": "WOODLANDS",
+    "direction": "SG_TO_MY",
+    "departure_time": "2026-11-21T16:59:07Z",
+    "status": "ok",
+    "generated_at": "2026-11-21T16:28:05.050071Z",
+    "age_seconds": 62,
+    "is_paired_estimate": false,
+    "source_checkpoint": null,
+    "offset_minutes": 9.1,
+    "prediction": {
+      "horizon_minutes": 30,
+      "target_time": "2026-11-21T16:50:00Z",
+      "is_observation": false,
+      "congestion_level": "LOW",
+      "trend": "stable",
+      "predicted_wait_minutes": 13.6,
+      "wait_lower_minutes": 4.5,
+      "wait_upper_minutes": 22.7,
+      "wait_unavailable_reason": null,
+      "confidence_level": "UNAVAILABLE",
+      "confidence_basis": "calibrated class set spans 1 class(es) (calibration n=1551); calibrated wait interval spans 2 wait class(es) (calibration n=31); UNAVAILABLE: model trained on synthetic data (demonstration)",
+      "method": "random_forest",
+      "model_type": "random_forest",
+      "model_version": "demo-p7-probe-r20261120t111512",
+      "data_source": "synthetic"
+    },
+    "data_source": "synthetic",
+    "note": "the stored forecast whose target time is nearest the departure time"
+  }
+}

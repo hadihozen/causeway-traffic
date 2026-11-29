@@ -1,0 +1,145 @@
+{
+  "accepted_wait_labels": 0,
+  "c1": {
+    "per_pair": {
+      "TUAS/MY_TO_SG": {
+        "agree": 278,
+        "disagree": 0,
+        "n": 278,
+        "no_level": 0
+      },
+      "TUAS/SG_TO_MY": {
+        "agree": 277,
+        "disagree": 0,
+        "n": 277,
+        "no_level": 0
+      },
+      "WOODLANDS/MY_TO_SG": {
+        "agree": 279,
+        "disagree": 0,
+        "n": 279,
+        "no_level": 0
+      },
+      "WOODLANDS/SG_TO_MY": {
+        "agree": 278,
+        "disagree": 0,
+        "n": 278,
+        "no_level": 0
+      }
+    },
+    "total": {
+      "agree": 1112,
+      "disagree": 0,
+      "n": 1112,
+      "no_level": 0
+    }
+  },
+  "c4_late_rows": 0,
+  "c4_rows_affected": 0,
+  "c5_rows_written_after_cutoff": 0,
+  "c6_duplicate_groups": 0,
+  "c6_duplicate_rows": 0,
+  "capped_horizons": {
+    "2": [
+      0,
+      30,
+      60,
+      120
+    ],
+    "3": [
+      60,
+      120
+    ]
+  },
+  "code_sha256": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "api_timing.py": "fe5dc0a5a9250e3f5691a17af349f5568fb6b2305f7b1854f59091dad0f65bfd",
+    "detector_service.py": "74f514e14c05c0e84267871c32e7f29fc6ded0124516b8ede8aee0a818448665",
+    "readonly.py": "f9be9a9a038c07019e2e4732d5b27877d9fe04ea1e4ca0e80e42367108d375f9",
+    "stored_scoring.py": "959af0ed46b76870a0c7c6aeee5a157a99f1d19a3c9bacb21f52c2d2ea997e32",
+    "timing_summary.py": "22ba50304d89590fb52e538bfbc5f36bce857458f7ddd680b0ae84d63a022440"
+  },
+  "cutoff": "2026-11-25T15:05:00Z",
+  "cutoff_sgt": "2026-11-25 23:05 SGT",
+  "database_name": "causeway_traffic",
+  "dataset_for_peak_hours": "ml\\data\\processed\\sept_nov_v1",
+  "finished_at": "2026-11-25T16:45:20.987493Z",
+  "groups": {
+    "excluded:incomplete": 7,
+    "excluded:no_rows": 27,
+    "excluded:not_ended": 156,
+    "not_scored:h0_nowcast": 8,
+    "not_scored:h0_observation": 1112,
+    "not_scored:paired_estimate": 4480,
+    "scored:historical_average": 134,
+    "scored:random_forest": 3036
+  },
+  "output_dir": "C:\\Users\\hadip\\FYP\\traffic_prediction_app\\ml\\evaluation\\results\\phase11\\stored_scoring\\20261125T1505Z_fix_rerun",
+  "peak_hours": {
+    "TUAS/MY_TO_SG": [
+      8,
+      9,
+      15,
+      16,
+      17,
+      18
+    ],
+    "TUAS/SG_TO_MY": [
+      10,
+      11,
+      12,
+      16,
+      17,
+      18
+    ],
+    "WOODLANDS/MY_TO_SG": [
+      9,
+      17,
+      18,
+      21,
+      22,
+      23
+    ],
+    "WOODLANDS/SG_TO_MY": [
+      9,
+      10,
+      16,
+      17,
+      18,
+      19
+    ]
+  },
+  "pgoptions_read_only": true,
+  "provenance_in_snapshot": {
+    "counts": {
+      "model_versions.training_data_source": 0,
+      "prediction_results.data_source": 0,
+      "traffic_records.data_source": 0,
+      "wait_observations.source": 0
+    },
+    "database": "causeway_traffic",
+    "result": "PASS"
+  },
+  "provenance_standalone": {
+    "file": "C:\\Users\\hadip\\FYP\\traffic_prediction_app\\ml\\evaluation\\results\\phase11\\provenance\\provenance_20261125T164457Z.txt",
+    "first_line": "PASS",
+    "lines": [
+      "PASS",
+      "database: causeway_traffic",
+      "traffic_records.data_source: 0",
+      "prediction_results.data_source: 0",
+      "wait_observations.source: 0",
+      "model_versions.training_data_source: 0"
+    ],
+    "modified_utc": "2026-11-25T16:45:01.955965Z"
+  },
+  "read_only_checks": {
+    "default_transaction_read_only": "on",
+    "transaction_read_only": "on"
+  },
+  "rows_loaded": 8960,
+  "rows_matched": 3170,
+  "snapshot_time": "2026-11-25T16:45:19.620644Z",
+  "started_at": "2026-11-25T16:45:17.859799Z",
+  "synthetic_rows_before_cutoff": 0
+}

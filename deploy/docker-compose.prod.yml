@@ -1,0 +1,88 @@
+# deploy/docker-compose.prod.yml - production services for ONE VM.
+#
+# Validated with compose config only (26 November 2026 local). No image was
+# built or pulled, and no container was created or started.
+#
+# A VM that uses the MANAGED database (Supabase).
+# This file differs from deployment_guide 3.3, which puts db, api, worker and
+# a reverse proxy on the VM: this file has no db service and no proxy. HTTPS needs a reverse
+# proxy that this file does not contain. The plan of record is Render (API)
+# plus the worker on the development PC; this file is a later option.
+#
+# Kept apart from the development stack on purpose:
+# - its own project name "causeway-prod", so its containers are
+#   causeway-prod-<service>-1 and never the dev containers;
+# - its own volumes, named causeway_prod_*; the dev volumes are never used;
+# - docker-compose.yml (the owner's dev database) is not changed by it.
+#
+# Settings: APP_ENV and DEMO_MODE are fixed here. Every other value is listed
+# by NAME only, so Compose takes it from the shell that runs Compose. No
+# value is written here, there is no env_file, and nothing is interpolated.
+# The list of names is deploy/production.env.example.
+#
+# Run from the project root (owner only, after R-5 of the runbook):
+#     docker compose -p causeway-prod -f deploy/docker-compose.prod.yml config --no-interpolate
+#
+# Always pass "-p causeway-prod" and "-f deploy/docker-compose.prod.yml" to
+# every command. A COMPOSE_PROJECT_NAME variable in the shell overrides the
+# "name:" line below without a warning; then these services would join the
+# development project "causeway" and its network. "-p" on the command line
+# wins over that variable.
+# Never use --remove-orphans: in the wrong project it would remove the
+# development containers, for example causeway-db-1.
+# Keep --no-interpolate on "config". A plain "config" prints the value of
+# every name-only setting that is set in the shell. Never run "config" in a
+# shell that holds the production values.
+
+name: causeway-prod
+
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+    image: causeway-prod-api:local
+    restart: unless-stopped
+    environment:
+      - APP_ENV=production
+      - DEMO_MODE=false
+      - PORT=10000
+      - DATABASE_URL
+      - JWT_SECRET_KEY
+      - LOG_LEVEL
+      - CORS_ALLOWED_ORIGINS
+      - OBS_ENTRY_ENABLED
+    # This PC only (127.0.0.1). Not 8000, 8001 or 8011, which the
+    # development, demonstration and test-mode APIs use.
+    ports:
+      - "127.0.0.1:18080:10000"
+
+  worker:
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile.worker
+    image: causeway-prod-worker:local
+    restart: unless-stopped
+    environment:
+      - APP_ENV=production
+      - DEMO_MODE=false
+      - LABEL_POOL_ENABLED=false
+      - DATABASE_URL
+      - JWT_SECRET_KEY
+      - LOG_LEVEL
+      - LTA_ACCOUNT_KEY
+      - DATA_GOV_SG_API_KEY
+      - TRAFFIC_IMAGE_SOURCE
+      - DETECTION_ENABLED
+      - FORECAST_ENABLED
+    volumes:
+      - causeway_prod_images:/app/backend/storage/images
+      - causeway_prod_ultralytics:/app/ml/data/interim/ultralytics
+      # The real model files, read-only. Nothing in the container can change them.
+      - ../ml/models:/app/ml/models:ro
+
+volumes:
+  causeway_prod_images:
+    name: causeway_prod_images
+  causeway_prod_ultralytics:
+    name: causeway_prod_ultralytics

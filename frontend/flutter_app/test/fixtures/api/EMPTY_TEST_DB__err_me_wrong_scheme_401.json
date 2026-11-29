@@ -1,0 +1,23 @@
+{
+  "label": "EMPTY_TEST_DB",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "auth": "Token abc",
+    "body": null
+  },
+  "status": 401,
+  "elapsed_ms_on_shared_cpu": 7,
+  "headers": {
+    "www-authenticate": "Bearer",
+    "content-length": "90",
+    "content-type": "application/json"
+  },
+  "body": {
+    "error": {
+      "code": "invalid_token",
+      "message": "The access token is not valid.",
+      "details": []
+    }
+  }
+}

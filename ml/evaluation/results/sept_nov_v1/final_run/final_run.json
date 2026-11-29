@@ -1,0 +1,4305 @@
+{
+  "candidates": [
+    {
+      "artifact_path": "historical_average/sept-nov-v1-r20261124t145947",
+      "coverage_caps": {
+        "classes": {
+          "0": true,
+          "120": true,
+          "30": true,
+          "60": true
+        },
+        "waits": {}
+      },
+      "label_policy": {
+        "bands_passed": {},
+        "outcomes": [
+          {
+            "bands_passed": [],
+            "checks": [
+              {
+                "actual": 0.0,
+                "name": "accepted_labels",
+                "passed": false,
+                "required": 150.0
+              },
+              {
+                "actual": 0.0,
+                "name": "local_dates",
+                "passed": false,
+                "required": 15.0
+              },
+              {
+                "actual": 0.0,
+                "name": "hour_bands",
+                "passed": false,
+                "required": 3.0
+              },
+              {
+                "actual": 0.0,
+                "name": "field_timings",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "calibration_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "test_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": null,
+                "name": "beats_training_median",
+                "passed": false,
+                "required": 0.0
+              }
+            ],
+            "direction": "SG_TO_MY",
+            "enabled": false,
+            "location_code": "WOODLANDS",
+            "note": null,
+            "stage": "final",
+            "synthetic": false,
+            "test_by_horizon": {
+              "0": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "120": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "30": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "60": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              }
+            },
+            "travel_mode": "car"
+          },
+          {
+            "bands_passed": [],
+            "checks": [
+              {
+                "actual": 0.0,
+                "name": "accepted_labels",
+                "passed": false,
+                "required": 150.0
+              },
+              {
+                "actual": 0.0,
+                "name": "local_dates",
+                "passed": false,
+                "required": 15.0
+              },
+              {
+                "actual": 0.0,
+                "name": "hour_bands",
+                "passed": false,
+                "required": 3.0
+              },
+              {
+                "actual": 0.0,
+                "name": "field_timings",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "calibration_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "test_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": null,
+                "name": "beats_training_median",
+                "passed": false,
+                "required": 0.0
+              }
+            ],
+            "direction": "SG_TO_MY",
+            "enabled": false,
+            "location_code": "WOODLANDS",
+            "note": null,
+            "stage": "final",
+            "synthetic": false,
+            "test_by_horizon": {
+              "0": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "120": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "30": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "60": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              }
+            },
+            "travel_mode": "motorcycle"
+          },
+          {
+            "bands_passed": [],
+            "checks": [
+              {
+                "actual": 0.0,
+                "name": "accepted_labels",
+                "passed": false,
+                "required": 150.0
+              },
+              {
+                "actual": 0.0,
+                "name": "local_dates",
+                "passed": false,
+                "required": 15.0
+              },
+              {
+                "actual": 0.0,
+                "name": "hour_bands",
+                "passed": false,
+                "required": 3.0
+              },
+              {
+                "actual": 0.0,
+                "name": "field_timings",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "calibration_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "test_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": null,
+                "name": "beats_training_median",
+                "passed": false,
+                "required": 0.0
+              }
+            ],
+            "direction": "SG_TO_MY",
+            "enabled": false,
+            "location_code": "WOODLANDS",
+            "note": null,
+            "stage": "final",
+            "synthetic": false,
+            "test_by_horizon": {
+              "0": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "120": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "30": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "60": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              }
+            },
+            "travel_mode": "bus"
+          },
+          {
+            "bands_passed": [],
+            "checks": [
+              {
+                "actual": 0.0,
+                "name": "accepted_labels",
+                "passed": false,
+                "required": 150.0
+              },
+              {
+                "actual": 0.0,
+                "name": "local_dates",
+                "passed": false,
+                "required": 15.0
+              },
+              {
+                "actual": 0.0,
+                "name": "hour_bands",
+                "passed": false,
+                "required": 3.0
+              },
+              {
+                "actual": 0.0,
+                "name": "field_timings",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "calibration_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "test_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": null,
+                "name": "beats_training_median",
+                "passed": false,
+                "required": 0.0
+              }
+            ],
+            "direction": "SG_TO_MY",
+            "enabled": false,
+            "location_code": "WOODLANDS",
+            "note": null,
+            "stage": "final",
+            "synthetic": false,
+            "test_by_horizon": {
+              "0": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "120": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "30": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "60": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              }
+            },
+            "travel_mode": "other"
+          },
+          {
+            "bands_passed": [],
+            "checks": [
+              {
+                "actual": 0.0,
+                "name": "accepted_labels",
+                "passed": false,
+                "required": 150.0
+              },
+              {
+                "actual": 0.0,
+                "name": "local_dates",
+                "passed": false,
+                "required": 15.0
+              },
+              {
+                "actual": 0.0,
+                "name": "hour_bands",
+                "passed": false,
+                "required": 3.0
+              },
+              {
+                "actual": 0.0,
+                "name": "field_timings",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "calibration_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "test_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": null,
+                "name": "beats_training_median",
+                "passed": false,
+                "required": 0.0
+              }
+            ],
+            "direction": "MY_TO_SG",
+            "enabled": false,
+            "location_code": "WOODLANDS",
+            "note": null,
+            "stage": "final",
+            "synthetic": false,
+            "test_by_horizon": {
+              "0": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "120": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "30": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "60": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              }
+            },
+            "travel_mode": "car"
+          },
+          {
+            "bands_passed": [],
+            "checks": [
+              {
+                "actual": 0.0,
+                "name": "accepted_labels",
+                "passed": false,
+                "required": 150.0
+              },
+              {
+                "actual": 0.0,
+                "name": "local_dates",
+                "passed": false,
+                "required": 15.0
+              },
+              {
+                "actual": 0.0,
+                "name": "hour_bands",
+                "passed": false,
+                "required": 3.0
+              },
+              {
+                "actual": 0.0,
+                "name": "field_timings",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "calibration_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "test_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": null,
+                "name": "beats_training_median",
+                "passed": false,
+                "required": 0.0
+              }
+            ],
+            "direction": "MY_TO_SG",
+            "enabled": false,
+            "location_code": "WOODLANDS",
+            "note": null,
+            "stage": "final",
+            "synthetic": false,
+            "test_by_horizon": {
+              "0": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "120": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "30": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "60": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              }
+            },
+            "travel_mode": "motorcycle"
+          },
+          {
+            "bands_passed": [],
+            "checks": [
+              {
+                "actual": 0.0,
+                "name": "accepted_labels",
+                "passed": false,
+                "required": 150.0
+              },
+              {
+                "actual": 0.0,
+                "name": "local_dates",
+                "passed": false,
+                "required": 15.0
+              },
+              {
+                "actual": 0.0,
+                "name": "hour_bands",
+                "passed": false,
+                "required": 3.0
+              },
+              {
+                "actual": 0.0,
+                "name": "field_timings",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "calibration_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "test_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": null,
+                "name": "beats_training_median",
+                "passed": false,
+                "required": 0.0
+              }
+            ],
+            "direction": "MY_TO_SG",
+            "enabled": false,
+            "location_code": "WOODLANDS",
+            "note": null,
+            "stage": "final",
+            "synthetic": false,
+            "test_by_horizon": {
+              "0": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "120": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "30": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "60": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              }
+            },
+            "travel_mode": "bus"
+          },
+          {
+            "bands_passed": [],
+            "checks": [
+              {
+                "actual": 0.0,
+                "name": "accepted_labels",
+                "passed": false,
+                "required": 150.0
+              },
+              {
+                "actual": 0.0,
+                "name": "local_dates",
+                "passed": false,
+                "required": 15.0
+              },
+              {
+                "actual": 0.0,
+                "name": "hour_bands",
+                "passed": false,
+                "required": 3.0
+              },
+              {
+                "actual": 0.0,
+                "name": "field_timings",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "calibration_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "test_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": null,
+                "name": "beats_training_median",
+                "passed": false,
+                "required": 0.0
+              }
+            ],
+            "direction": "MY_TO_SG",
+            "enabled": false,
+            "location_code": "WOODLANDS",
+            "note": null,
+            "stage": "final",
+            "synthetic": false,
+            "test_by_horizon": {
+              "0": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "120": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "30": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "60": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              }
+            },
+            "travel_mode": "other"
+          },
+          {
+            "bands_passed": [],
+            "checks": [
+              {
+                "actual": 0.0,
+                "name": "accepted_labels",
+                "passed": false,
+                "required": 150.0
+              },
+              {
+                "actual": 0.0,
+                "name": "local_dates",
+                "passed": false,
+                "required": 15.0
+              },
+              {
+                "actual": 0.0,
+                "name": "hour_bands",
+                "passed": false,
+                "required": 3.0
+              },
+              {
+                "actual": 0.0,
+                "name": "field_timings",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "calibration_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "test_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": null,
+                "name": "beats_training_median",
+                "passed": false,
+                "required": 0.0
+              }
+            ],
+            "direction": "SG_TO_MY",
+            "enabled": false,
+            "location_code": "TUAS",
+            "note": null,
+            "stage": "final",
+            "synthetic": false,
+            "test_by_horizon": {
+              "0": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "120": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "30": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "60": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              }
+            },
+            "travel_mode": "car"
+          },
+          {
+            "bands_passed": [],
+            "checks": [
+              {
+                "actual": 0.0,
+                "name": "accepted_labels",
+                "passed": false,
+                "required": 150.0
+              },
+              {
+                "actual": 0.0,
+                "name": "local_dates",
+                "passed": false,
+                "required": 15.0
+              },
+              {
+                "actual": 0.0,
+                "name": "hour_bands",
+                "passed": false,
+                "required": 3.0
+              },
+              {
+                "actual": 0.0,
+                "name": "field_timings",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "calibration_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "test_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": null,
+                "name": "beats_training_median",
+                "passed": false,
+                "required": 0.0
+              }
+            ],
+            "direction": "SG_TO_MY",
+            "enabled": false,
+            "location_code": "TUAS",
+            "note": null,
+            "stage": "final",
+            "synthetic": false,
+            "test_by_horizon": {
+              "0": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "120": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "30": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "60": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              }
+            },
+            "travel_mode": "motorcycle"
+          },
+          {
+            "bands_passed": [],
+            "checks": [
+              {
+                "actual": 0.0,
+                "name": "accepted_labels",
+                "passed": false,
+                "required": 150.0
+              },
+              {
+                "actual": 0.0,
+                "name": "local_dates",
+                "passed": false,
+                "required": 15.0
+              },
+              {
+                "actual": 0.0,
+                "name": "hour_bands",
+                "passed": false,
+                "required": 3.0
+              },
+              {
+                "actual": 0.0,
+                "name": "field_timings",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "calibration_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "test_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": null,
+                "name": "beats_training_median",
+                "passed": false,
+                "required": 0.0
+              }
+            ],
+            "direction": "SG_TO_MY",
+            "enabled": false,
+            "location_code": "TUAS",
+            "note": null,
+            "stage": "final",
+            "synthetic": false,
+            "test_by_horizon": {
+              "0": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "120": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "30": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "60": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              }
+            },
+            "travel_mode": "bus"
+          },
+          {
+            "bands_passed": [],
+            "checks": [
+              {
+                "actual": 0.0,
+                "name": "accepted_labels",
+                "passed": false,
+                "required": 150.0
+              },
+              {
+                "actual": 0.0,
+                "name": "local_dates",
+                "passed": false,
+                "required": 15.0
+              },
+              {
+                "actual": 0.0,
+                "name": "hour_bands",
+                "passed": false,
+                "required": 3.0
+              },
+              {
+                "actual": 0.0,
+                "name": "field_timings",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "calibration_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "test_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": null,
+                "name": "beats_training_median",
+                "passed": false,
+                "required": 0.0
+              }
+            ],
+            "direction": "SG_TO_MY",
+            "enabled": false,
+            "location_code": "TUAS",
+            "note": null,
+            "stage": "final",
+            "synthetic": false,
+            "test_by_horizon": {
+              "0": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "120": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "30": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "60": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              }
+            },
+            "travel_mode": "other"
+          },
+          {
+            "bands_passed": [],
+            "checks": [
+              {
+                "actual": 0.0,
+                "name": "accepted_labels",
+                "passed": false,
+                "required": 150.0
+              },
+              {
+                "actual": 0.0,
+                "name": "local_dates",
+                "passed": false,
+                "required": 15.0
+              },
+              {
+                "actual": 0.0,
+                "name": "hour_bands",
+                "passed": false,
+                "required": 3.0
+              },
+              {
+                "actual": 0.0,
+                "name": "field_timings",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "calibration_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "test_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": null,
+                "name": "beats_training_median",
+                "passed": false,
+                "required": 0.0
+              }
+            ],
+            "direction": "MY_TO_SG",
+            "enabled": false,
+            "location_code": "TUAS",
+            "note": null,
+            "stage": "final",
+            "synthetic": false,
+            "test_by_horizon": {
+              "0": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "120": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "30": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "60": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              }
+            },
+            "travel_mode": "car"
+          },
+          {
+            "bands_passed": [],
+            "checks": [
+              {
+                "actual": 0.0,
+                "name": "accepted_labels",
+                "passed": false,
+                "required": 150.0
+              },
+              {
+                "actual": 0.0,
+                "name": "local_dates",
+                "passed": false,
+                "required": 15.0
+              },
+              {
+                "actual": 0.0,
+                "name": "hour_bands",
+                "passed": false,
+                "required": 3.0
+              },
+              {
+                "actual": 0.0,
+                "name": "field_timings",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "calibration_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "test_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": null,
+                "name": "beats_training_median",
+                "passed": false,
+                "required": 0.0
+              }
+            ],
+            "direction": "MY_TO_SG",
+            "enabled": false,
+            "location_code": "TUAS",
+            "note": null,
+            "stage": "final",
+            "synthetic": false,
+            "test_by_horizon": {
+              "0": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "120": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "30": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "60": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              }
+            },
+            "travel_mode": "motorcycle"
+          },
+          {
+            "bands_passed": [],
+            "checks": [
+              {
+                "actual": 0.0,
+                "name": "accepted_labels",
+                "passed": false,
+                "required": 150.0
+              },
+              {
+                "actual": 0.0,
+                "name": "local_dates",
+                "passed": false,
+                "required": 15.0
+              },
+              {
+                "actual": 0.0,
+                "name": "hour_bands",
+                "passed": false,
+                "required": 3.0
+              },
+              {
+                "actual": 0.0,
+                "name": "field_timings",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "calibration_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "test_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": null,
+                "name": "beats_training_median",
+                "passed": false,
+                "required": 0.0
+              }
+            ],
+            "direction": "MY_TO_SG",
+            "enabled": false,
+            "location_code": "TUAS",
+            "note": null,
+            "stage": "final",
+            "synthetic": false,
+            "test_by_horizon": {
+              "0": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "120": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "30": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "60": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              }
+            },
+            "travel_mode": "bus"
+          },
+          {
+            "bands_passed": [],
+            "checks": [
+              {
+                "actual": 0.0,
+                "name": "accepted_labels",
+                "passed": false,
+                "required": 150.0
+              },
+              {
+                "actual": 0.0,
+                "name": "local_dates",
+                "passed": false,
+                "required": 15.0
+              },
+              {
+                "actual": 0.0,
+                "name": "hour_bands",
+                "passed": false,
+                "required": 3.0
+              },
+              {
+                "actual": 0.0,
+                "name": "field_timings",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "calibration_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "test_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": null,
+                "name": "beats_training_median",
+                "passed": false,
+                "required": 0.0
+              }
+            ],
+            "direction": "MY_TO_SG",
+            "enabled": false,
+            "location_code": "TUAS",
+            "note": null,
+            "stage": "final",
+            "synthetic": false,
+            "test_by_horizon": {
+              "0": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "120": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "30": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "60": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              }
+            },
+            "travel_mode": "other"
+          }
+        ],
+        "stage": "final",
+        "synthetic": false,
+        "wait_enabled_pairs": []
+      },
+      "metadata_sha256": "764504ae113d909024d7c16b58fb6774fbb0b6a768c94556f554126aae583093",
+      "metrics": {
+        "deciding_metric": 0.332086513112309,
+        "is_winner": false,
+        "rank": 3,
+        "test": {
+          "0": {
+            "abstained": 0,
+            "accuracy": 0.5412130637636081,
+            "class_coverage": 0.8074501962526845,
+            "class_coverage_n": 13503,
+            "class_coverage_se": 0.003442269410162791,
+            "constant_mae": null,
+            "coverage_cap": 1,
+            "f1_macro": 0.3334640887084867,
+            "horizon_minutes": 0,
+            "is_observation": 1,
+            "mae": null,
+            "mae_below_5": null,
+            "mape": null,
+            "mape_excluded": 0,
+            "mape_n": 0,
+            "n": 13503,
+            "precision_macro": 0.4674103501486553,
+            "recall_macro": 0.3519956844494569,
+            "rmse": null,
+            "wait_n": 0
+          },
+          "120": {
+            "abstained": 0,
+            "accuracy": 0.5401133313450641,
+            "class_coverage": 0.80741127348643,
+            "class_coverage_n": 13412,
+            "class_coverage_se": 0.0034539275137019806,
+            "constant_mae": null,
+            "coverage_cap": 1,
+            "f1_macro": 0.3305978924553925,
+            "horizon_minutes": 120,
+            "is_observation": 0,
+            "mae": null,
+            "mae_below_5": null,
+            "mape": null,
+            "mape_excluded": 0,
+            "mape_n": 0,
+            "n": 13412,
+            "precision_macro": 0.4634963432824029,
+            "recall_macro": 0.3495184117489181,
+            "rmse": null,
+            "wait_n": 0
+          },
+          "30": {
+            "abstained": 0,
+            "accuracy": 0.5406068719321732,
+            "class_coverage": 0.8076751450245426,
+            "class_coverage_n": 13446,
+            "class_coverage_se": 0.003449557892028146,
+            "constant_mae": null,
+            "coverage_cap": 1,
+            "f1_macro": 0.3330710021613059,
+            "horizon_minutes": 30,
+            "is_observation": 0,
+            "mae": null,
+            "mae_below_5": null,
+            "mape": null,
+            "mape_excluded": 0,
+            "mape_n": 0,
+            "n": 13446,
+            "precision_macro": 0.46676993304701103,
+            "recall_macro": 0.3517164672245214,
+            "rmse": null,
+            "wait_n": 0
+          },
+          "60": {
+            "abstained": 0,
+            "accuracy": 0.540324985092427,
+            "class_coverage": 0.8078413834227788,
+            "class_coverage_n": 13416,
+            "class_coverage_se": 0.003453412578549853,
+            "constant_mae": null,
+            "coverage_cap": 1,
+            "f1_macro": 0.3325906447202287,
+            "horizon_minutes": 60,
+            "is_observation": 0,
+            "mae": null,
+            "mae_below_5": null,
+            "mape": null,
+            "mape_excluded": 0,
+            "mape_n": 0,
+            "n": 13416,
+            "precision_macro": 0.46633122484250955,
+            "recall_macro": 0.3512668081860755,
+            "rmse": null,
+            "wait_n": 0
+          },
+          "per_pair": {
+            "TUAS/MY_TO_SG": {
+              "0": {
+                "accuracy": 0.6618768328445748,
+                "f1_macro": 0.27967310513770605,
+                "n": 3410
+              },
+              "120": {
+                "accuracy": 0.6645047169811321,
+                "f1_macro": 0.2776036644165863,
+                "n": 3392
+              },
+              "30": {
+                "accuracy": 0.6628420123565755,
+                "f1_macro": 0.28000237884012436,
+                "n": 3399
+              },
+              "60": {
+                "accuracy": 0.6633254716981132,
+                "f1_macro": 0.27950812202571473,
+                "n": 3392
+              }
+            },
+            "TUAS/SG_TO_MY": {
+              "0": {
+                "accuracy": 0.5948795180722891,
+                "f1_macro": 0.4130900709819823,
+                "n": 3320
+              },
+              "120": {
+                "accuracy": 0.5924012158054711,
+                "f1_macro": 0.4091800556085106,
+                "n": 3290
+              },
+              "30": {
+                "accuracy": 0.5918181818181818,
+                "f1_macro": 0.4110256001317098,
+                "n": 3300
+              },
+              "60": {
+                "accuracy": 0.5929526123936817,
+                "f1_macro": 0.41098124349121934,
+                "n": 3292
+              }
+            },
+            "WOODLANDS/MY_TO_SG": {
+              "0": {
+                "accuracy": 0.36283704572098474,
+                "f1_macro": 0.17116641498164742,
+                "n": 3412
+              },
+              "120": {
+                "accuracy": 0.36095547036272485,
+                "f1_macro": 0.17268932095797632,
+                "n": 3391
+              },
+              "30": {
+                "accuracy": 0.36264705882352943,
+                "f1_macro": 0.17129562011184574,
+                "n": 3400
+              },
+              "60": {
+                "accuracy": 0.36202830188679247,
+                "f1_macro": 0.1713936216917086,
+                "n": 3392
+              }
+            },
+            "WOODLANDS/SG_TO_MY": {
+              "0": {
+                "accuracy": 0.546861053257959,
+                "f1_macro": 0.3394155897363862,
+                "n": 3361
+              },
+              "120": {
+                "accuracy": 0.5441749026654688,
+                "f1_macro": 0.334835859760474,
+                "n": 3339
+              },
+              "30": {
+                "accuracy": 0.5467582910068718,
+                "f1_macro": 0.33971483700976385,
+                "n": 3347
+              },
+              "60": {
+                "accuracy": 0.5446107784431138,
+                "f1_macro": 0.3389906987593574,
+                "n": 3340
+              }
+            }
+          }
+        }
+      },
+      "model_type": "historical_average",
+      "version": "sept-nov-v1-r20261124t145947"
+    },
+    {
+      "artifact_path": "random_forest/sept-nov-v1-r20261124t145947",
+      "coverage_caps": {
+        "classes": {
+          "0": false,
+          "120": true,
+          "30": false,
+          "60": true
+        },
+        "waits": {}
+      },
+      "label_policy": {
+        "bands_passed": {},
+        "outcomes": [
+          {
+            "bands_passed": [],
+            "checks": [
+              {
+                "actual": 0.0,
+                "name": "accepted_labels",
+                "passed": false,
+                "required": 150.0
+              },
+              {
+                "actual": 0.0,
+                "name": "local_dates",
+                "passed": false,
+                "required": 15.0
+              },
+              {
+                "actual": 0.0,
+                "name": "hour_bands",
+                "passed": false,
+                "required": 3.0
+              },
+              {
+                "actual": 0.0,
+                "name": "field_timings",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "calibration_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "test_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": null,
+                "name": "beats_training_median",
+                "passed": false,
+                "required": 0.0
+              }
+            ],
+            "direction": "SG_TO_MY",
+            "enabled": false,
+            "location_code": "WOODLANDS",
+            "note": null,
+            "stage": "final",
+            "synthetic": false,
+            "test_by_horizon": {
+              "0": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "120": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "30": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "60": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              }
+            },
+            "travel_mode": "car"
+          },
+          {
+            "bands_passed": [],
+            "checks": [
+              {
+                "actual": 0.0,
+                "name": "accepted_labels",
+                "passed": false,
+                "required": 150.0
+              },
+              {
+                "actual": 0.0,
+                "name": "local_dates",
+                "passed": false,
+                "required": 15.0
+              },
+              {
+                "actual": 0.0,
+                "name": "hour_bands",
+                "passed": false,
+                "required": 3.0
+              },
+              {
+                "actual": 0.0,
+                "name": "field_timings",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "calibration_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "test_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": null,
+                "name": "beats_training_median",
+                "passed": false,
+                "required": 0.0
+              }
+            ],
+            "direction": "SG_TO_MY",
+            "enabled": false,
+            "location_code": "WOODLANDS",
+            "note": null,
+            "stage": "final",
+            "synthetic": false,
+            "test_by_horizon": {
+              "0": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "120": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "30": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "60": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              }
+            },
+            "travel_mode": "motorcycle"
+          },
+          {
+            "bands_passed": [],
+            "checks": [
+              {
+                "actual": 0.0,
+                "name": "accepted_labels",
+                "passed": false,
+                "required": 150.0
+              },
+              {
+                "actual": 0.0,
+                "name": "local_dates",
+                "passed": false,
+                "required": 15.0
+              },
+              {
+                "actual": 0.0,
+                "name": "hour_bands",
+                "passed": false,
+                "required": 3.0
+              },
+              {
+                "actual": 0.0,
+                "name": "field_timings",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "calibration_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "test_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": null,
+                "name": "beats_training_median",
+                "passed": false,
+                "required": 0.0
+              }
+            ],
+            "direction": "SG_TO_MY",
+            "enabled": false,
+            "location_code": "WOODLANDS",
+            "note": null,
+            "stage": "final",
+            "synthetic": false,
+            "test_by_horizon": {
+              "0": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "120": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "30": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "60": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              }
+            },
+            "travel_mode": "bus"
+          },
+          {
+            "bands_passed": [],
+            "checks": [
+              {
+                "actual": 0.0,
+                "name": "accepted_labels",
+                "passed": false,
+                "required": 150.0
+              },
+              {
+                "actual": 0.0,
+                "name": "local_dates",
+                "passed": false,
+                "required": 15.0
+              },
+              {
+                "actual": 0.0,
+                "name": "hour_bands",
+                "passed": false,
+                "required": 3.0
+              },
+              {
+                "actual": 0.0,
+                "name": "field_timings",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "calibration_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "test_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": null,
+                "name": "beats_training_median",
+                "passed": false,
+                "required": 0.0
+              }
+            ],
+            "direction": "SG_TO_MY",
+            "enabled": false,
+            "location_code": "WOODLANDS",
+            "note": null,
+            "stage": "final",
+            "synthetic": false,
+            "test_by_horizon": {
+              "0": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "120": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "30": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "60": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              }
+            },
+            "travel_mode": "other"
+          },
+          {
+            "bands_passed": [],
+            "checks": [
+              {
+                "actual": 0.0,
+                "name": "accepted_labels",
+                "passed": false,
+                "required": 150.0
+              },
+              {
+                "actual": 0.0,
+                "name": "local_dates",
+                "passed": false,
+                "required": 15.0
+              },
+              {
+                "actual": 0.0,
+                "name": "hour_bands",
+                "passed": false,
+                "required": 3.0
+              },
+              {
+                "actual": 0.0,
+                "name": "field_timings",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "calibration_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "test_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": null,
+                "name": "beats_training_median",
+                "passed": false,
+                "required": 0.0
+              }
+            ],
+            "direction": "MY_TO_SG",
+            "enabled": false,
+            "location_code": "WOODLANDS",
+            "note": null,
+            "stage": "final",
+            "synthetic": false,
+            "test_by_horizon": {
+              "0": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "120": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "30": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "60": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              }
+            },
+            "travel_mode": "car"
+          },
+          {
+            "bands_passed": [],
+            "checks": [
+              {
+                "actual": 0.0,
+                "name": "accepted_labels",
+                "passed": false,
+                "required": 150.0
+              },
+              {
+                "actual": 0.0,
+                "name": "local_dates",
+                "passed": false,
+                "required": 15.0
+              },
+              {
+                "actual": 0.0,
+                "name": "hour_bands",
+                "passed": false,
+                "required": 3.0
+              },
+              {
+                "actual": 0.0,
+                "name": "field_timings",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "calibration_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "test_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": null,
+                "name": "beats_training_median",
+                "passed": false,
+                "required": 0.0
+              }
+            ],
+            "direction": "MY_TO_SG",
+            "enabled": false,
+            "location_code": "WOODLANDS",
+            "note": null,
+            "stage": "final",
+            "synthetic": false,
+            "test_by_horizon": {
+              "0": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "120": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "30": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "60": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              }
+            },
+            "travel_mode": "motorcycle"
+          },
+          {
+            "bands_passed": [],
+            "checks": [
+              {
+                "actual": 0.0,
+                "name": "accepted_labels",
+                "passed": false,
+                "required": 150.0
+              },
+              {
+                "actual": 0.0,
+                "name": "local_dates",
+                "passed": false,
+                "required": 15.0
+              },
+              {
+                "actual": 0.0,
+                "name": "hour_bands",
+                "passed": false,
+                "required": 3.0
+              },
+              {
+                "actual": 0.0,
+                "name": "field_timings",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "calibration_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "test_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": null,
+                "name": "beats_training_median",
+                "passed": false,
+                "required": 0.0
+              }
+            ],
+            "direction": "MY_TO_SG",
+            "enabled": false,
+            "location_code": "WOODLANDS",
+            "note": null,
+            "stage": "final",
+            "synthetic": false,
+            "test_by_horizon": {
+              "0": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "120": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "30": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "60": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              }
+            },
+            "travel_mode": "bus"
+          },
+          {
+            "bands_passed": [],
+            "checks": [
+              {
+                "actual": 0.0,
+                "name": "accepted_labels",
+                "passed": false,
+                "required": 150.0
+              },
+              {
+                "actual": 0.0,
+                "name": "local_dates",
+                "passed": false,
+                "required": 15.0
+              },
+              {
+                "actual": 0.0,
+                "name": "hour_bands",
+                "passed": false,
+                "required": 3.0
+              },
+              {
+                "actual": 0.0,
+                "name": "field_timings",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "calibration_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "test_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": null,
+                "name": "beats_training_median",
+                "passed": false,
+                "required": 0.0
+              }
+            ],
+            "direction": "MY_TO_SG",
+            "enabled": false,
+            "location_code": "WOODLANDS",
+            "note": null,
+            "stage": "final",
+            "synthetic": false,
+            "test_by_horizon": {
+              "0": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "120": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "30": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "60": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              }
+            },
+            "travel_mode": "other"
+          },
+          {
+            "bands_passed": [],
+            "checks": [
+              {
+                "actual": 0.0,
+                "name": "accepted_labels",
+                "passed": false,
+                "required": 150.0
+              },
+              {
+                "actual": 0.0,
+                "name": "local_dates",
+                "passed": false,
+                "required": 15.0
+              },
+              {
+                "actual": 0.0,
+                "name": "hour_bands",
+                "passed": false,
+                "required": 3.0
+              },
+              {
+                "actual": 0.0,
+                "name": "field_timings",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "calibration_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "test_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": null,
+                "name": "beats_training_median",
+                "passed": false,
+                "required": 0.0
+              }
+            ],
+            "direction": "SG_TO_MY",
+            "enabled": false,
+            "location_code": "TUAS",
+            "note": null,
+            "stage": "final",
+            "synthetic": false,
+            "test_by_horizon": {
+              "0": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "120": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "30": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "60": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              }
+            },
+            "travel_mode": "car"
+          },
+          {
+            "bands_passed": [],
+            "checks": [
+              {
+                "actual": 0.0,
+                "name": "accepted_labels",
+                "passed": false,
+                "required": 150.0
+              },
+              {
+                "actual": 0.0,
+                "name": "local_dates",
+                "passed": false,
+                "required": 15.0
+              },
+              {
+                "actual": 0.0,
+                "name": "hour_bands",
+                "passed": false,
+                "required": 3.0
+              },
+              {
+                "actual": 0.0,
+                "name": "field_timings",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "calibration_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "test_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": null,
+                "name": "beats_training_median",
+                "passed": false,
+                "required": 0.0
+              }
+            ],
+            "direction": "SG_TO_MY",
+            "enabled": false,
+            "location_code": "TUAS",
+            "note": null,
+            "stage": "final",
+            "synthetic": false,
+            "test_by_horizon": {
+              "0": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "120": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "30": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "60": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              }
+            },
+            "travel_mode": "motorcycle"
+          },
+          {
+            "bands_passed": [],
+            "checks": [
+              {
+                "actual": 0.0,
+                "name": "accepted_labels",
+                "passed": false,
+                "required": 150.0
+              },
+              {
+                "actual": 0.0,
+                "name": "local_dates",
+                "passed": false,
+                "required": 15.0
+              },
+              {
+                "actual": 0.0,
+                "name": "hour_bands",
+                "passed": false,
+                "required": 3.0
+              },
+              {
+                "actual": 0.0,
+                "name": "field_timings",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "calibration_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "test_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": null,
+                "name": "beats_training_median",
+                "passed": false,
+                "required": 0.0
+              }
+            ],
+            "direction": "SG_TO_MY",
+            "enabled": false,
+            "location_code": "TUAS",
+            "note": null,
+            "stage": "final",
+            "synthetic": false,
+            "test_by_horizon": {
+              "0": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "120": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "30": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "60": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              }
+            },
+            "travel_mode": "bus"
+          },
+          {
+            "bands_passed": [],
+            "checks": [
+              {
+                "actual": 0.0,
+                "name": "accepted_labels",
+                "passed": false,
+                "required": 150.0
+              },
+              {
+                "actual": 0.0,
+                "name": "local_dates",
+                "passed": false,
+                "required": 15.0
+              },
+              {
+                "actual": 0.0,
+                "name": "hour_bands",
+                "passed": false,
+                "required": 3.0
+              },
+              {
+                "actual": 0.0,
+                "name": "field_timings",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "calibration_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "test_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": null,
+                "name": "beats_training_median",
+                "passed": false,
+                "required": 0.0
+              }
+            ],
+            "direction": "SG_TO_MY",
+            "enabled": false,
+            "location_code": "TUAS",
+            "note": null,
+            "stage": "final",
+            "synthetic": false,
+            "test_by_horizon": {
+              "0": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "120": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "30": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "60": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              }
+            },
+            "travel_mode": "other"
+          },
+          {
+            "bands_passed": [],
+            "checks": [
+              {
+                "actual": 0.0,
+                "name": "accepted_labels",
+                "passed": false,
+                "required": 150.0
+              },
+              {
+                "actual": 0.0,
+                "name": "local_dates",
+                "passed": false,
+                "required": 15.0
+              },
+              {
+                "actual": 0.0,
+                "name": "hour_bands",
+                "passed": false,
+                "required": 3.0
+              },
+              {
+                "actual": 0.0,
+                "name": "field_timings",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "calibration_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "test_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": null,
+                "name": "beats_training_median",
+                "passed": false,
+                "required": 0.0
+              }
+            ],
+            "direction": "MY_TO_SG",
+            "enabled": false,
+            "location_code": "TUAS",
+            "note": null,
+            "stage": "final",
+            "synthetic": false,
+            "test_by_horizon": {
+              "0": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "120": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "30": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "60": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              }
+            },
+            "travel_mode": "car"
+          },
+          {
+            "bands_passed": [],
+            "checks": [
+              {
+                "actual": 0.0,
+                "name": "accepted_labels",
+                "passed": false,
+                "required": 150.0
+              },
+              {
+                "actual": 0.0,
+                "name": "local_dates",
+                "passed": false,
+                "required": 15.0
+              },
+              {
+                "actual": 0.0,
+                "name": "hour_bands",
+                "passed": false,
+                "required": 3.0
+              },
+              {
+                "actual": 0.0,
+                "name": "field_timings",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "calibration_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "test_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": null,
+                "name": "beats_training_median",
+                "passed": false,
+                "required": 0.0
+              }
+            ],
+            "direction": "MY_TO_SG",
+            "enabled": false,
+            "location_code": "TUAS",
+            "note": null,
+            "stage": "final",
+            "synthetic": false,
+            "test_by_horizon": {
+              "0": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "120": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "30": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "60": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              }
+            },
+            "travel_mode": "motorcycle"
+          },
+          {
+            "bands_passed": [],
+            "checks": [
+              {
+                "actual": 0.0,
+                "name": "accepted_labels",
+                "passed": false,
+                "required": 150.0
+              },
+              {
+                "actual": 0.0,
+                "name": "local_dates",
+                "passed": false,
+                "required": 15.0
+              },
+              {
+                "actual": 0.0,
+                "name": "hour_bands",
+                "passed": false,
+                "required": 3.0
+              },
+              {
+                "actual": 0.0,
+                "name": "field_timings",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "calibration_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "test_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": null,
+                "name": "beats_training_median",
+                "passed": false,
+                "required": 0.0
+              }
+            ],
+            "direction": "MY_TO_SG",
+            "enabled": false,
+            "location_code": "TUAS",
+            "note": null,
+            "stage": "final",
+            "synthetic": false,
+            "test_by_horizon": {
+              "0": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "120": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "30": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "60": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              }
+            },
+            "travel_mode": "bus"
+          },
+          {
+            "bands_passed": [],
+            "checks": [
+              {
+                "actual": 0.0,
+                "name": "accepted_labels",
+                "passed": false,
+                "required": 150.0
+              },
+              {
+                "actual": 0.0,
+                "name": "local_dates",
+                "passed": false,
+                "required": 15.0
+              },
+              {
+                "actual": 0.0,
+                "name": "hour_bands",
+                "passed": false,
+                "required": 3.0
+              },
+              {
+                "actual": 0.0,
+                "name": "field_timings",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "calibration_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "test_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": null,
+                "name": "beats_training_median",
+                "passed": false,
+                "required": 0.0
+              }
+            ],
+            "direction": "MY_TO_SG",
+            "enabled": false,
+            "location_code": "TUAS",
+            "note": null,
+            "stage": "final",
+            "synthetic": false,
+            "test_by_horizon": {
+              "0": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "120": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "30": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "60": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              }
+            },
+            "travel_mode": "other"
+          }
+        ],
+        "stage": "final",
+        "synthetic": false,
+        "wait_enabled_pairs": []
+      },
+      "metadata_sha256": "6dc82ee0789cedb315dfb670cd17ae12dcb86e0316ec1f63aafd443cba104541",
+      "metrics": {
+        "deciding_metric": 0.46967478277700714,
+        "is_winner": true,
+        "rank": 1,
+        "test": {
+          "0": {
+            "abstained": 0,
+            "accuracy": 0.9921498926164556,
+            "class_coverage": 0.7939717099903725,
+            "class_coverage_n": 13503,
+            "class_coverage_se": 0.003442269410162791,
+            "constant_mae": null,
+            "coverage_cap": 0,
+            "f1_macro": 0.9901228947398154,
+            "horizon_minutes": 0,
+            "is_observation": 1,
+            "mae": null,
+            "mae_below_5": null,
+            "mape": null,
+            "mape_excluded": 0,
+            "mape_n": 0,
+            "n": 13503,
+            "precision_macro": 0.9901098139120693,
+            "recall_macro": 0.9901874977556029,
+            "rmse": null,
+            "wait_n": 0
+          },
+          "120": {
+            "abstained": 0,
+            "accuracy": 0.5318371607515657,
+            "class_coverage": 0.8180733671339099,
+            "class_coverage_n": 13412,
+            "class_coverage_se": 0.0034539275137019806,
+            "constant_mae": null,
+            "coverage_cap": 1,
+            "f1_macro": 0.4506218283740294,
+            "horizon_minutes": 120,
+            "is_observation": 0,
+            "mae": null,
+            "mae_below_5": null,
+            "mape": null,
+            "mape_excluded": 0,
+            "mape_n": 0,
+            "n": 13412,
+            "precision_macro": 0.46093028683901677,
+            "recall_macro": 0.453482838444354,
+            "rmse": null,
+            "wait_n": 0
+          },
+          "30": {
+            "abstained": 0,
+            "accuracy": 0.5528038078238882,
+            "class_coverage": 0.8034359660865685,
+            "class_coverage_n": 13446,
+            "class_coverage_se": 0.003449557892028146,
+            "constant_mae": null,
+            "coverage_cap": 0,
+            "f1_macro": 0.48975879839890546,
+            "horizon_minutes": 30,
+            "is_observation": 0,
+            "mae": null,
+            "mae_below_5": null,
+            "mape": null,
+            "mape_excluded": 0,
+            "mape_n": 0,
+            "n": 13446,
+            "precision_macro": 0.49488683465020433,
+            "recall_macro": 0.4970656246017795,
+            "rmse": null,
+            "wait_n": 0
+          },
+          "60": {
+            "abstained": 0,
+            "accuracy": 0.5399522957662493,
+            "class_coverage": 0.8223017292784734,
+            "class_coverage_n": 13416,
+            "class_coverage_se": 0.003453412578549853,
+            "constant_mae": null,
+            "coverage_cap": 1,
+            "f1_macro": 0.4686437215580866,
+            "horizon_minutes": 60,
+            "is_observation": 0,
+            "mae": null,
+            "mae_below_5": null,
+            "mape": null,
+            "mape_excluded": 0,
+            "mape_n": 0,
+            "n": 13416,
+            "precision_macro": 0.47998830886662774,
+            "recall_macro": 0.47205990502369666,
+            "rmse": null,
+            "wait_n": 0
+          },
+          "per_pair": {
+            "TUAS/MY_TO_SG": {
+              "0": {
+                "accuracy": 1.0,
+                "f1_macro": 1.0,
+                "n": 3410
+              },
+              "120": {
+                "accuracy": 0.6359080188679245,
+                "f1_macro": 0.36734179082605806,
+                "n": 3392
+              },
+              "30": {
+                "accuracy": 0.6345984112974404,
+                "f1_macro": 0.38847781515679675,
+                "n": 3399
+              },
+              "60": {
+                "accuracy": 0.6326650943396226,
+                "f1_macro": 0.378160623862902,
+                "n": 3392
+              }
+            },
+            "TUAS/SG_TO_MY": {
+              "0": {
+                "accuracy": 0.9933734939759036,
+                "f1_macro": 0.9910742421760037,
+                "n": 3320
+              },
+              "120": {
+                "accuracy": 0.5954407294832826,
+                "f1_macro": 0.5201173765073541,
+                "n": 3290
+              },
+              "30": {
+                "accuracy": 0.6378787878787879,
+                "f1_macro": 0.6096454560526642,
+                "n": 3300
+              },
+              "60": {
+                "accuracy": 0.5972053462940462,
+                "f1_macro": 0.5354229451140342,
+                "n": 3292
+              }
+            },
+            "WOODLANDS/MY_TO_SG": {
+              "0": {
+                "accuracy": 0.9938452520515827,
+                "f1_macro": 0.9930605912607305,
+                "n": 3412
+              },
+              "120": {
+                "accuracy": 0.36626363904452963,
+                "f1_macro": 0.3443516255938989,
+                "n": 3391
+              },
+              "30": {
+                "accuracy": 0.3761764705882353,
+                "f1_macro": 0.361765380641233,
+                "n": 3400
+              },
+              "60": {
+                "accuracy": 0.37971698113207547,
+                "f1_macro": 0.3607458082110433,
+                "n": 3392
+              }
+            },
+            "WOODLANDS/SG_TO_MY": {
+              "0": {
+                "accuracy": 0.9812555786968165,
+                "f1_macro": 0.9730080802226969,
+                "n": 3361
+              },
+              "120": {
+                "accuracy": 0.5315962863132675,
+                "f1_macro": 0.4419613367432139,
+                "n": 3339
+              },
+              "30": {
+                "accuracy": 0.5652823423961757,
+                "f1_macro": 0.4974844831439877,
+                "n": 3347
+              },
+              "60": {
+                "accuracy": 0.5520958083832336,
+                "f1_macro": 0.47931364264710247,
+                "n": 3340
+              }
+            }
+          }
+        }
+      },
+      "model_type": "random_forest",
+      "version": "sept-nov-v1-r20261124t145947"
+    },
+    {
+      "artifact_path": "lstm/sept-nov-v1-r20261124t145947",
+      "coverage_caps": {
+        "classes": {
+          "0": false,
+          "120": true,
+          "30": true,
+          "60": false
+        },
+        "waits": {}
+      },
+      "label_policy": {
+        "bands_passed": {},
+        "outcomes": [
+          {
+            "bands_passed": [],
+            "checks": [
+              {
+                "actual": 0.0,
+                "name": "accepted_labels",
+                "passed": false,
+                "required": 150.0
+              },
+              {
+                "actual": 0.0,
+                "name": "local_dates",
+                "passed": false,
+                "required": 15.0
+              },
+              {
+                "actual": 0.0,
+                "name": "hour_bands",
+                "passed": false,
+                "required": 3.0
+              },
+              {
+                "actual": 0.0,
+                "name": "field_timings",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "calibration_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "test_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": null,
+                "name": "beats_training_median",
+                "passed": false,
+                "required": 0.0
+              }
+            ],
+            "direction": "SG_TO_MY",
+            "enabled": false,
+            "location_code": "WOODLANDS",
+            "note": null,
+            "stage": "final",
+            "synthetic": false,
+            "test_by_horizon": {
+              "0": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "120": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "30": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "60": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              }
+            },
+            "travel_mode": "car"
+          },
+          {
+            "bands_passed": [],
+            "checks": [
+              {
+                "actual": 0.0,
+                "name": "accepted_labels",
+                "passed": false,
+                "required": 150.0
+              },
+              {
+                "actual": 0.0,
+                "name": "local_dates",
+                "passed": false,
+                "required": 15.0
+              },
+              {
+                "actual": 0.0,
+                "name": "hour_bands",
+                "passed": false,
+                "required": 3.0
+              },
+              {
+                "actual": 0.0,
+                "name": "field_timings",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "calibration_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "test_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": null,
+                "name": "beats_training_median",
+                "passed": false,
+                "required": 0.0
+              }
+            ],
+            "direction": "SG_TO_MY",
+            "enabled": false,
+            "location_code": "WOODLANDS",
+            "note": null,
+            "stage": "final",
+            "synthetic": false,
+            "test_by_horizon": {
+              "0": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "120": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "30": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "60": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              }
+            },
+            "travel_mode": "motorcycle"
+          },
+          {
+            "bands_passed": [],
+            "checks": [
+              {
+                "actual": 0.0,
+                "name": "accepted_labels",
+                "passed": false,
+                "required": 150.0
+              },
+              {
+                "actual": 0.0,
+                "name": "local_dates",
+                "passed": false,
+                "required": 15.0
+              },
+              {
+                "actual": 0.0,
+                "name": "hour_bands",
+                "passed": false,
+                "required": 3.0
+              },
+              {
+                "actual": 0.0,
+                "name": "field_timings",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "calibration_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "test_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": null,
+                "name": "beats_training_median",
+                "passed": false,
+                "required": 0.0
+              }
+            ],
+            "direction": "SG_TO_MY",
+            "enabled": false,
+            "location_code": "WOODLANDS",
+            "note": null,
+            "stage": "final",
+            "synthetic": false,
+            "test_by_horizon": {
+              "0": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "120": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "30": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "60": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              }
+            },
+            "travel_mode": "bus"
+          },
+          {
+            "bands_passed": [],
+            "checks": [
+              {
+                "actual": 0.0,
+                "name": "accepted_labels",
+                "passed": false,
+                "required": 150.0
+              },
+              {
+                "actual": 0.0,
+                "name": "local_dates",
+                "passed": false,
+                "required": 15.0
+              },
+              {
+                "actual": 0.0,
+                "name": "hour_bands",
+                "passed": false,
+                "required": 3.0
+              },
+              {
+                "actual": 0.0,
+                "name": "field_timings",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "calibration_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "test_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": null,
+                "name": "beats_training_median",
+                "passed": false,
+                "required": 0.0
+              }
+            ],
+            "direction": "SG_TO_MY",
+            "enabled": false,
+            "location_code": "WOODLANDS",
+            "note": null,
+            "stage": "final",
+            "synthetic": false,
+            "test_by_horizon": {
+              "0": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "120": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "30": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "60": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              }
+            },
+            "travel_mode": "other"
+          },
+          {
+            "bands_passed": [],
+            "checks": [
+              {
+                "actual": 0.0,
+                "name": "accepted_labels",
+                "passed": false,
+                "required": 150.0
+              },
+              {
+                "actual": 0.0,
+                "name": "local_dates",
+                "passed": false,
+                "required": 15.0
+              },
+              {
+                "actual": 0.0,
+                "name": "hour_bands",
+                "passed": false,
+                "required": 3.0
+              },
+              {
+                "actual": 0.0,
+                "name": "field_timings",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "calibration_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "test_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": null,
+                "name": "beats_training_median",
+                "passed": false,
+                "required": 0.0
+              }
+            ],
+            "direction": "MY_TO_SG",
+            "enabled": false,
+            "location_code": "WOODLANDS",
+            "note": null,
+            "stage": "final",
+            "synthetic": false,
+            "test_by_horizon": {
+              "0": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "120": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "30": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "60": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              }
+            },
+            "travel_mode": "car"
+          },
+          {
+            "bands_passed": [],
+            "checks": [
+              {
+                "actual": 0.0,
+                "name": "accepted_labels",
+                "passed": false,
+                "required": 150.0
+              },
+              {
+                "actual": 0.0,
+                "name": "local_dates",
+                "passed": false,
+                "required": 15.0
+              },
+              {
+                "actual": 0.0,
+                "name": "hour_bands",
+                "passed": false,
+                "required": 3.0
+              },
+              {
+                "actual": 0.0,
+                "name": "field_timings",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "calibration_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "test_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": null,
+                "name": "beats_training_median",
+                "passed": false,
+                "required": 0.0
+              }
+            ],
+            "direction": "MY_TO_SG",
+            "enabled": false,
+            "location_code": "WOODLANDS",
+            "note": null,
+            "stage": "final",
+            "synthetic": false,
+            "test_by_horizon": {
+              "0": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "120": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "30": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "60": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              }
+            },
+            "travel_mode": "motorcycle"
+          },
+          {
+            "bands_passed": [],
+            "checks": [
+              {
+                "actual": 0.0,
+                "name": "accepted_labels",
+                "passed": false,
+                "required": 150.0
+              },
+              {
+                "actual": 0.0,
+                "name": "local_dates",
+                "passed": false,
+                "required": 15.0
+              },
+              {
+                "actual": 0.0,
+                "name": "hour_bands",
+                "passed": false,
+                "required": 3.0
+              },
+              {
+                "actual": 0.0,
+                "name": "field_timings",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "calibration_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "test_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": null,
+                "name": "beats_training_median",
+                "passed": false,
+                "required": 0.0
+              }
+            ],
+            "direction": "MY_TO_SG",
+            "enabled": false,
+            "location_code": "WOODLANDS",
+            "note": null,
+            "stage": "final",
+            "synthetic": false,
+            "test_by_horizon": {
+              "0": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "120": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "30": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "60": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              }
+            },
+            "travel_mode": "bus"
+          },
+          {
+            "bands_passed": [],
+            "checks": [
+              {
+                "actual": 0.0,
+                "name": "accepted_labels",
+                "passed": false,
+                "required": 150.0
+              },
+              {
+                "actual": 0.0,
+                "name": "local_dates",
+                "passed": false,
+                "required": 15.0
+              },
+              {
+                "actual": 0.0,
+                "name": "hour_bands",
+                "passed": false,
+                "required": 3.0
+              },
+              {
+                "actual": 0.0,
+                "name": "field_timings",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "calibration_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "test_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": null,
+                "name": "beats_training_median",
+                "passed": false,
+                "required": 0.0
+              }
+            ],
+            "direction": "MY_TO_SG",
+            "enabled": false,
+            "location_code": "WOODLANDS",
+            "note": null,
+            "stage": "final",
+            "synthetic": false,
+            "test_by_horizon": {
+              "0": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "120": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "30": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "60": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              }
+            },
+            "travel_mode": "other"
+          },
+          {
+            "bands_passed": [],
+            "checks": [
+              {
+                "actual": 0.0,
+                "name": "accepted_labels",
+                "passed": false,
+                "required": 150.0
+              },
+              {
+                "actual": 0.0,
+                "name": "local_dates",
+                "passed": false,
+                "required": 15.0
+              },
+              {
+                "actual": 0.0,
+                "name": "hour_bands",
+                "passed": false,
+                "required": 3.0
+              },
+              {
+                "actual": 0.0,
+                "name": "field_timings",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "calibration_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "test_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": null,
+                "name": "beats_training_median",
+                "passed": false,
+                "required": 0.0
+              }
+            ],
+            "direction": "SG_TO_MY",
+            "enabled": false,
+            "location_code": "TUAS",
+            "note": null,
+            "stage": "final",
+            "synthetic": false,
+            "test_by_horizon": {
+              "0": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "120": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "30": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "60": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              }
+            },
+            "travel_mode": "car"
+          },
+          {
+            "bands_passed": [],
+            "checks": [
+              {
+                "actual": 0.0,
+                "name": "accepted_labels",
+                "passed": false,
+                "required": 150.0
+              },
+              {
+                "actual": 0.0,
+                "name": "local_dates",
+                "passed": false,
+                "required": 15.0
+              },
+              {
+                "actual": 0.0,
+                "name": "hour_bands",
+                "passed": false,
+                "required": 3.0
+              },
+              {
+                "actual": 0.0,
+                "name": "field_timings",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "calibration_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "test_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": null,
+                "name": "beats_training_median",
+                "passed": false,
+                "required": 0.0
+              }
+            ],
+            "direction": "SG_TO_MY",
+            "enabled": false,
+            "location_code": "TUAS",
+            "note": null,
+            "stage": "final",
+            "synthetic": false,
+            "test_by_horizon": {
+              "0": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "120": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "30": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "60": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              }
+            },
+            "travel_mode": "motorcycle"
+          },
+          {
+            "bands_passed": [],
+            "checks": [
+              {
+                "actual": 0.0,
+                "name": "accepted_labels",
+                "passed": false,
+                "required": 150.0
+              },
+              {
+                "actual": 0.0,
+                "name": "local_dates",
+                "passed": false,
+                "required": 15.0
+              },
+              {
+                "actual": 0.0,
+                "name": "hour_bands",
+                "passed": false,
+                "required": 3.0
+              },
+              {
+                "actual": 0.0,
+                "name": "field_timings",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "calibration_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "test_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": null,
+                "name": "beats_training_median",
+                "passed": false,
+                "required": 0.0
+              }
+            ],
+            "direction": "SG_TO_MY",
+            "enabled": false,
+            "location_code": "TUAS",
+            "note": null,
+            "stage": "final",
+            "synthetic": false,
+            "test_by_horizon": {
+              "0": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "120": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "30": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "60": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              }
+            },
+            "travel_mode": "bus"
+          },
+          {
+            "bands_passed": [],
+            "checks": [
+              {
+                "actual": 0.0,
+                "name": "accepted_labels",
+                "passed": false,
+                "required": 150.0
+              },
+              {
+                "actual": 0.0,
+                "name": "local_dates",
+                "passed": false,
+                "required": 15.0
+              },
+              {
+                "actual": 0.0,
+                "name": "hour_bands",
+                "passed": false,
+                "required": 3.0
+              },
+              {
+                "actual": 0.0,
+                "name": "field_timings",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "calibration_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "test_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": null,
+                "name": "beats_training_median",
+                "passed": false,
+                "required": 0.0
+              }
+            ],
+            "direction": "SG_TO_MY",
+            "enabled": false,
+            "location_code": "TUAS",
+            "note": null,
+            "stage": "final",
+            "synthetic": false,
+            "test_by_horizon": {
+              "0": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "120": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "30": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "60": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              }
+            },
+            "travel_mode": "other"
+          },
+          {
+            "bands_passed": [],
+            "checks": [
+              {
+                "actual": 0.0,
+                "name": "accepted_labels",
+                "passed": false,
+                "required": 150.0
+              },
+              {
+                "actual": 0.0,
+                "name": "local_dates",
+                "passed": false,
+                "required": 15.0
+              },
+              {
+                "actual": 0.0,
+                "name": "hour_bands",
+                "passed": false,
+                "required": 3.0
+              },
+              {
+                "actual": 0.0,
+                "name": "field_timings",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "calibration_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "test_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": null,
+                "name": "beats_training_median",
+                "passed": false,
+                "required": 0.0
+              }
+            ],
+            "direction": "MY_TO_SG",
+            "enabled": false,
+            "location_code": "TUAS",
+            "note": null,
+            "stage": "final",
+            "synthetic": false,
+            "test_by_horizon": {
+              "0": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "120": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "30": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "60": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              }
+            },
+            "travel_mode": "car"
+          },
+          {
+            "bands_passed": [],
+            "checks": [
+              {
+                "actual": 0.0,
+                "name": "accepted_labels",
+                "passed": false,
+                "required": 150.0
+              },
+              {
+                "actual": 0.0,
+                "name": "local_dates",
+                "passed": false,
+                "required": 15.0
+              },
+              {
+                "actual": 0.0,
+                "name": "hour_bands",
+                "passed": false,
+                "required": 3.0
+              },
+              {
+                "actual": 0.0,
+                "name": "field_timings",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "calibration_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "test_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": null,
+                "name": "beats_training_median",
+                "passed": false,
+                "required": 0.0
+              }
+            ],
+            "direction": "MY_TO_SG",
+            "enabled": false,
+            "location_code": "TUAS",
+            "note": null,
+            "stage": "final",
+            "synthetic": false,
+            "test_by_horizon": {
+              "0": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "120": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "30": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "60": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              }
+            },
+            "travel_mode": "motorcycle"
+          },
+          {
+            "bands_passed": [],
+            "checks": [
+              {
+                "actual": 0.0,
+                "name": "accepted_labels",
+                "passed": false,
+                "required": 150.0
+              },
+              {
+                "actual": 0.0,
+                "name": "local_dates",
+                "passed": false,
+                "required": 15.0
+              },
+              {
+                "actual": 0.0,
+                "name": "hour_bands",
+                "passed": false,
+                "required": 3.0
+              },
+              {
+                "actual": 0.0,
+                "name": "field_timings",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "calibration_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "test_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": null,
+                "name": "beats_training_median",
+                "passed": false,
+                "required": 0.0
+              }
+            ],
+            "direction": "MY_TO_SG",
+            "enabled": false,
+            "location_code": "TUAS",
+            "note": null,
+            "stage": "final",
+            "synthetic": false,
+            "test_by_horizon": {
+              "0": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "120": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "30": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "60": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              }
+            },
+            "travel_mode": "bus"
+          },
+          {
+            "bands_passed": [],
+            "checks": [
+              {
+                "actual": 0.0,
+                "name": "accepted_labels",
+                "passed": false,
+                "required": 150.0
+              },
+              {
+                "actual": 0.0,
+                "name": "local_dates",
+                "passed": false,
+                "required": 15.0
+              },
+              {
+                "actual": 0.0,
+                "name": "hour_bands",
+                "passed": false,
+                "required": 3.0
+              },
+              {
+                "actual": 0.0,
+                "name": "field_timings",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "calibration_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": 0.0,
+                "name": "test_labels",
+                "passed": false,
+                "required": 30.0
+              },
+              {
+                "actual": null,
+                "name": "beats_training_median",
+                "passed": false,
+                "required": 0.0
+              }
+            ],
+            "direction": "MY_TO_SG",
+            "enabled": false,
+            "location_code": "TUAS",
+            "note": null,
+            "stage": "final",
+            "synthetic": false,
+            "test_by_horizon": {
+              "0": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "120": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "30": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              },
+              "60": {
+                "constant_mae": null,
+                "labels": 0,
+                "test_mae": null
+              }
+            },
+            "travel_mode": "other"
+          }
+        ],
+        "stage": "final",
+        "synthetic": false,
+        "wait_enabled_pairs": []
+      },
+      "metadata_sha256": "2b18cbe92054d23f1e4a8fbdda1bcbef4bf36ecfb462a7b286c9eeab20b1bd26",
+      "metrics": {
+        "deciding_metric": 0.45214528578781277,
+        "is_winner": false,
+        "rank": 2,
+        "test": {
+          "0": {
+            "abstained": 0,
+            "accuracy": 0.9319410501370066,
+            "class_coverage": 0.805820928682515,
+            "class_coverage_n": 13503,
+            "class_coverage_se": 0.003442269410162791,
+            "constant_mae": null,
+            "coverage_cap": 0,
+            "f1_macro": 0.915459611300929,
+            "horizon_minutes": 0,
+            "is_observation": 1,
+            "mae": null,
+            "mae_below_5": null,
+            "mape": null,
+            "mape_excluded": 0,
+            "mape_n": 0,
+            "n": 13503,
+            "precision_macro": 0.917691354070639,
+            "recall_macro": 0.9144888676255374,
+            "rmse": null,
+            "wait_n": 0
+          },
+          "120": {
+            "abstained": 0,
+            "accuracy": 0.5206531464360274,
+            "class_coverage": 0.8174023262749777,
+            "class_coverage_n": 13412,
+            "class_coverage_se": 0.0034539275137019806,
+            "constant_mae": null,
+            "coverage_cap": 1,
+            "f1_macro": 0.4268468247084943,
+            "horizon_minutes": 120,
+            "is_observation": 0,
+            "mae": null,
+            "mae_below_5": null,
+            "mape": null,
+            "mape_excluded": 0,
+            "mape_n": 0,
+            "n": 13412,
+            "precision_macro": 0.4358113626569274,
+            "recall_macro": 0.4446408708657854,
+            "rmse": null,
+            "wait_n": 0
+          },
+          "30": {
+            "abstained": 0,
+            "accuracy": 0.5452179086717239,
+            "class_coverage": 0.7919827457980069,
+            "class_coverage_n": 13446,
+            "class_coverage_se": 0.003449557892028146,
+            "constant_mae": null,
+            "coverage_cap": 1,
+            "f1_macro": 0.4738769540663291,
+            "horizon_minutes": 30,
+            "is_observation": 0,
+            "mae": null,
+            "mae_below_5": null,
+            "mape": null,
+            "mape_excluded": 0,
+            "mape_n": 0,
+            "n": 13446,
+            "precision_macro": 0.47275622290109426,
+            "recall_macro": 0.4992170411931438,
+            "rmse": null,
+            "wait_n": 0
+          },
+          "60": {
+            "abstained": 0,
+            "accuracy": 0.5333184257602862,
+            "class_coverage": 0.8032200357781754,
+            "class_coverage_n": 13416,
+            "class_coverage_se": 0.003453412578549853,
+            "constant_mae": null,
+            "coverage_cap": 0,
+            "f1_macro": 0.45571207858861484,
+            "horizon_minutes": 60,
+            "is_observation": 0,
+            "mae": null,
+            "mae_below_5": null,
+            "mape": null,
+            "mape_excluded": 0,
+            "mape_n": 0,
+            "n": 13416,
+            "precision_macro": 0.4544326267117346,
+            "recall_macro": 0.4774685157915281,
+            "rmse": null,
+            "wait_n": 0
+          },
+          "per_pair": {
+            "TUAS/MY_TO_SG": {
+              "0": {
+                "accuracy": 0.9463343108504398,
+                "f1_macro": 0.8899650929528145,
+                "n": 3410
+              },
+              "120": {
+                "accuracy": 0.6081957547169812,
+                "f1_macro": 0.33952777357563435,
+                "n": 3392
+              },
+              "30": {
+                "accuracy": 0.6234186525448662,
+                "f1_macro": 0.36018588821398123,
+                "n": 3399
+              },
+              "60": {
+                "accuracy": 0.6252948113207547,
+                "f1_macro": 0.36165328410411446,
+                "n": 3392
+              }
+            },
+            "TUAS/SG_TO_MY": {
+              "0": {
+                "accuracy": 0.9509036144578313,
+                "f1_macro": 0.9412360864877471,
+                "n": 3320
+              },
+              "120": {
+                "accuracy": 0.5623100303951368,
+                "f1_macro": 0.43809341199587953,
+                "n": 3290
+              },
+              "30": {
+                "accuracy": 0.6145454545454545,
+                "f1_macro": 0.5686435755395669,
+                "n": 3300
+              },
+              "60": {
+                "accuracy": 0.5732077764277035,
+                "f1_macro": 0.48686159370019916,
+                "n": 3292
+              }
+            },
+            "WOODLANDS/MY_TO_SG": {
+              "0": {
+                "accuracy": 0.9577960140679953,
+                "f1_macro": 0.9498308041372903,
+                "n": 3412
+              },
+              "120": {
+                "accuracy": 0.39132999115305217,
+                "f1_macro": 0.34669197741676894,
+                "n": 3391
+              },
+              "30": {
+                "accuracy": 0.3973529411764706,
+                "f1_macro": 0.3726425646213181,
+                "n": 3400
+              },
+              "60": {
+                "accuracy": 0.39829009433962265,
+                "f1_macro": 0.37902599958578564,
+                "n": 3392
+              }
+            },
+            "WOODLANDS/SG_TO_MY": {
+              "0": {
+                "accuracy": 0.8723594168402261,
+                "f1_macro": 0.8341565197143251,
+                "n": 3361
+              },
+              "120": {
+                "accuracy": 0.5220125786163522,
+                "f1_macro": 0.4060444763197736,
+                "n": 3339
+              },
+              "30": {
+                "accuracy": 0.5476546160740962,
+                "f1_macro": 0.45949735520873386,
+                "n": 3347
+              },
+              "60": {
+                "accuracy": 0.5377245508982036,
+                "f1_macro": 0.4422896583709063,
+                "n": 3340
+              }
+            }
+          }
+        }
+      },
+      "model_type": "lstm",
+      "version": "sept-nov-v1-r20261124t145947"
+    }
+  ],
+  "data_source": "real",
+  "database_mode": "real",
+  "database_name": "causeway_traffic",
+  "dataset": "sept_nov_v1",
+  "deciding": {
+    "historical_average": 0.332086513112309,
+    "lstm": 0.45214528578781277,
+    "persistence": 0.39948831136263113,
+    "random_forest": 0.46967478277700714
+  },
+  "finished_at": "2026-11-24T15:08:23Z",
+  "format": "final_run_v1",
+  "manifest_sha256": "b0acf1fbd42c493ca513effd64fa1236c147cb41310a7f9f4ee1cdbf4ec64e7c",
+  "notice": null,
+  "output_folder": "sept_nov_v1/final_run",
+  "override_reason": null,
+  "provenance": {
+    "checked": true,
+    "passed": true,
+    "reasons": []
+  },
+  "repeat_note": null,
+  "run_number": 1,
+  "test_block": {
+    "first_bucket": "2026-11-10T07:00:00Z",
+    "last_bucket": "2026-11-22T15:55:00Z"
+  },
+  "version": "sept-nov-v1-r20261124t145947",
+  "winner": "random_forest"
+}

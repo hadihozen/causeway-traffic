@@ -1,0 +1,22 @@
+2026-11-25 00:11:14,591 INFO app.workers.startup scheduler starting: app_env=test database_mode=test database=causeway_traffic_test traffic_image_source=datagovsg
+2026-11-25 00:11:14,666 INFO app.workers.startup database-mode guard passed: connected to 'causeway_traffic_test' in mode 'test'
+2026-11-25 00:11:14,736 INFO app.workers.startup no leftover 'running' log row to close
+2026-11-25 00:11:34,238 INFO app.services.detection_service detection ready: detector=yolov10n-coco-1280-p1 threads=4 imgsz=1280 conf=0.25 pool=on
+2026-11-25 00:11:34,239 INFO app.workers.forecast_job forecast job off (FORECAST_ENABLED=false)
+2026-11-25 00:11:34,264 INFO app.workers.scheduler scheduler started; next runs: collect_images=2026-11-25T00:11:34.263773+00:00, sync_weather=2026-11-25T00:11:34.264051+00:00, retain_images=2026-11-25T00:11:34.264124+00:00, detect_frames=2026-11-25T00:11:34.264172+00:00, sync_holidays=2026-11-25T11:00:00+00:00
+2026-11-25 00:11:34,368 INFO app.services.detection_service detection finished: frames_analysed=0 rows_written=0 invalid=0 expired_missing=0 expired_no_region=0 failed=0 skipped=0 given_up=0 pool_copied=0 pending_left=8 stopped=done seconds=0.1
+2026-11-25 00:11:34,402 INFO app.services.image_retention retention finished: rows_seen=0 files_deleted=0 files_already_gone=0 rows_cleared=0 errors=0 temp_files_deleted=0
+2026-11-25 00:11:34,876 INFO app.services.http_client GET api.data.gov.sg/v1/transport/traffic-images -> 200 (attempts=1, 277 ms)
+2026-11-25 00:11:35,053 INFO app.services.http_client GET images.data.gov.sg/api/traffic-images/2026/11/39f619fd-f026-4773-8a37-4548fb12b92d.jpg -> 200 (attempts=1, 155 ms)
+2026-11-25 00:11:35,148 INFO app.services.http_client GET api.open-meteo.com/v1/forecast -> 200 (attempts=1, 567 ms)
+2026-11-25 00:11:35,201 INFO app.services.collection_runs run finished: source=open_meteo job_name=sync_weather status=success records_fetched=2 records_inserted=0 attempt_count=1 http_status=200 duration_ms=639 log_id=8
+2026-11-25 00:11:35,289 INFO app.services.http_client GET images.data.gov.sg/api/traffic-images/2026/11/a895b085-fbe5-46cb-8e09-c90b8b18f8b3.jpg -> 200 (attempts=1, 92 ms)
+2026-11-25 00:11:35,451 INFO app.services.http_client GET images.data.gov.sg/api/traffic-images/2026/11/35ec57ac-d80f-410d-b09a-2e5c8cead0dd.jpg -> 200 (attempts=1, 102 ms)
+2026-11-25 00:11:35,620 INFO app.services.http_client GET images.data.gov.sg/api/traffic-images/2026/11/7edb7156-8339-4f0b-a240-57fb434ddd86.jpg -> 200 (attempts=1, 108 ms)
+2026-11-25 00:11:35,785 INFO app.services.http_client GET images.data.gov.sg/api/traffic-images/2026/11/546b2427-0e89-4446-abd6-b343168b7171.jpg -> 200 (attempts=1, 90 ms)
+2026-11-25 00:11:35,953 INFO app.services.http_client GET images.data.gov.sg/api/traffic-images/2026/11/ea766ee4-ce23-4981-8f36-306712859e8d.jpg -> 200 (attempts=1, 99 ms)
+2026-11-25 00:11:36,011 INFO app.services.collection_runs run finished: source=datagovsg job_name=collect_images status=success records_fetched=6 records_inserted=6 attempt_count=1 http_status=200 duration_ms=1456 log_id=7
+2026-11-25 00:11:37,244 INFO app.services.detection_service detection finished: frames_analysed=2 rows_written=4 invalid=0 expired_missing=0 expired_no_region=0 failed=0 skipped=0 given_up=0 pool_copied=0 pending_left=12 stopped=done seconds=1.2
+2026-11-25 00:11:37,348 INFO app.workers.scheduler SIGBREAK received: stopping after the running jobs have finished
+2026-11-25 00:11:37,348 INFO app.workers.scheduler stopping: no new run starts; waiting for the running jobs to finish
+2026-11-25 00:11:37,362 INFO app.workers.scheduler stopped cleanly

@@ -1,0 +1,65 @@
+{
+  "label": "SYNTHETIC_DEMO",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/predictions/WOODLANDS/history?hours=1&horizon=30",
+    "auth": "none",
+    "body": null
+  },
+  "status": 200,
+  "elapsed_ms_on_shared_cpu": 28,
+  "headers": {
+    "content-length": "1582",
+    "content-type": "application/json"
+  },
+  "body": {
+    "retrieved_at": "2026-11-21T16:29:07.821181Z",
+    "checkpoint_code": "WOODLANDS",
+    "has_camera_coverage": true,
+    "paired_checkpoint": "JB_CIQ",
+    "start": "2026-11-21T15:29:07.821181Z",
+    "end": "2026-11-21T16:29:07.821181Z",
+    "data_source": "synthetic",
+    "truncated": false,
+    "rows": [
+      {
+        "horizon_minutes": 30,
+        "target_time": "2026-11-21T16:50:00Z",
+        "is_observation": false,
+        "congestion_level": "LOW",
+        "trend": "stable",
+        "predicted_wait_minutes": 13.6,
+        "wait_lower_minutes": 4.5,
+        "wait_upper_minutes": 22.7,
+        "wait_unavailable_reason": null,
+        "confidence_level": "UNAVAILABLE",
+        "confidence_basis": "calibrated class set spans 1 class(es) (calibration n=1551); calibrated wait interval spans 2 wait class(es) (calibration n=31); UNAVAILABLE: model trained on synthetic data (demonstration)",
+        "method": "random_forest",
+        "model_type": "random_forest",
+        "model_version": "demo-p7-probe-r20261120t111512",
+        "data_source": "synthetic",
+        "generated_at": "2026-11-21T16:28:05.050071Z",
+        "direction": "SG_TO_MY"
+      },
+      {
+        "horizon_minutes": 30,
+        "target_time": "2026-11-21T16:50:00Z",
+        "is_observation": false,
+        "congestion_level": "LOW",
+        "trend": "stable",
+        "predicted_wait_minutes": null,
+        "wait_lower_minutes": null,
+        "wait_upper_minutes": null,
+        "wait_unavailable_reason": "not_enough_measured_data",
+        "confidence_level": "UNAVAILABLE",
+        "confidence_basis": "class only; calibrated class set spans 1 class(es) (calibration n=1551); UNAVAILABLE: model trained on synthetic data (demonstration)",
+        "method": "random_forest",
+        "model_type": "random_forest",
+        "model_version": "demo-p7-probe-r20261120t111512",
+        "data_source": "synthetic",
+        "generated_at": "2026-11-21T16:28:05.050071Z",
+        "direction": "MY_TO_SG"
+      }
+    ]
+  }
+}

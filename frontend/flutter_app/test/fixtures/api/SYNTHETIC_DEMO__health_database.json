@@ -1,0 +1,20 @@
+{
+  "label": "SYNTHETIC_DEMO",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/health/database",
+    "auth": "none",
+    "body": null
+  },
+  "status": 200,
+  "elapsed_ms_on_shared_cpu": 130,
+  "headers": {
+    "content-length": "57",
+    "content-type": "application/json"
+  },
+  "body": {
+    "status": "ok",
+    "database_mode": "demo",
+    "latency_ms": 123.7
+  }
+}

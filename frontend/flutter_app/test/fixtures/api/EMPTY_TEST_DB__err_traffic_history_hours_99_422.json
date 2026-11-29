@@ -1,0 +1,31 @@
+{
+  "label": "EMPTY_TEST_DB",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/traffic/WOODLANDS/history?hours=99",
+    "auth": "none",
+    "body": null
+  },
+  "status": 422,
+  "elapsed_ms_on_shared_cpu": 9,
+  "headers": {
+    "content-length": "187",
+    "content-type": "application/json"
+  },
+  "body": {
+    "error": {
+      "code": "validation_error",
+      "message": "The request is not valid.",
+      "details": [
+        {
+          "loc": [
+            "query",
+            "hours"
+          ],
+          "msg": "Input should be less than or equal to 48",
+          "type": "less_than_equal"
+        }
+      ]
+    }
+  }
+}

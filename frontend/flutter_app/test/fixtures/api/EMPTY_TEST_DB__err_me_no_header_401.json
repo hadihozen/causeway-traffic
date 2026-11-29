@@ -1,0 +1,23 @@
+{
+  "label": "EMPTY_TEST_DB",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "auth": "none",
+    "body": null
+  },
+  "status": 401,
+  "elapsed_ms_on_shared_cpu": 10,
+  "headers": {
+    "www-authenticate": "Bearer",
+    "content-length": "84",
+    "content-type": "application/json"
+  },
+  "body": {
+    "error": {
+      "code": "not_authenticated",
+      "message": "Sign in is required.",
+      "details": []
+    }
+  }
+}

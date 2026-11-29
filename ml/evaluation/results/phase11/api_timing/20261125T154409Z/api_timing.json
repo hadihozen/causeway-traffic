@@ -1,0 +1,526 @@
+{
+  "calls": [
+    {
+      "bytes": 11168,
+      "error": null,
+      "path": "/api/v1/traffic/current",
+      "status": 200,
+      "total_ms": 267.97119999537244,
+      "ttfb_ms": 267.1517999988282
+    },
+    {
+      "bytes": 19486,
+      "error": null,
+      "path": "/api/v1/predictions/current",
+      "status": 200,
+      "total_ms": 244.42540000018198,
+      "ttfb_ms": 243.5737999912817
+    },
+    {
+      "bytes": 11168,
+      "error": null,
+      "path": "/api/v1/traffic/current",
+      "status": 200,
+      "total_ms": 62.30910000158474,
+      "ttfb_ms": 62.110900005791336
+    },
+    {
+      "bytes": 19486,
+      "error": null,
+      "path": "/api/v1/predictions/current",
+      "status": 200,
+      "total_ms": 127.31409999832977,
+      "ttfb_ms": 126.90610000572633
+    },
+    {
+      "bytes": 11168,
+      "error": null,
+      "path": "/api/v1/traffic/current",
+      "status": 200,
+      "total_ms": 57.21070000436157,
+      "ttfb_ms": 57.13810000452213
+    },
+    {
+      "bytes": 19486,
+      "error": null,
+      "path": "/api/v1/predictions/current",
+      "status": 200,
+      "total_ms": 153.87700000428595,
+      "ttfb_ms": 153.7988000054611
+    },
+    {
+      "bytes": 11168,
+      "error": null,
+      "path": "/api/v1/traffic/current",
+      "status": 200,
+      "total_ms": 49.42470000241883,
+      "ttfb_ms": 49.136000001453795
+    },
+    {
+      "bytes": 19486,
+      "error": null,
+      "path": "/api/v1/predictions/current",
+      "status": 200,
+      "total_ms": 126.62150000687689,
+      "ttfb_ms": 126.48240000999067
+    },
+    {
+      "bytes": 11168,
+      "error": null,
+      "path": "/api/v1/traffic/current",
+      "status": 200,
+      "total_ms": 81.11539999663364,
+      "ttfb_ms": 81.03889999620151
+    },
+    {
+      "bytes": 19486,
+      "error": null,
+      "path": "/api/v1/predictions/current",
+      "status": 200,
+      "total_ms": 640.7903999934206,
+      "ttfb_ms": 640.3217000042787
+    },
+    {
+      "bytes": 11168,
+      "error": null,
+      "path": "/api/v1/traffic/current",
+      "status": 200,
+      "total_ms": 52.849400002742186,
+      "ttfb_ms": 52.312500003608875
+    },
+    {
+      "bytes": 19486,
+      "error": null,
+      "path": "/api/v1/predictions/current",
+      "status": 200,
+      "total_ms": 103.99519999918994,
+      "ttfb_ms": 103.80789999908302
+    },
+    {
+      "bytes": 11168,
+      "error": null,
+      "path": "/api/v1/traffic/current",
+      "status": 200,
+      "total_ms": 61.37650000164285,
+      "ttfb_ms": 61.291100006201304
+    },
+    {
+      "bytes": 19486,
+      "error": null,
+      "path": "/api/v1/predictions/current",
+      "status": 200,
+      "total_ms": 654.8579999944195,
+      "ttfb_ms": 654.3108000041684
+    },
+    {
+      "bytes": 11168,
+      "error": null,
+      "path": "/api/v1/traffic/current",
+      "status": 200,
+      "total_ms": 44.46099999768194,
+      "ttfb_ms": 44.389599992427975
+    },
+    {
+      "bytes": 19494,
+      "error": null,
+      "path": "/api/v1/predictions/current",
+      "status": 200,
+      "total_ms": 125.94759999774396,
+      "ttfb_ms": 125.83769999037031
+    },
+    {
+      "bytes": 11168,
+      "error": null,
+      "path": "/api/v1/traffic/current",
+      "status": 200,
+      "total_ms": 72.02969999343622,
+      "ttfb_ms": 71.7848999920534
+    },
+    {
+      "bytes": 19494,
+      "error": null,
+      "path": "/api/v1/predictions/current",
+      "status": 200,
+      "total_ms": 107.89879999356344,
+      "ttfb_ms": 107.82180000387598
+    },
+    {
+      "bytes": 11168,
+      "error": null,
+      "path": "/api/v1/traffic/current",
+      "status": 200,
+      "total_ms": 57.678900004248135,
+      "ttfb_ms": 57.61170000187121
+    },
+    {
+      "bytes": 19494,
+      "error": null,
+      "path": "/api/v1/predictions/current",
+      "status": 200,
+      "total_ms": 284.190899998066,
+      "ttfb_ms": 283.8541999954032
+    },
+    {
+      "bytes": 11168,
+      "error": null,
+      "path": "/api/v1/traffic/current",
+      "status": 200,
+      "total_ms": 233.60520000278484,
+      "ttfb_ms": 232.99129999941215
+    },
+    {
+      "bytes": 19494,
+      "error": null,
+      "path": "/api/v1/predictions/current",
+      "status": 200,
+      "total_ms": 319.1475000057835,
+      "ttfb_ms": 318.50580000900663
+    },
+    {
+      "bytes": 11168,
+      "error": null,
+      "path": "/api/v1/traffic/current",
+      "status": 200,
+      "total_ms": 55.700799988699146,
+      "ttfb_ms": 55.47599999408703
+    },
+    {
+      "bytes": 19494,
+      "error": null,
+      "path": "/api/v1/predictions/current",
+      "status": 200,
+      "total_ms": 129.21719999576453,
+      "ttfb_ms": 128.96550000004936
+    },
+    {
+      "bytes": 11168,
+      "error": null,
+      "path": "/api/v1/traffic/current",
+      "status": 200,
+      "total_ms": 67.68740000552498,
+      "ttfb_ms": 67.47189999441616
+    },
+    {
+      "bytes": 19494,
+      "error": null,
+      "path": "/api/v1/predictions/current",
+      "status": 200,
+      "total_ms": 135.26949999504723,
+      "ttfb_ms": 135.19049999013077
+    },
+    {
+      "bytes": 11168,
+      "error": null,
+      "path": "/api/v1/traffic/current",
+      "status": 200,
+      "total_ms": 75.87499999499414,
+      "ttfb_ms": 75.6202999909874
+    },
+    {
+      "bytes": 19494,
+      "error": null,
+      "path": "/api/v1/predictions/current",
+      "status": 200,
+      "total_ms": 283.72249999665655,
+      "ttfb_ms": 283.3217000006698
+    },
+    {
+      "bytes": 11168,
+      "error": null,
+      "path": "/api/v1/traffic/current",
+      "status": 200,
+      "total_ms": 123.31779999658465,
+      "ttfb_ms": 122.35020000662189
+    },
+    {
+      "bytes": 19494,
+      "error": null,
+      "path": "/api/v1/predictions/current",
+      "status": 200,
+      "total_ms": 110.51009999937378,
+      "ttfb_ms": 110.37349999241997
+    },
+    {
+      "bytes": 11168,
+      "error": null,
+      "path": "/api/v1/traffic/current",
+      "status": 200,
+      "total_ms": 59.67090000922326,
+      "ttfb_ms": 59.376800010795705
+    },
+    {
+      "bytes": 19494,
+      "error": null,
+      "path": "/api/v1/predictions/current",
+      "status": 200,
+      "total_ms": 106.31139999895822,
+      "ttfb_ms": 106.16880000452511
+    },
+    {
+      "bytes": 11168,
+      "error": null,
+      "path": "/api/v1/traffic/current",
+      "status": 200,
+      "total_ms": 87.06980000715703,
+      "ttfb_ms": 86.40010000090115
+    },
+    {
+      "bytes": 19494,
+      "error": null,
+      "path": "/api/v1/predictions/current",
+      "status": 200,
+      "total_ms": 137.29980000061914,
+      "ttfb_ms": 137.21159999840893
+    },
+    {
+      "bytes": 11168,
+      "error": null,
+      "path": "/api/v1/traffic/current",
+      "status": 200,
+      "total_ms": 344.0294000029098,
+      "ttfb_ms": 343.9033000031486
+    },
+    {
+      "bytes": 19494,
+      "error": null,
+      "path": "/api/v1/predictions/current",
+      "status": 200,
+      "total_ms": 121.50900000415277,
+      "ttfb_ms": 120.90939999325201
+    },
+    {
+      "bytes": 11168,
+      "error": null,
+      "path": "/api/v1/traffic/current",
+      "status": 200,
+      "total_ms": 66.43350000376813,
+      "ttfb_ms": 65.60380000155419
+    },
+    {
+      "bytes": 19494,
+      "error": null,
+      "path": "/api/v1/predictions/current",
+      "status": 200,
+      "total_ms": 136.11990000936203,
+      "ttfb_ms": 135.51770000776742
+    },
+    {
+      "bytes": 11168,
+      "error": null,
+      "path": "/api/v1/traffic/current",
+      "status": 200,
+      "total_ms": 77.82150000275578,
+      "ttfb_ms": 72.95760000124574
+    },
+    {
+      "bytes": 19494,
+      "error": null,
+      "path": "/api/v1/predictions/current",
+      "status": 200,
+      "total_ms": 108.5126000107266,
+      "ttfb_ms": 108.24190000130329
+    },
+    {
+      "bytes": 11168,
+      "error": null,
+      "path": "/api/v1/traffic/current",
+      "status": 200,
+      "total_ms": 51.32110000704415,
+      "ttfb_ms": 51.15329999534879
+    },
+    {
+      "bytes": 19494,
+      "error": null,
+      "path": "/api/v1/predictions/current",
+      "status": 200,
+      "total_ms": 757.2050999879139,
+      "ttfb_ms": 757.1196999924723
+    },
+    {
+      "bytes": 11168,
+      "error": null,
+      "path": "/api/v1/traffic/current",
+      "status": 200,
+      "total_ms": 71.01649999094661,
+      "ttfb_ms": 70.87729999329895
+    },
+    {
+      "bytes": 19494,
+      "error": null,
+      "path": "/api/v1/predictions/current",
+      "status": 200,
+      "total_ms": 137.7850999997463,
+      "ttfb_ms": 137.18499999959022
+    },
+    {
+      "bytes": 11168,
+      "error": null,
+      "path": "/api/v1/traffic/current",
+      "status": 200,
+      "total_ms": 68.93649999983609,
+      "ttfb_ms": 68.57760000275448
+    },
+    {
+      "bytes": 19494,
+      "error": null,
+      "path": "/api/v1/predictions/current",
+      "status": 200,
+      "total_ms": 141.98130001022946,
+      "ttfb_ms": 141.50700000755023
+    },
+    {
+      "bytes": 11168,
+      "error": null,
+      "path": "/api/v1/traffic/current",
+      "status": 200,
+      "total_ms": 53.588899987516925,
+      "ttfb_ms": 53.52449999190867
+    },
+    {
+      "bytes": 19494,
+      "error": null,
+      "path": "/api/v1/predictions/current",
+      "status": 200,
+      "total_ms": 95.47800000291318,
+      "ttfb_ms": 95.16939999593887
+    },
+    {
+      "bytes": 11168,
+      "error": null,
+      "path": "/api/v1/traffic/current",
+      "status": 200,
+      "total_ms": 138.004299995373,
+      "ttfb_ms": 137.47739999962505
+    },
+    {
+      "bytes": 19494,
+      "error": null,
+      "path": "/api/v1/predictions/current",
+      "status": 200,
+      "total_ms": 136.61129999672994,
+      "ttfb_ms": 136.50870000128634
+    },
+    {
+      "bytes": 11168,
+      "error": null,
+      "path": "/api/v1/traffic/current",
+      "status": 200,
+      "total_ms": 58.86150000151247,
+      "ttfb_ms": 58.79510000522714
+    },
+    {
+      "bytes": 19494,
+      "error": null,
+      "path": "/api/v1/predictions/current",
+      "status": 200,
+      "total_ms": 543.8693000032799,
+      "ttfb_ms": 543.6178000090877
+    },
+    {
+      "bytes": 11168,
+      "error": null,
+      "path": "/api/v1/traffic/current",
+      "status": 200,
+      "total_ms": 50.93009999836795,
+      "ttfb_ms": 50.43669999577105
+    },
+    {
+      "bytes": 19494,
+      "error": null,
+      "path": "/api/v1/predictions/current",
+      "status": 200,
+      "total_ms": 243.0869999952847,
+      "ttfb_ms": 242.97130000195466
+    },
+    {
+      "bytes": 11168,
+      "error": null,
+      "path": "/api/v1/traffic/current",
+      "status": 200,
+      "total_ms": 51.83570001099724,
+      "ttfb_ms": 51.76400000345893
+    },
+    {
+      "bytes": 19494,
+      "error": null,
+      "path": "/api/v1/predictions/current",
+      "status": 200,
+      "total_ms": 251.61950000619981,
+      "ttfb_ms": 250.63170000794344
+    },
+    {
+      "bytes": 11168,
+      "error": null,
+      "path": "/api/v1/traffic/current",
+      "status": 200,
+      "total_ms": 87.17660000547767,
+      "ttfb_ms": 87.09090000775177
+    },
+    {
+      "bytes": 19494,
+      "error": null,
+      "path": "/api/v1/predictions/current",
+      "status": 200,
+      "total_ms": 255.12410000374075,
+      "ttfb_ms": 255.02029999915976
+    },
+    {
+      "bytes": 11168,
+      "error": null,
+      "path": "/api/v1/traffic/current",
+      "status": 200,
+      "total_ms": 158.2615000079386,
+      "ttfb_ms": 157.76860000914894
+    },
+    {
+      "bytes": 19494,
+      "error": null,
+      "path": "/api/v1/predictions/current",
+      "status": 200,
+      "total_ms": 108.51219999312889,
+      "ttfb_ms": 108.42579999007285
+    }
+  ],
+  "finished_at": "2026-11-25T15:46:16.762403Z",
+  "host": "127.0.0.1",
+  "name": "server and loopback time of the real API on this PC, collector running. No phone network, no app, no drawing on screen.",
+  "p95_method": "numpy.percentile(x, 95), default linear method",
+  "pause_s": 2.0,
+  "port": 8000,
+  "repeats": 30,
+  "started_at": "2026-11-25T15:44:09.081700Z",
+  "summary": {
+    "/api/v1/predictions/current": {
+      "bytes_median": 19494.0,
+      "errors": 0,
+      "n": 30,
+      "non_200": 0,
+      "total_ms": {
+        "median": 136.95554999867454,
+        "p95": 648.52757999397,
+        "worst": 757.2050999879139
+      },
+      "ttfb_ms": {
+        "median": 136.84685000043828,
+        "p95": 648.015705004218,
+        "worst": 757.1196999924723
+      }
+    },
+    "/api/v1/traffic/current": {
+      "bytes_median": 11168.0,
+      "errors": 0,
+      "n": 30,
+      "non_200": 0,
+      "total_ms": {
+        "median": 67.06045000464655,
+        "p95": 252.50649999870794,
+        "worst": 344.0294000029098
+      },
+      "ttfb_ms": {
+        "median": 66.53784999798518,
+        "p95": 251.7795749990909,
+        "worst": 343.9033000031486
+      }
+    }
+  }
+}

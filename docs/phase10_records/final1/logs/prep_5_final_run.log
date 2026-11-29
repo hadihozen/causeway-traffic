@@ -1,0 +1,53 @@
+2026-11-24 23:56:30,106 INFO app.workers.forecast_startup final_run starting: app_env=test database_mode=test database=causeway_traffic_test
+2026-11-24 23:56:30,502 INFO app.workers.startup database-mode guard passed: connected to 'causeway_traffic_test' in mode 'test'
+2026-11-24 23:56:42,419 INFO app.forecasting.final_run final run 1 of dataset madeup_p10: reading the test block
+2026-11-24 23:56:45,498 INFO app.forecasting.final_run final run 1 finished: winner random_forest
+PIPELINE TEST ON MADE-UP DATA - not a result
+Final run 1 of dataset madeup_p10, version madeup-p10-r20261124t235549 (test mode); test block 2026-09-18T17:40:00Z to 2026-09-21T15:55:00Z
+
+Congestion class on the common test set (macro-F1 = mean F1 of the classes):
+model                horizon       n  accuracy  macro-F1  coverage
+persistence              +30    3188    0.7252    0.5520 undefined
+historical_average       +30    3188    0.8174    0.5843    0.8115
+random_forest            +30    3188    0.7673    0.6236    0.8209
+lstm                     +30    3188    0.7434    0.5774    0.8093
+persistence              +60    3188    0.7117    0.5304 undefined
+historical_average       +60    3188    0.8212    0.5857    0.8152
+random_forest            +60    3188    0.7726    0.6246    0.8190
+lstm                     +60    3188    0.7149    0.4869    0.7820
+persistence             +120    3188    0.6336    0.4518 undefined
+historical_average      +120    3188    0.8306    0.5902    0.8259
+random_forest           +120    3188    0.7754    0.6219    0.8130
+lstm                    +120    3188    0.6923    0.4907    0.8043
++0 (the class of the latest bucket, an observation):
+persistence               +0    3188    1.0000    1.0000 undefined
+historical_average        +0    3188    0.8146    0.5832    0.8134
+random_forest             +0    3188    0.9674    0.9577    0.8174
+lstm                      +0    3188    0.7193    0.5313    0.8243
+Waiting time (pairs with waiting-time output; 'constant' = MAE of the training median on the same labels; persistence gives no waiting time):
+model                horizon  labels       MAE      RMSE      MAPE  constant
+historical_average        +0       0 undefined undefined undefined undefined
+historical_average       +30       0 undefined undefined undefined undefined
+historical_average       +60       0 undefined undefined undefined undefined
+historical_average      +120       0 undefined undefined undefined undefined
+random_forest             +0       0 undefined undefined undefined undefined
+random_forest            +30       0 undefined undefined undefined undefined
+random_forest            +60       0 undefined undefined undefined undefined
+random_forest           +120       0 undefined undefined undefined undefined
+lstm                      +0       0 undefined undefined undefined undefined
+lstm                     +30       0 undefined undefined undefined undefined
+lstm                     +60       0 undefined undefined undefined undefined
+lstm                    +120       0 undefined undefined undefined undefined
+
+The test block was used once, in this final run, to make three decisions: which model is activated, whether waiting-time output is enabled for each pair, and the coverage cap. The test metrics of the chosen model are therefore slightly optimistic; the unbiased figure is the later scoring of stored predictions against what happened (ml_plan section 10, architecture decision 19).
+Winner: random_forest (deciding metric 0.6234, mean macro-F1 over +30, +60 and +120 minutes, pooled over all checkpoint and direction pairs)
+The winner is not the LSTM: the simpler or better model is put into service (ml_plan 10).
+Persistence scored 0.5114; the activated model scored 0.6234.
++0 is the class of the latest bucket, an observation; it is not forecasting skill and is not in the deciding metric.
+The test block holds no public holiday: holiday effects cannot be evaluated on it.
+Waiting-time output: off for every pair (not enough measured data; ml_plan 5).
+Made-up waiting-time labels behind the winner's waiting-time metrics: 0 (made-up test car labels that are targets of a usable test end: 0)
+
+Next commands (from the project root):
+python scripts\register_forecasters.py --final-run <a folder outside the project>
+python scripts\activate_forecaster.py --serving random_forest/madeup-p10-r20261124t235549 --historical-average madeup-p10-r20261124t235549

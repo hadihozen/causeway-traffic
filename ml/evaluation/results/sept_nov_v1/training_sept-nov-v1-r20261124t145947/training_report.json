@@ -1,0 +1,917 @@
+{
+  "command_line": [
+    "--dataset",
+    "sept_nov_v1"
+  ],
+  "config": {
+    "ha_min_dates_per_cell": 4,
+    "ha_min_wait_labels_per_cell": 5,
+    "lstm_batch_size": 256,
+    "lstm_dropout": 0.2,
+    "lstm_grad_clip": 1.0,
+    "lstm_hidden_sizes": [
+      32,
+      64
+    ],
+    "lstm_layers": 1,
+    "lstm_learning_rate": 0.001,
+    "lstm_max_epochs": 30,
+    "lstm_patience": 5,
+    "min_pair_calibration_samples": 30,
+    "profile": "full",
+    "quantiles": [
+      0.1,
+      0.5,
+      0.9
+    ],
+    "rf_grid": [
+      [
+        12,
+        20
+      ],
+      [
+        12,
+        5
+      ],
+      [
+        24,
+        20
+      ],
+      [
+        24,
+        5
+      ]
+    ],
+    "rf_n_estimators": 200,
+    "rf_tuning_folds": 3,
+    "rf_tuning_gap": 48,
+    "rf_tuning_horizon_minutes": 60,
+    "rf_tuning_n_estimators": 100,
+    "seed": 20261120,
+    "threads": 4,
+    "wait_loss_weight": 0.1
+  },
+  "data_source": "real",
+  "dataset": "sept_nov_v1",
+  "label_counts": {
+    "calibration": 0,
+    "train": 0,
+    "validation": 0
+  },
+  "label_policy": [
+    {
+      "bands_passed": [],
+      "checks": [
+        {
+          "actual": 0.0,
+          "name": "accepted_labels",
+          "passed": false,
+          "required": 150.0
+        },
+        {
+          "actual": 0.0,
+          "name": "local_dates",
+          "passed": false,
+          "required": 15.0
+        },
+        {
+          "actual": 0.0,
+          "name": "hour_bands",
+          "passed": false,
+          "required": 3.0
+        },
+        {
+          "actual": 0.0,
+          "name": "field_timings",
+          "passed": false,
+          "required": 30.0
+        },
+        {
+          "actual": 0.0,
+          "name": "calibration_labels",
+          "passed": false,
+          "required": 30.0
+        }
+      ],
+      "direction": "SG_TO_MY",
+      "enabled": false,
+      "location_code": "WOODLANDS",
+      "note": null,
+      "stage": "training",
+      "synthetic": false,
+      "test_by_horizon": null,
+      "travel_mode": "car"
+    },
+    {
+      "bands_passed": [],
+      "checks": [
+        {
+          "actual": 0.0,
+          "name": "accepted_labels",
+          "passed": false,
+          "required": 150.0
+        },
+        {
+          "actual": 0.0,
+          "name": "local_dates",
+          "passed": false,
+          "required": 15.0
+        },
+        {
+          "actual": 0.0,
+          "name": "hour_bands",
+          "passed": false,
+          "required": 3.0
+        },
+        {
+          "actual": 0.0,
+          "name": "field_timings",
+          "passed": false,
+          "required": 30.0
+        },
+        {
+          "actual": 0.0,
+          "name": "calibration_labels",
+          "passed": false,
+          "required": 30.0
+        }
+      ],
+      "direction": "SG_TO_MY",
+      "enabled": false,
+      "location_code": "WOODLANDS",
+      "note": null,
+      "stage": "training",
+      "synthetic": false,
+      "test_by_horizon": null,
+      "travel_mode": "motorcycle"
+    },
+    {
+      "bands_passed": [],
+      "checks": [
+        {
+          "actual": 0.0,
+          "name": "accepted_labels",
+          "passed": false,
+          "required": 150.0
+        },
+        {
+          "actual": 0.0,
+          "name": "local_dates",
+          "passed": false,
+          "required": 15.0
+        },
+        {
+          "actual": 0.0,
+          "name": "hour_bands",
+          "passed": false,
+          "required": 3.0
+        },
+        {
+          "actual": 0.0,
+          "name": "field_timings",
+          "passed": false,
+          "required": 30.0
+        },
+        {
+          "actual": 0.0,
+          "name": "calibration_labels",
+          "passed": false,
+          "required": 30.0
+        }
+      ],
+      "direction": "SG_TO_MY",
+      "enabled": false,
+      "location_code": "WOODLANDS",
+      "note": null,
+      "stage": "training",
+      "synthetic": false,
+      "test_by_horizon": null,
+      "travel_mode": "bus"
+    },
+    {
+      "bands_passed": [],
+      "checks": [
+        {
+          "actual": 0.0,
+          "name": "accepted_labels",
+          "passed": false,
+          "required": 150.0
+        },
+        {
+          "actual": 0.0,
+          "name": "local_dates",
+          "passed": false,
+          "required": 15.0
+        },
+        {
+          "actual": 0.0,
+          "name": "hour_bands",
+          "passed": false,
+          "required": 3.0
+        },
+        {
+          "actual": 0.0,
+          "name": "field_timings",
+          "passed": false,
+          "required": 30.0
+        },
+        {
+          "actual": 0.0,
+          "name": "calibration_labels",
+          "passed": false,
+          "required": 30.0
+        }
+      ],
+      "direction": "SG_TO_MY",
+      "enabled": false,
+      "location_code": "WOODLANDS",
+      "note": null,
+      "stage": "training",
+      "synthetic": false,
+      "test_by_horizon": null,
+      "travel_mode": "other"
+    },
+    {
+      "bands_passed": [],
+      "checks": [
+        {
+          "actual": 0.0,
+          "name": "accepted_labels",
+          "passed": false,
+          "required": 150.0
+        },
+        {
+          "actual": 0.0,
+          "name": "local_dates",
+          "passed": false,
+          "required": 15.0
+        },
+        {
+          "actual": 0.0,
+          "name": "hour_bands",
+          "passed": false,
+          "required": 3.0
+        },
+        {
+          "actual": 0.0,
+          "name": "field_timings",
+          "passed": false,
+          "required": 30.0
+        },
+        {
+          "actual": 0.0,
+          "name": "calibration_labels",
+          "passed": false,
+          "required": 30.0
+        }
+      ],
+      "direction": "MY_TO_SG",
+      "enabled": false,
+      "location_code": "WOODLANDS",
+      "note": null,
+      "stage": "training",
+      "synthetic": false,
+      "test_by_horizon": null,
+      "travel_mode": "car"
+    },
+    {
+      "bands_passed": [],
+      "checks": [
+        {
+          "actual": 0.0,
+          "name": "accepted_labels",
+          "passed": false,
+          "required": 150.0
+        },
+        {
+          "actual": 0.0,
+          "name": "local_dates",
+          "passed": false,
+          "required": 15.0
+        },
+        {
+          "actual": 0.0,
+          "name": "hour_bands",
+          "passed": false,
+          "required": 3.0
+        },
+        {
+          "actual": 0.0,
+          "name": "field_timings",
+          "passed": false,
+          "required": 30.0
+        },
+        {
+          "actual": 0.0,
+          "name": "calibration_labels",
+          "passed": false,
+          "required": 30.0
+        }
+      ],
+      "direction": "MY_TO_SG",
+      "enabled": false,
+      "location_code": "WOODLANDS",
+      "note": null,
+      "stage": "training",
+      "synthetic": false,
+      "test_by_horizon": null,
+      "travel_mode": "motorcycle"
+    },
+    {
+      "bands_passed": [],
+      "checks": [
+        {
+          "actual": 0.0,
+          "name": "accepted_labels",
+          "passed": false,
+          "required": 150.0
+        },
+        {
+          "actual": 0.0,
+          "name": "local_dates",
+          "passed": false,
+          "required": 15.0
+        },
+        {
+          "actual": 0.0,
+          "name": "hour_bands",
+          "passed": false,
+          "required": 3.0
+        },
+        {
+          "actual": 0.0,
+          "name": "field_timings",
+          "passed": false,
+          "required": 30.0
+        },
+        {
+          "actual": 0.0,
+          "name": "calibration_labels",
+          "passed": false,
+          "required": 30.0
+        }
+      ],
+      "direction": "MY_TO_SG",
+      "enabled": false,
+      "location_code": "WOODLANDS",
+      "note": null,
+      "stage": "training",
+      "synthetic": false,
+      "test_by_horizon": null,
+      "travel_mode": "bus"
+    },
+    {
+      "bands_passed": [],
+      "checks": [
+        {
+          "actual": 0.0,
+          "name": "accepted_labels",
+          "passed": false,
+          "required": 150.0
+        },
+        {
+          "actual": 0.0,
+          "name": "local_dates",
+          "passed": false,
+          "required": 15.0
+        },
+        {
+          "actual": 0.0,
+          "name": "hour_bands",
+          "passed": false,
+          "required": 3.0
+        },
+        {
+          "actual": 0.0,
+          "name": "field_timings",
+          "passed": false,
+          "required": 30.0
+        },
+        {
+          "actual": 0.0,
+          "name": "calibration_labels",
+          "passed": false,
+          "required": 30.0
+        }
+      ],
+      "direction": "MY_TO_SG",
+      "enabled": false,
+      "location_code": "WOODLANDS",
+      "note": null,
+      "stage": "training",
+      "synthetic": false,
+      "test_by_horizon": null,
+      "travel_mode": "other"
+    },
+    {
+      "bands_passed": [],
+      "checks": [
+        {
+          "actual": 0.0,
+          "name": "accepted_labels",
+          "passed": false,
+          "required": 150.0
+        },
+        {
+          "actual": 0.0,
+          "name": "local_dates",
+          "passed": false,
+          "required": 15.0
+        },
+        {
+          "actual": 0.0,
+          "name": "hour_bands",
+          "passed": false,
+          "required": 3.0
+        },
+        {
+          "actual": 0.0,
+          "name": "field_timings",
+          "passed": false,
+          "required": 30.0
+        },
+        {
+          "actual": 0.0,
+          "name": "calibration_labels",
+          "passed": false,
+          "required": 30.0
+        }
+      ],
+      "direction": "SG_TO_MY",
+      "enabled": false,
+      "location_code": "TUAS",
+      "note": null,
+      "stage": "training",
+      "synthetic": false,
+      "test_by_horizon": null,
+      "travel_mode": "car"
+    },
+    {
+      "bands_passed": [],
+      "checks": [
+        {
+          "actual": 0.0,
+          "name": "accepted_labels",
+          "passed": false,
+          "required": 150.0
+        },
+        {
+          "actual": 0.0,
+          "name": "local_dates",
+          "passed": false,
+          "required": 15.0
+        },
+        {
+          "actual": 0.0,
+          "name": "hour_bands",
+          "passed": false,
+          "required": 3.0
+        },
+        {
+          "actual": 0.0,
+          "name": "field_timings",
+          "passed": false,
+          "required": 30.0
+        },
+        {
+          "actual": 0.0,
+          "name": "calibration_labels",
+          "passed": false,
+          "required": 30.0
+        }
+      ],
+      "direction": "SG_TO_MY",
+      "enabled": false,
+      "location_code": "TUAS",
+      "note": null,
+      "stage": "training",
+      "synthetic": false,
+      "test_by_horizon": null,
+      "travel_mode": "motorcycle"
+    },
+    {
+      "bands_passed": [],
+      "checks": [
+        {
+          "actual": 0.0,
+          "name": "accepted_labels",
+          "passed": false,
+          "required": 150.0
+        },
+        {
+          "actual": 0.0,
+          "name": "local_dates",
+          "passed": false,
+          "required": 15.0
+        },
+        {
+          "actual": 0.0,
+          "name": "hour_bands",
+          "passed": false,
+          "required": 3.0
+        },
+        {
+          "actual": 0.0,
+          "name": "field_timings",
+          "passed": false,
+          "required": 30.0
+        },
+        {
+          "actual": 0.0,
+          "name": "calibration_labels",
+          "passed": false,
+          "required": 30.0
+        }
+      ],
+      "direction": "SG_TO_MY",
+      "enabled": false,
+      "location_code": "TUAS",
+      "note": null,
+      "stage": "training",
+      "synthetic": false,
+      "test_by_horizon": null,
+      "travel_mode": "bus"
+    },
+    {
+      "bands_passed": [],
+      "checks": [
+        {
+          "actual": 0.0,
+          "name": "accepted_labels",
+          "passed": false,
+          "required": 150.0
+        },
+        {
+          "actual": 0.0,
+          "name": "local_dates",
+          "passed": false,
+          "required": 15.0
+        },
+        {
+          "actual": 0.0,
+          "name": "hour_bands",
+          "passed": false,
+          "required": 3.0
+        },
+        {
+          "actual": 0.0,
+          "name": "field_timings",
+          "passed": false,
+          "required": 30.0
+        },
+        {
+          "actual": 0.0,
+          "name": "calibration_labels",
+          "passed": false,
+          "required": 30.0
+        }
+      ],
+      "direction": "SG_TO_MY",
+      "enabled": false,
+      "location_code": "TUAS",
+      "note": null,
+      "stage": "training",
+      "synthetic": false,
+      "test_by_horizon": null,
+      "travel_mode": "other"
+    },
+    {
+      "bands_passed": [],
+      "checks": [
+        {
+          "actual": 0.0,
+          "name": "accepted_labels",
+          "passed": false,
+          "required": 150.0
+        },
+        {
+          "actual": 0.0,
+          "name": "local_dates",
+          "passed": false,
+          "required": 15.0
+        },
+        {
+          "actual": 0.0,
+          "name": "hour_bands",
+          "passed": false,
+          "required": 3.0
+        },
+        {
+          "actual": 0.0,
+          "name": "field_timings",
+          "passed": false,
+          "required": 30.0
+        },
+        {
+          "actual": 0.0,
+          "name": "calibration_labels",
+          "passed": false,
+          "required": 30.0
+        }
+      ],
+      "direction": "MY_TO_SG",
+      "enabled": false,
+      "location_code": "TUAS",
+      "note": null,
+      "stage": "training",
+      "synthetic": false,
+      "test_by_horizon": null,
+      "travel_mode": "car"
+    },
+    {
+      "bands_passed": [],
+      "checks": [
+        {
+          "actual": 0.0,
+          "name": "accepted_labels",
+          "passed": false,
+          "required": 150.0
+        },
+        {
+          "actual": 0.0,
+          "name": "local_dates",
+          "passed": false,
+          "required": 15.0
+        },
+        {
+          "actual": 0.0,
+          "name": "hour_bands",
+          "passed": false,
+          "required": 3.0
+        },
+        {
+          "actual": 0.0,
+          "name": "field_timings",
+          "passed": false,
+          "required": 30.0
+        },
+        {
+          "actual": 0.0,
+          "name": "calibration_labels",
+          "passed": false,
+          "required": 30.0
+        }
+      ],
+      "direction": "MY_TO_SG",
+      "enabled": false,
+      "location_code": "TUAS",
+      "note": null,
+      "stage": "training",
+      "synthetic": false,
+      "test_by_horizon": null,
+      "travel_mode": "motorcycle"
+    },
+    {
+      "bands_passed": [],
+      "checks": [
+        {
+          "actual": 0.0,
+          "name": "accepted_labels",
+          "passed": false,
+          "required": 150.0
+        },
+        {
+          "actual": 0.0,
+          "name": "local_dates",
+          "passed": false,
+          "required": 15.0
+        },
+        {
+          "actual": 0.0,
+          "name": "hour_bands",
+          "passed": false,
+          "required": 3.0
+        },
+        {
+          "actual": 0.0,
+          "name": "field_timings",
+          "passed": false,
+          "required": 30.0
+        },
+        {
+          "actual": 0.0,
+          "name": "calibration_labels",
+          "passed": false,
+          "required": 30.0
+        }
+      ],
+      "direction": "MY_TO_SG",
+      "enabled": false,
+      "location_code": "TUAS",
+      "note": null,
+      "stage": "training",
+      "synthetic": false,
+      "test_by_horizon": null,
+      "travel_mode": "bus"
+    },
+    {
+      "bands_passed": [],
+      "checks": [
+        {
+          "actual": 0.0,
+          "name": "accepted_labels",
+          "passed": false,
+          "required": 150.0
+        },
+        {
+          "actual": 0.0,
+          "name": "local_dates",
+          "passed": false,
+          "required": 15.0
+        },
+        {
+          "actual": 0.0,
+          "name": "hour_bands",
+          "passed": false,
+          "required": 3.0
+        },
+        {
+          "actual": 0.0,
+          "name": "field_timings",
+          "passed": false,
+          "required": 30.0
+        },
+        {
+          "actual": 0.0,
+          "name": "calibration_labels",
+          "passed": false,
+          "required": 30.0
+        }
+      ],
+      "direction": "MY_TO_SG",
+      "enabled": false,
+      "location_code": "TUAS",
+      "note": null,
+      "stage": "training",
+      "synthetic": false,
+      "test_by_horizon": null,
+      "travel_mode": "other"
+    }
+  ],
+  "lstm": {
+    "best_epoch": 8,
+    "dropout": 0.2,
+    "epochs_run": 13,
+    "hidden_size": 32,
+    "n_calendar_features": 14,
+    "n_step_features": 39,
+    "num_layers": 1,
+    "validation_scores": [
+      0.4257454205099816,
+      0.42953397672252636,
+      0.4350239634683668,
+      0.4277082553323324,
+      0.4386681925771856,
+      0.43634459926525687,
+      0.4295474043084842,
+      0.4474424545950748,
+      0.43817408704120836,
+      0.4430946514161212,
+      0.44426891308024646,
+      0.4455788137286451,
+      0.43420590740261983
+    ],
+    "wait_head_trained": false,
+    "wait_scale": 1.0
+  },
+  "manifest_sha256": "b0acf1fbd42c493ca513effd64fa1236c147cb41310a7f9f4ee1cdbf4ec64e7c",
+  "note": "validation block: it selects the LSTM size and epoch only; not a test result",
+  "notice": null,
+  "random_forest": {
+    "fold_scores": [
+      {
+        "fold_f1": [
+          0.4203442015031753,
+          0.4342393045144644,
+          0.4297255350751686
+        ],
+        "max_depth": 12,
+        "mean_f1": 0.42810301369760273,
+        "min_samples_leaf": 20
+      },
+      {
+        "fold_f1": [
+          0.422969382836265,
+          0.4447864653754149,
+          0.43937257679430297
+        ],
+        "max_depth": 12,
+        "mean_f1": 0.4357094750019943,
+        "min_samples_leaf": 5
+      },
+      {
+        "fold_f1": [
+          0.4235555045120422,
+          0.44300568594978806,
+          0.4282923340434061
+        ],
+        "max_depth": 24,
+        "mean_f1": 0.4316178415017455,
+        "min_samples_leaf": 20
+      },
+      {
+        "fold_f1": [
+          0.42430996829120077,
+          0.4511001138683838,
+          0.4452889009007128
+        ],
+        "max_depth": 24,
+        "mean_f1": 0.44023299435343244,
+        "min_samples_leaf": 5
+      }
+    ],
+    "max_depth": 24,
+    "min_samples_leaf": 5,
+    "wait_regressor_horizons": []
+  },
+  "row_counts": {
+    "calibration_windows": {
+      "TUAS/MY_TO_SG": 2306,
+      "TUAS/SG_TO_MY": 2268,
+      "WOODLANDS/MY_TO_SG": 2306,
+      "WOODLANDS/SG_TO_MY": 2297
+    },
+    "train_windows": {
+      "TUAS/MY_TO_SG": 13725,
+      "TUAS/SG_TO_MY": 13504,
+      "WOODLANDS/MY_TO_SG": 13406,
+      "WOODLANDS/SG_TO_MY": 13437
+    },
+    "validation_windows": {
+      "TUAS/MY_TO_SG": 3448,
+      "TUAS/SG_TO_MY": 3444,
+      "WOODLANDS/MY_TO_SG": 3428,
+      "WOODLANDS/SG_TO_MY": 3410
+    }
+  },
+  "training_seconds": {
+    "historical_average": 2.055,
+    "lstm": 177.127,
+    "random_forest": 81.642
+  },
+  "training_seconds_note": "measured on the development PC with the CPU shared with the collector",
+  "validation": {
+    "historical_average": {
+      "accuracy": {
+        "0": 0.5669596305675555,
+        "120": 0.5688397623881495,
+        "30": 0.5667664670658683,
+        "60": 0.5673748217100818
+      },
+      "deciding_metric": 0.34027484524514895,
+      "f1_macro": {
+        "0": 0.34052109189761604,
+        "120": 0.3401323175776163,
+        "30": 0.3404352014782807,
+        "60": 0.3402570166795497
+      }
+    },
+    "lstm": {
+      "accuracy": {
+        "0": 0.9290928050052137,
+        "120": 0.5289871418903677,
+        "30": 0.5492514970059881,
+        "60": 0.5363711433075595
+      },
+      "deciding_metric": 0.4474424545950748,
+      "f1_macro": {
+        "0": 0.9081634400632783,
+        "120": 0.42697655982621785,
+        "30": 0.46658854587059906,
+        "60": 0.44876225808840753
+      }
+    },
+    "persistence": {
+      "accuracy": {
+        "0": 1.0,
+        "120": 0.46725317693059626,
+        "30": 0.530688622754491,
+        "60": 0.5022896178965544
+      },
+      "deciding_metric": 0.3875351406759071,
+      "f1_macro": {
+        "0": 1.0,
+        "120": 0.3471152465095201,
+        "30": 0.4267438250251429,
+        "60": 0.3887463504930582
+      }
+    },
+    "random_forest": {
+      "accuracy": {
+        "0": 0.9931476240131089,
+        "120": 0.5513196480938416,
+        "30": 0.5662425149700598,
+        "60": 0.5534869754522934
+      },
+      "deciding_metric": 0.47046343112102723,
+      "f1_macro": {
+        "0": 0.9900495787100057,
+        "120": 0.45582921926109105,
+        "30": 0.4896163473691292,
+        "60": 0.46594472673286147
+      }
+    }
+  },
+  "version": "sept-nov-v1-r20261124t145947",
+  "wait_pairs": []
+}

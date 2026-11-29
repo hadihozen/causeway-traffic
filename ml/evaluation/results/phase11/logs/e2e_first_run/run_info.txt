@@ -1,0 +1,4 @@
+sampler_pids=15384,14944
+start=2026-11-25T15:49:36Z
+exit=1 end=2026-11-25T16:13:50Z
+samplers stopped

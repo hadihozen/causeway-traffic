@@ -1,0 +1,37 @@
+# backend/requirements-dev.txt
+# Development-only packages: tests, lint and notebooks. Never installed
+# in the production API image.
+#
+# Python:  3.13
+# Pinned:  2026-11-11 (latest stable releases on that date)
+# Status:  this set was assembled from package metadata. It has NOT been
+#          installed yet. The first real install in Phase 1 is the
+#          compatibility test.
+#
+# Install (PowerShell, virtual environment active, from the project root).
+# On the development PC install the ML set and this set in one command,
+# so pip resolves them together:
+#     python -m pip install -r backend\requirements-ml.txt -r backend\requirements-dev.txt
+
+-r requirements.txt
+
+# --- Tests -----------------------------------------------------------
+pytest==9.2.0
+# respx replaces httpx calls with fake responses, so tests of the
+# collectors never contact LTA, data.gov.sg, Open-Meteo or Nager.Date.
+respx==0.23.1
+# pytest-asyncio is deliberately absent: database access and endpoints
+# are synchronous (docs/architecture.md section 4.1), so there are no
+# async tests to run.
+
+# --- Lint and format -------------------------------------------------
+ruff==0.17.4
+
+# --- Notebooks -------------------------------------------------------
+# UNPINNED on purpose: the versions of these two packages were not part
+# of the verified research. They are used only for exploration in
+# ml/notebooks and never by the API or the worker. After the first
+# install, read the versions with "python -m pip show jupyterlab ipykernel"
+# and pin them here.
+jupyterlab==4.6.6
+ipykernel==7.4.0

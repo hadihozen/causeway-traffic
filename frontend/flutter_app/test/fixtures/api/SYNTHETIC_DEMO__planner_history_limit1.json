@@ -1,0 +1,45 @@
+{
+  "label": "SYNTHETIC_DEMO",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/planner/history?limit=1",
+    "auth": "guest bearer",
+    "body": null
+  },
+  "status": 200,
+  "elapsed_ms_on_shared_cpu": 94,
+  "headers": {
+    "content-length": "1920",
+    "content-type": "application/json"
+  },
+  "body": {
+    "items": [
+      {
+        "plan_id": 12,
+        "created_at": "2026-11-21T16:29:23.561511Z",
+        "direction": "MY_TO_SG",
+        "requested_departure_at": "2026-11-21T16:59:23Z",
+        "checkpoint_code": "JB_CIQ",
+        "departure_at": "2026-11-21T16:59:23Z",
+        "congestion_level": "LOW",
+        "confidence_level": "UNAVAILABLE",
+        "predicted_wait_minutes": null,
+        "wait_unavailable_reason": "paired_estimate",
+        "checkpoint_wait_saving_minutes": null,
+        "wait_saving_unavailable_reason": "paired_estimate",
+        "total_journey_time_estimated": false,
+        "journey_time_note": "Any waiting time here is the car waiting time at the named checkpoint only; the other end of the crossing, the travel time to the checkpoint and the total journey time are not estimated.",
+        "estimate_basis": "forecast",
+        "method": "paired_estimate",
+        "model_type": "random_forest",
+        "model_version": "demo-p7-probe-r20261120t111512",
+        "is_paired_estimate": true,
+        "pattern_note": null,
+        "explanation": "Recommended: cross at Bangunan Sultan Iskandar (Johor Bahru CIQ) (JB_CIQ), arriving at the checkpoint at 00:59 Singapore time on 2026-11-22. Expected congestion there: low. Basis: the stored forecast made at 00:28 for 00:50 Singapore time (30 minutes after its latest data), from model random_forest/demo-p7-probe-r20261120t111512. Bangunan Sultan Iskandar (Johor Bahru CIQ) has no cameras: this is a paired estimate copied from Woodlands Checkpoint (WOODLANDS), with no waiting time. Bangunan Sultan Iskandar (Johor Bahru CIQ) is a paired estimate, so no time saving is given. Another option was equally good; the earlier departure, then your preferred checkpoint, then the fixed checkpoint order decided. Any waiting time here is the car waiting time at the named checkpoint only; the other end of the crossing, the travel time to the checkpoint and the total journey time are not estimated. Confidence: UNAVAILABLE. Demonstration data - not real traffic.",
+        "data_source": "synthetic",
+        "notice": "Demonstration data - not real traffic"
+      }
+    ],
+    "next_before_id": 12
+  }
+}

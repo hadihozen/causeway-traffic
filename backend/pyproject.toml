@@ -1,0 +1,86 @@
+# backend/pyproject.toml
+# Makes the "app" package installable and holds the settings of the two
+# development tools, pytest and ruff.
+#
+# Install once (PowerShell, virtual environment active, from the project root):
+#     python -m pip install -e backend
+# "-e" means editable: Python is pointed at backend\app instead of receiving
+# a copy, so an edit to the code is used straight away with no reinstall.
+# After it, "import app" works from any folder. That is what lets uvicorn,
+# the worker, Alembic, pytest and the training scripts in ml\ share one copy
+# of the code.
+#
+# Status: written without being run (Python was not installed when this file
+# was written). The first "python -m pip install -e backend" is its test.
+
+[build-system]
+# pip downloads setuptools into a temporary build environment for this step;
+# it does not have to be installed in .venv.
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "causeway-backend"
+version = "0.1.0"
+description = "Backend (API and worker) of the Johor-Singapore Causeway traffic prediction app."
+requires-python = ">=3.13"
+# Deliberately empty. The packages the code needs are pinned in
+# requirements.txt, requirements-ml.txt and requirements-dev.txt, so that
+# there is one place to read and change a version. This file only tells
+# Python where the "app" package is.
+dependencies = []
+
+[tool.setuptools.packages.find]
+# Look inside backend\ (the folder of this file) and take only "app" and its
+# sub-packages. Without "include", setuptools would also try to package
+# backend\tests and backend\alembic.
+where = ["."]
+include = ["app*"]
+
+# ---------------------------------------------------------------------
+# pytest
+# ---------------------------------------------------------------------
+# Run from the project root:   python -m pytest backend\tests
+# or from backend\:            python -m pytest
+# Either way pytest finds this file and treats backend\ as its root folder.
+[tool.pytest.ini_options]
+minversion = "9.0"
+testpaths = ["tests"]
+# -ra prints a short reason for every test that was skipped or failed, so a
+# database test skipped because PostgreSQL is not running is not overlooked.
+# --tb=short prints, for a failure, the failing lines and the error only.
+# pytest's default style also prints the arguments of the function that
+# raised. When a connection attempt fails inside the database driver, those
+# arguments are the connection parameters, the password among them, and a
+# copied error message would carry it into your notes.
+addopts = "-ra --tb=short -m \"not live\""
+markers = [
+    "db: needs the PostgreSQL test database (causeway_traffic_test)",
+    "live: calls a real external source over the network; needs RUN_LIVE_TESTS=1 and -m live",
+]
+
+# ---------------------------------------------------------------------
+# ruff (lint and format)
+# ---------------------------------------------------------------------
+# Run from the project root:   ruff check backend     and     ruff format backend
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+# Folder that holds first-party code, relative to this file.
+src = ["."]
+
+[tool.ruff.lint]
+# E, W = pycodestyle (layout), F = pyflakes (unused or undefined names),
+# I = import order. A small set on purpose: every message it prints is worth
+# reading.
+select = ["E", "F", "W", "I"]
+
+[tool.ruff.lint.isort]
+# Import blocks are ordered: standard library, third party, then "app".
+known-first-party = ["app"]
+# backend\alembic is a folder next to "app", so ruff would otherwise mistake
+# "import alembic" for first-party code. It is the installed Alembic package.
+known-third-party = ["alembic"]
+
+[tool.ruff.format]
+quote-style = "double"

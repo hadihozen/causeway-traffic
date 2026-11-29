@@ -1,0 +1,314 @@
+{
+  "sentence": "The scored versions use the same thresholds and references in the database, so a difference between their tables is not a threshold effect.",
+  "versions": {
+    "2": {
+      "artifact": "found",
+      "artifact_path": "historical_average/sept-nov-v1-r20261124t145947",
+      "has_level_rule": true,
+      "model_type": "historical_average",
+      "pairs": {
+        "TUAS/MY_TO_SG": {
+          "artifact_thresholds": [
+            0.0,
+            12.554835884444445,
+            54.75033945542259
+          ],
+          "database_thresholds": [
+            0.0,
+            12.554835884444445,
+            54.75033945542259
+          ],
+          "region_values": {
+            "4703/4703_bridge_from_johor": {
+              "artifact": {
+                "g_ref": 0.38313631,
+                "n_ref": 3.0
+              },
+              "database": {
+                "g_ref": 0.38313631,
+                "n_ref": 3.0
+              }
+            }
+          },
+          "regions": {
+            "4703/4703_bridge_from_johor": "equal"
+          },
+          "thresholds_compare": "equal"
+        },
+        "TUAS/SG_TO_MY": {
+          "artifact_thresholds": [
+            3.9196634444444443,
+            31.666720889008914,
+            61.18497670117143
+          ],
+          "database_thresholds": [
+            3.9196634444444443,
+            31.666720889008914,
+            61.18497670117143
+          ],
+          "region_values": {
+            "4712/4712_aye_to_checkpoint": {
+              "artifact": {
+                "g_ref": 0.4171614444999997,
+                "n_ref": 11.0
+              },
+              "database": {
+                "g_ref": 0.4171614444999997,
+                "n_ref": 11.0
+              }
+            },
+            "4713/4713_approach_to_checkpoint_v2": {
+              "artifact": {
+                "g_ref": 0.30164622799999985,
+                "n_ref": 12.0
+              },
+              "database": {
+                "g_ref": 0.30164622799999985,
+                "n_ref": 12.0
+              }
+            }
+          },
+          "regions": {
+            "4712/4712_aye_to_checkpoint": "equal",
+            "4713/4713_approach_to_checkpoint_v2": "equal"
+          },
+          "thresholds_compare": "equal"
+        },
+        "WOODLANDS/MY_TO_SG": {
+          "artifact_thresholds": [
+            9.89193644047619,
+            39.912296075429886,
+            56.40566120807541
+          ],
+          "database_thresholds": [
+            9.89193644047619,
+            39.912296075429886,
+            56.40566120807541
+          ],
+          "region_values": {
+            "2701/2701_causeway_to_woodlands": {
+              "artifact": {
+                "g_ref": 0.3066581704999998,
+                "n_ref": 7.0
+              },
+              "database": {
+                "g_ref": 0.3066581704999998,
+                "n_ref": 7.0
+              }
+            }
+          },
+          "regions": {
+            "2701/2701_causeway_to_woodlands": "equal"
+          },
+          "thresholds_compare": "equal"
+        },
+        "WOODLANDS/SG_TO_MY": {
+          "artifact_thresholds": [
+            11.368601059988277,
+            24.06554212659985,
+            37.12534511489945
+          ],
+          "database_thresholds": [
+            11.368601059988277,
+            24.06554212659985,
+            37.12534511489945
+          ],
+          "region_values": {
+            "2702/2702_flyover_to_causeway_v2": {
+              "artifact": {
+                "g_ref": 1.0,
+                "n_ref": 1.0
+              },
+              "database": {
+                "g_ref": 1.0,
+                "n_ref": 1.0
+              }
+            },
+            "2702/2702_ground_road_to_causeway": {
+              "artifact": {
+                "g_ref": 0.28091100799999996,
+                "n_ref": 6.0
+              },
+              "database": {
+                "g_ref": 0.28091100799999996,
+                "n_ref": 6.0
+              }
+            },
+            "2704/2704_bke_to_checkpoint_v2": {
+              "artifact": {
+                "g_ref": 0.32659451,
+                "n_ref": 14.0
+              },
+              "database": {
+                "g_ref": 0.32659451,
+                "n_ref": 14.0
+              }
+            }
+          },
+          "regions": {
+            "2702/2702_flyover_to_causeway_v2": "equal",
+            "2702/2702_ground_road_to_causeway": "equal",
+            "2704/2704_bke_to_checkpoint_v2": "equal"
+          },
+          "thresholds_compare": "equal"
+        }
+      },
+      "version": "sept-nov-v1-r20261124t145947"
+    },
+    "3": {
+      "artifact": "found",
+      "artifact_path": "random_forest/sept-nov-v1-r20261124t145947",
+      "has_level_rule": true,
+      "model_type": "random_forest",
+      "pairs": {
+        "TUAS/MY_TO_SG": {
+          "artifact_thresholds": [
+            0.0,
+            12.554835884444445,
+            54.75033945542259
+          ],
+          "database_thresholds": [
+            0.0,
+            12.554835884444445,
+            54.75033945542259
+          ],
+          "region_values": {
+            "4703/4703_bridge_from_johor": {
+              "artifact": {
+                "g_ref": 0.38313631,
+                "n_ref": 3.0
+              },
+              "database": {
+                "g_ref": 0.38313631,
+                "n_ref": 3.0
+              }
+            }
+          },
+          "regions": {
+            "4703/4703_bridge_from_johor": "equal"
+          },
+          "thresholds_compare": "equal"
+        },
+        "TUAS/SG_TO_MY": {
+          "artifact_thresholds": [
+            3.9196634444444443,
+            31.666720889008914,
+            61.18497670117143
+          ],
+          "database_thresholds": [
+            3.9196634444444443,
+            31.666720889008914,
+            61.18497670117143
+          ],
+          "region_values": {
+            "4712/4712_aye_to_checkpoint": {
+              "artifact": {
+                "g_ref": 0.4171614444999997,
+                "n_ref": 11.0
+              },
+              "database": {
+                "g_ref": 0.4171614444999997,
+                "n_ref": 11.0
+              }
+            },
+            "4713/4713_approach_to_checkpoint_v2": {
+              "artifact": {
+                "g_ref": 0.30164622799999985,
+                "n_ref": 12.0
+              },
+              "database": {
+                "g_ref": 0.30164622799999985,
+                "n_ref": 12.0
+              }
+            }
+          },
+          "regions": {
+            "4712/4712_aye_to_checkpoint": "equal",
+            "4713/4713_approach_to_checkpoint_v2": "equal"
+          },
+          "thresholds_compare": "equal"
+        },
+        "WOODLANDS/MY_TO_SG": {
+          "artifact_thresholds": [
+            9.89193644047619,
+            39.912296075429886,
+            56.40566120807541
+          ],
+          "database_thresholds": [
+            9.89193644047619,
+            39.912296075429886,
+            56.40566120807541
+          ],
+          "region_values": {
+            "2701/2701_causeway_to_woodlands": {
+              "artifact": {
+                "g_ref": 0.3066581704999998,
+                "n_ref": 7.0
+              },
+              "database": {
+                "g_ref": 0.3066581704999998,
+                "n_ref": 7.0
+              }
+            }
+          },
+          "regions": {
+            "2701/2701_causeway_to_woodlands": "equal"
+          },
+          "thresholds_compare": "equal"
+        },
+        "WOODLANDS/SG_TO_MY": {
+          "artifact_thresholds": [
+            11.368601059988277,
+            24.06554212659985,
+            37.12534511489945
+          ],
+          "database_thresholds": [
+            11.368601059988277,
+            24.06554212659985,
+            37.12534511489945
+          ],
+          "region_values": {
+            "2702/2702_flyover_to_causeway_v2": {
+              "artifact": {
+                "g_ref": 1.0,
+                "n_ref": 1.0
+              },
+              "database": {
+                "g_ref": 1.0,
+                "n_ref": 1.0
+              }
+            },
+            "2702/2702_ground_road_to_causeway": {
+              "artifact": {
+                "g_ref": 0.28091100799999996,
+                "n_ref": 6.0
+              },
+              "database": {
+                "g_ref": 0.28091100799999996,
+                "n_ref": 6.0
+              }
+            },
+            "2704/2704_bke_to_checkpoint_v2": {
+              "artifact": {
+                "g_ref": 0.32659451,
+                "n_ref": 14.0
+              },
+              "database": {
+                "g_ref": 0.32659451,
+                "n_ref": 14.0
+              }
+            }
+          },
+          "regions": {
+            "2702/2702_flyover_to_causeway_v2": "equal",
+            "2702/2702_ground_road_to_causeway": "equal",
+            "2704/2704_bke_to_checkpoint_v2": "equal"
+          },
+          "thresholds_compare": "equal"
+        }
+      },
+      "version": "sept-nov-v1-r20261124t145947"
+    }
+  },
+  "versions_share_thresholds": true
+}

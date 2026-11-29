@@ -1,0 +1,127 @@
+{
+  "label": "EMPTY_TEST_DB",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/predictions/current",
+    "auth": "none",
+    "body": null
+  },
+  "status": 200,
+  "elapsed_ms_on_shared_cpu": 123,
+  "headers": {
+    "content-length": "2014",
+    "content-type": "application/json"
+  },
+  "body": {
+    "retrieved_at": "2026-11-21T16:25:44.104806Z",
+    "max_age_seconds": 900,
+    "data_source": "real",
+    "serving_model": null,
+    "checkpoints": [
+      {
+        "checkpoint_code": "WOODLANDS",
+        "checkpoint_name": "Woodlands Checkpoint",
+        "has_camera_coverage": true,
+        "paired_checkpoint": "JB_CIQ",
+        "directions": [
+          {
+            "direction": "SG_TO_MY",
+            "status": "no_forecast_yet",
+            "generated_at": null,
+            "age_seconds": null,
+            "is_paired_estimate": false,
+            "source_checkpoint": null,
+            "horizons": []
+          },
+          {
+            "direction": "MY_TO_SG",
+            "status": "no_forecast_yet",
+            "generated_at": null,
+            "age_seconds": null,
+            "is_paired_estimate": false,
+            "source_checkpoint": null,
+            "horizons": []
+          }
+        ]
+      },
+      {
+        "checkpoint_code": "TUAS",
+        "checkpoint_name": "Tuas Checkpoint",
+        "has_camera_coverage": true,
+        "paired_checkpoint": "SECOND_LINK",
+        "directions": [
+          {
+            "direction": "SG_TO_MY",
+            "status": "no_forecast_yet",
+            "generated_at": null,
+            "age_seconds": null,
+            "is_paired_estimate": false,
+            "source_checkpoint": null,
+            "horizons": []
+          },
+          {
+            "direction": "MY_TO_SG",
+            "status": "no_forecast_yet",
+            "generated_at": null,
+            "age_seconds": null,
+            "is_paired_estimate": false,
+            "source_checkpoint": null,
+            "horizons": []
+          }
+        ]
+      },
+      {
+        "checkpoint_code": "JB_CIQ",
+        "checkpoint_name": "Bangunan Sultan Iskandar (Johor Bahru CIQ)",
+        "has_camera_coverage": false,
+        "paired_checkpoint": "WOODLANDS",
+        "directions": [
+          {
+            "direction": "SG_TO_MY",
+            "status": "no_forecast_yet",
+            "generated_at": null,
+            "age_seconds": null,
+            "is_paired_estimate": true,
+            "source_checkpoint": "WOODLANDS",
+            "horizons": []
+          },
+          {
+            "direction": "MY_TO_SG",
+            "status": "no_forecast_yet",
+            "generated_at": null,
+            "age_seconds": null,
+            "is_paired_estimate": true,
+            "source_checkpoint": "WOODLANDS",
+            "horizons": []
+          }
+        ]
+      },
+      {
+        "checkpoint_code": "SECOND_LINK",
+        "checkpoint_name": "Kompleks Sultan Abu Bakar (Second Link CIQ)",
+        "has_camera_coverage": false,
+        "paired_checkpoint": "TUAS",
+        "directions": [
+          {
+            "direction": "SG_TO_MY",
+            "status": "no_forecast_yet",
+            "generated_at": null,
+            "age_seconds": null,
+            "is_paired_estimate": true,
+            "source_checkpoint": "TUAS",
+            "horizons": []
+          },
+          {
+            "direction": "MY_TO_SG",
+            "status": "no_forecast_yet",
+            "generated_at": null,
+            "age_seconds": null,
+            "is_paired_estimate": true,
+            "source_checkpoint": "TUAS",
+            "horizons": []
+          }
+        ]
+      }
+    ]
+  }
+}

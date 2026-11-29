@@ -1,0 +1,17 @@
+{
+  "label": "EMPTY_TEST_DB",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/auth/logout",
+    "auth": "none",
+    "body": {
+      "refresh_token": "<guest 2 refresh token>"
+    }
+  },
+  "status": 204,
+  "elapsed_ms_on_shared_cpu": 29,
+  "headers": {
+    "content-type": "application/json"
+  },
+  "body": null
+}

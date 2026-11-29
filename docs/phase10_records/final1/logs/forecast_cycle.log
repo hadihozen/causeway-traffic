@@ -1,0 +1,12 @@
+2026-11-25 00:00:37,539 INFO app.workers.startup database-mode guard passed: connected to 'causeway_traffic_test' in mode 'test'
+P10-CYCLE-START app_env=test database_mode=test database=causeway_traffic_test
+2026-11-25 00:00:37,540 INFO app.workers.forecast_job forecast job on: every 60 s, settle 120 s
+2026-11-25 00:00:43,394 INFO app.serving.registry model version random_forest/madeup-p10-r20261124t235549 loaded for the serving role
+2026-11-25 00:00:43,427 INFO app.serving.registry model version historical_average/madeup-p10-r20261124t235549 loaded for the historical_average role
+2026-11-25 00:00:43,934 INFO app.workers.forecast_job forecast cycle 2026-11-24T23:50:00Z: no new frames in the latest bucket, no forecast
+P10-CYCLE outcome=no_new_frames anchor=2026-11-24T23:50:00.000000Z generated_at=2026-11-25T00:00:37.540255Z rows_written=0 serving=none fallback_pairs=none unavailable_pairs=none
+P10-CYCLE outcome=no_new_frames anchor=2026-11-24T23:50:00.000000Z generated_at=2026-11-25T00:01:03.935756Z rows_written=0 serving=none fallback_pairs=none unavailable_pairs=none
+P10-CYCLE outcome=no_new_frames anchor=2026-11-24T23:50:00.000000Z generated_at=2026-11-25T00:01:24.145209Z rows_written=0 serving=none fallback_pairs=none unavailable_pairs=none
+P10-CYCLE outcome=no_new_frames anchor=2026-11-24T23:50:00.000000Z generated_at=2026-11-25T00:01:44.400751Z rows_written=0 serving=none fallback_pairs=none unavailable_pairs=none
+2026-11-25 00:02:05,543 INFO app.workers.forecast_job forecast cycle 2026-11-24T23:55:00Z: 32 row(s) written by random_forest/madeup-p10-r20261124t235549; fallback pairs: WOODLANDS/SG_TO_MY, WOODLANDS/MY_TO_SG, TUAS/SG_TO_MY, TUAS/MY_TO_SG; unavailable pairs: none
+P10-CYCLE outcome=written anchor=2026-11-24T23:55:00.000000Z generated_at=2026-11-25T00:02:04.671657Z rows_written=32 serving=random_forest/madeup-p10-r20261124t235549 fallback_pairs=WOODLANDS/SG_TO_MY,WOODLANDS/MY_TO_SG,TUAS/SG_TO_MY,TUAS/MY_TO_SG unavailable_pairs=none

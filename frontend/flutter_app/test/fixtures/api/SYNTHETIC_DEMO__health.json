@@ -1,0 +1,22 @@
+{
+  "label": "SYNTHETIC_DEMO",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/health",
+    "auth": "none",
+    "body": null
+  },
+  "status": 200,
+  "elapsed_ms_on_shared_cpu": 17,
+  "headers": {
+    "content-length": "123",
+    "content-type": "application/json"
+  },
+  "body": {
+    "status": "ok",
+    "app_env": "development",
+    "demo_mode": true,
+    "database_mode": "demo",
+    "server_time": "2026-11-21T16:29:06.359180Z"
+  }
+}

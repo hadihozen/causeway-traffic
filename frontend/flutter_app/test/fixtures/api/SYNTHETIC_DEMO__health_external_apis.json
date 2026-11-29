@@ -1,0 +1,77 @@
+{
+  "label": "SYNTHETIC_DEMO",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/health/external-apis",
+    "auth": "none",
+    "body": null
+  },
+  "status": 200,
+  "elapsed_ms_on_shared_cpu": 63,
+  "headers": {
+    "content-length": "1213",
+    "content-type": "application/json"
+  },
+  "body": {
+    "status": "never_run",
+    "checked_at": "2026-11-21T16:29:06.520178Z",
+    "newest_frame_captured_at": null,
+    "sources": [
+      {
+        "source": "datagovsg",
+        "job_name": "collect_images",
+        "status": "never_run",
+        "stale_reason": null,
+        "last_attempt_at": null,
+        "last_attempt_status": null,
+        "last_success_at": null,
+        "consecutive_failures": 0,
+        "stale_after_seconds": 900
+      },
+      {
+        "source": "open_meteo",
+        "job_name": "sync_weather",
+        "status": "never_run",
+        "stale_reason": null,
+        "last_attempt_at": null,
+        "last_attempt_status": null,
+        "last_success_at": null,
+        "consecutive_failures": 0,
+        "stale_after_seconds": 2700
+      },
+      {
+        "source": "nager_date",
+        "job_name": "sync_holidays",
+        "status": "never_run",
+        "stale_reason": null,
+        "last_attempt_at": null,
+        "last_attempt_status": null,
+        "last_success_at": null,
+        "consecutive_failures": 0,
+        "stale_after_seconds": 259200
+      },
+      {
+        "source": "holidays_library",
+        "job_name": "sync_holidays",
+        "status": "never_run",
+        "stale_reason": null,
+        "last_attempt_at": null,
+        "last_attempt_status": null,
+        "last_success_at": null,
+        "consecutive_failures": 0,
+        "stale_after_seconds": 259200
+      },
+      {
+        "source": "school_calendar_csv",
+        "job_name": "sync_holidays",
+        "status": "never_run",
+        "stale_reason": null,
+        "last_attempt_at": null,
+        "last_attempt_status": null,
+        "last_success_at": null,
+        "consecutive_failures": 0,
+        "stale_after_seconds": 259200
+      }
+    ]
+  }
+}

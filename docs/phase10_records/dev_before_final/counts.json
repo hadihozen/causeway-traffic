@@ -1,0 +1,94 @@
+{
+  "taken_utc": "2026-11-24T23:44:22.766850Z",
+  "database": "causeway_traffic",
+  "who": "Phase 10 fix-and-final-runs agent",
+  "note": "read-only: counts, largest ids and times only",
+  "tables": {
+    "api_collection_logs": {
+      "count": 8005,
+      "max_id": 8096
+    },
+    "camera_regions": {
+      "count": 10,
+      "max_id": 20
+    },
+    "cameras": {
+      "count": 6,
+      "max_id": 6
+    },
+    "historical_patterns": {
+      "count": 384,
+      "max_id": 384
+    },
+    "holiday_records": {
+      "count": 69,
+      "max_id": 69
+    },
+    "locations": {
+      "count": 4,
+      "max_id": 4
+    },
+    "model_versions": {
+      "count": 4,
+      "max_id": 4
+    },
+    "notification_settings": {
+      "count": 0,
+      "max_id": null
+    },
+    "prediction_results": {
+      "count": 3136,
+      "max_id": 3136
+    },
+    "refresh_tokens": {
+      "count": 1,
+      "max_id": 1
+    },
+    "school_holiday_periods": {
+      "count": 37,
+      "max_id": 37
+    },
+    "throughput_observations": {
+      "count": 0,
+      "max_id": null
+    },
+    "traffic_images": {
+      "count": 141068,
+      "max_id": 141134
+    },
+    "traffic_records": {
+      "count": 164242,
+      "max_id": 164251
+    },
+    "travel_plans": {
+      "count": 0,
+      "max_id": null
+    },
+    "user_preferences": {
+      "count": 1,
+      "max_id": null
+    },
+    "users": {
+      "count": 1,
+      "max_id": null
+    },
+    "wait_observations": {
+      "count": 0,
+      "max_id": null
+    },
+    "weather_records": {
+      "count": 4494,
+      "max_id": 4527
+    }
+  },
+  "newest": {
+    "traffic_images_captured_at": "2026-11-24T23:41:13.000000Z",
+    "traffic_records_created_at": "2026-11-24T23:42:01.229047Z",
+    "prediction_results_generated_at": "2026-11-24T23:42:57.830232Z",
+    "wait_observations_created_at": ""
+  },
+  "madeup_markers": {
+    "madeup_model_versions": 0,
+    "madeup_camera_regions": 0
+  }
+}

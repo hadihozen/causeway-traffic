@@ -1,0 +1,86 @@
+{
+  "label": "P10_TEST_MADEUP",
+  "note": "TEST MODE on the test database causeway_traffic_test. Camera frames, weather and holidays are real. The forecaster is trained on a MADE-UP dataset; every level, score and forecast class is a pipeline value, not a traffic condition; a report or an account in this file is MADE-UP. Not a result.",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/health/models",
+    "auth": "none",
+    "body": null
+  },
+  "status": 200,
+  "body": {
+    "status": "mismatch",
+    "database_mode": "test",
+    "checked_at": "2026-11-25T00:22:17.061555Z",
+    "active_versions": [
+      {
+        "model_type": "detector",
+        "version": "yolov10n-coco-1280-p1",
+        "framework": "ultralytics",
+        "is_active": true,
+        "is_serving": false,
+        "training_data_source": "real",
+        "trained_at": null,
+        "training_data_start": null,
+        "training_data_end": null,
+        "registered_at": "2026-11-25T00:13:13.109336Z"
+      },
+      {
+        "model_type": "historical_average",
+        "version": "madeup-p10-r20261125t001342",
+        "framework": "none",
+        "is_active": true,
+        "is_serving": false,
+        "training_data_source": "real",
+        "trained_at": "2026-11-25T00:13:42Z",
+        "training_data_start": "2026-09-01T16:00:00Z",
+        "training_data_end": "2026-09-13T08:45:00Z",
+        "registered_at": "2026-11-25T00:14:51.178636Z"
+      },
+      {
+        "model_type": "random_forest",
+        "version": "madeup-p10-r20261125t001342",
+        "framework": "sklearn",
+        "is_active": true,
+        "is_serving": true,
+        "training_data_source": "real",
+        "trained_at": "2026-11-25T00:13:42Z",
+        "training_data_start": "2026-09-01T16:00:00Z",
+        "training_data_end": "2026-09-13T08:45:00Z",
+        "registered_at": "2026-11-25T00:14:51.178636Z"
+      }
+    ],
+    "serving_model": {
+      "model_type": "random_forest",
+      "version": "madeup-p10-r20261125t001342",
+      "framework": "sklearn",
+      "is_active": true,
+      "is_serving": true,
+      "training_data_source": "real",
+      "trained_at": "2026-11-25T00:13:42Z",
+      "training_data_start": "2026-09-01T16:00:00Z",
+      "training_data_end": "2026-09-13T08:45:00Z",
+      "registered_at": "2026-11-25T00:14:51.178636Z"
+    },
+    "latest_predictions": {
+      "generated_at": "2026-11-25T00:22:14.677333Z",
+      "data_source": "real",
+      "rows": 32,
+      "versions": [
+        {
+          "model_type": "historical_average",
+          "version": "madeup-p10-r20261125t001342",
+          "method": "historical_average",
+          "rows": 16
+        },
+        {
+          "model_type": "historical_average",
+          "version": "madeup-p10-r20261125t001342",
+          "method": "paired_estimate",
+          "rows": 16
+        }
+      ]
+    },
+    "serving_in_latest_cycle": false
+  }
+}

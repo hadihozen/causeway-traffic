@@ -1,0 +1,187 @@
+{
+  "label": "P10_TEST_MADEUP",
+  "note": "TEST MODE on the test database causeway_traffic_test. Camera frames, weather and holidays are real. The forecaster is trained on a MADE-UP dataset; every level, score and forecast class is a pipeline value, not a traffic condition; a report or an account in this file is MADE-UP. Not a result.",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/predictions/JB_CIQ",
+    "auth": "none",
+    "body": null
+  },
+  "status": 200,
+  "body": {
+    "retrieved_at": "2026-11-25T00:22:17.282297Z",
+    "max_age_seconds": 900,
+    "data_source": "real",
+    "serving_model": {
+      "model_type": "random_forest",
+      "version": "madeup-p10-r20261125t001342",
+      "training_data_source": "real",
+      "training_data_start": "2026-09-01T16:00:00Z",
+      "training_data_end": "2026-09-13T08:45:00Z"
+    },
+    "checkpoint": {
+      "checkpoint_code": "JB_CIQ",
+      "checkpoint_name": "Bangunan Sultan Iskandar (Johor Bahru CIQ)",
+      "has_camera_coverage": false,
+      "paired_checkpoint": "WOODLANDS",
+      "directions": [
+        {
+          "direction": "SG_TO_MY",
+          "status": "ok",
+          "generated_at": "2026-11-25T00:22:14.677333Z",
+          "age_seconds": 2,
+          "is_paired_estimate": true,
+          "source_checkpoint": "WOODLANDS",
+          "horizons": [
+            {
+              "horizon_minutes": 0,
+              "target_time": "2026-11-25T00:15:00Z",
+              "is_observation": true,
+              "congestion_level": "LOW",
+              "trend": null,
+              "predicted_wait_minutes": null,
+              "wait_lower_minutes": null,
+              "wait_upper_minutes": null,
+              "wait_unavailable_reason": "paired_estimate",
+              "confidence_level": "LOW",
+              "confidence_basis": "class only; paired estimate: class copied from WOODLANDS in the same direction (no camera at JB_CIQ); capped LOW",
+              "method": "paired_estimate",
+              "model_type": "historical_average",
+              "model_version": "madeup-p10-r20261125t001342",
+              "data_source": "real"
+            },
+            {
+              "horizon_minutes": 30,
+              "target_time": "2026-11-25T00:45:00Z",
+              "is_observation": false,
+              "congestion_level": "HIGH",
+              "trend": "increasing",
+              "predicted_wait_minutes": null,
+              "wait_lower_minutes": null,
+              "wait_upper_minutes": null,
+              "wait_unavailable_reason": "paired_estimate",
+              "confidence_level": "LOW",
+              "confidence_basis": "class only; paired estimate: class copied from WOODLANDS in the same direction (no camera at JB_CIQ); capped LOW",
+              "method": "paired_estimate",
+              "model_type": "historical_average",
+              "model_version": "madeup-p10-r20261125t001342",
+              "data_source": "real"
+            },
+            {
+              "horizon_minutes": 60,
+              "target_time": "2026-11-25T01:15:00Z",
+              "is_observation": false,
+              "congestion_level": "MODERATE",
+              "trend": "increasing",
+              "predicted_wait_minutes": null,
+              "wait_lower_minutes": null,
+              "wait_upper_minutes": null,
+              "wait_unavailable_reason": "paired_estimate",
+              "confidence_level": "LOW",
+              "confidence_basis": "class only; paired estimate: class copied from WOODLANDS in the same direction (no camera at JB_CIQ); capped LOW",
+              "method": "paired_estimate",
+              "model_type": "historical_average",
+              "model_version": "madeup-p10-r20261125t001342",
+              "data_source": "real"
+            },
+            {
+              "horizon_minutes": 120,
+              "target_time": "2026-11-25T02:15:00Z",
+              "is_observation": false,
+              "congestion_level": "MODERATE",
+              "trend": "increasing",
+              "predicted_wait_minutes": null,
+              "wait_lower_minutes": null,
+              "wait_upper_minutes": null,
+              "wait_unavailable_reason": "paired_estimate",
+              "confidence_level": "LOW",
+              "confidence_basis": "class only; paired estimate: class copied from WOODLANDS in the same direction (no camera at JB_CIQ); capped LOW",
+              "method": "paired_estimate",
+              "model_type": "historical_average",
+              "model_version": "madeup-p10-r20261125t001342",
+              "data_source": "real"
+            }
+          ]
+        },
+        {
+          "direction": "MY_TO_SG",
+          "status": "ok",
+          "generated_at": "2026-11-25T00:22:14.677333Z",
+          "age_seconds": 2,
+          "is_paired_estimate": true,
+          "source_checkpoint": "WOODLANDS",
+          "horizons": [
+            {
+              "horizon_minutes": 0,
+              "target_time": "2026-11-25T00:15:00Z",
+              "is_observation": true,
+              "congestion_level": "LOW",
+              "trend": null,
+              "predicted_wait_minutes": null,
+              "wait_lower_minutes": null,
+              "wait_upper_minutes": null,
+              "wait_unavailable_reason": "paired_estimate",
+              "confidence_level": "LOW",
+              "confidence_basis": "class only; paired estimate: class copied from WOODLANDS in the same direction (no camera at JB_CIQ); capped LOW",
+              "method": "paired_estimate",
+              "model_type": "historical_average",
+              "model_version": "madeup-p10-r20261125t001342",
+              "data_source": "real"
+            },
+            {
+              "horizon_minutes": 30,
+              "target_time": "2026-11-25T00:45:00Z",
+              "is_observation": false,
+              "congestion_level": "HIGH",
+              "trend": "increasing",
+              "predicted_wait_minutes": null,
+              "wait_lower_minutes": null,
+              "wait_upper_minutes": null,
+              "wait_unavailable_reason": "paired_estimate",
+              "confidence_level": "LOW",
+              "confidence_basis": "class only; paired estimate: class copied from WOODLANDS in the same direction (no camera at JB_CIQ); capped LOW",
+              "method": "paired_estimate",
+              "model_type": "historical_average",
+              "model_version": "madeup-p10-r20261125t001342",
+              "data_source": "real"
+            },
+            {
+              "horizon_minutes": 60,
+              "target_time": "2026-11-25T01:15:00Z",
+              "is_observation": false,
+              "congestion_level": "MODERATE",
+              "trend": "increasing",
+              "predicted_wait_minutes": null,
+              "wait_lower_minutes": null,
+              "wait_upper_minutes": null,
+              "wait_unavailable_reason": "paired_estimate",
+              "confidence_level": "LOW",
+              "confidence_basis": "class only; paired estimate: class copied from WOODLANDS in the same direction (no camera at JB_CIQ); capped LOW",
+              "method": "paired_estimate",
+              "model_type": "historical_average",
+              "model_version": "madeup-p10-r20261125t001342",
+              "data_source": "real"
+            },
+            {
+              "horizon_minutes": 120,
+              "target_time": "2026-11-25T02:15:00Z",
+              "is_observation": false,
+              "congestion_level": "MODERATE",
+              "trend": "increasing",
+              "predicted_wait_minutes": null,
+              "wait_lower_minutes": null,
+              "wait_upper_minutes": null,
+              "wait_unavailable_reason": "paired_estimate",
+              "confidence_level": "LOW",
+              "confidence_basis": "class only; paired estimate: class copied from WOODLANDS in the same direction (no camera at JB_CIQ); capped LOW",
+              "method": "paired_estimate",
+              "model_type": "historical_average",
+              "model_version": "madeup-p10-r20261125t001342",
+              "data_source": "real"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

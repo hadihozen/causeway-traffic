@@ -1,0 +1,156 @@
+{
+  "label": "SYNTHETIC_DEMO",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/traffic/WOODLANDS",
+    "auth": "none",
+    "body": null
+  },
+  "status": 200,
+  "elapsed_ms_on_shared_cpu": 39,
+  "headers": {
+    "content-length": "3026",
+    "content-type": "application/json"
+  },
+  "body": {
+    "retrieved_at": "2026-11-21T16:29:06.993172Z",
+    "max_age_seconds": 900,
+    "data_source": "synthetic",
+    "checkpoint": {
+      "checkpoint_code": "WOODLANDS",
+      "checkpoint_name": "Woodlands Checkpoint",
+      "has_camera_coverage": true,
+      "paired_checkpoint": {
+        "id": 3,
+        "code": "JB_CIQ",
+        "name": "Bangunan Sultan Iskandar (Johor Bahru CIQ)"
+      },
+      "directions": [
+        {
+          "direction": "SG_TO_MY",
+          "status": "ok",
+          "regions_confirmed": 1,
+          "regions_unconfirmed": 0,
+          "regions_reporting": 1,
+          "observed_from": "2026-11-21T16:20:00Z",
+          "observed_to": "2026-11-21T16:20:00Z",
+          "counts": {
+            "car": 2,
+            "motorcycle": 3,
+            "bus": 0,
+            "heavy_vehicle": 0,
+            "total": 5
+          },
+          "type_shares": {
+            "car": 0.4,
+            "motorcycle": 0.6,
+            "bus": 0.0,
+            "heavy_vehicle": 0.0
+          },
+          "counts_are_lower_bound": false,
+          "vehicle_density": 0.047059,
+          "median_spacing": 0.167448,
+          "saturated_fraction": 0.0,
+          "mean_detection_confidence": 0.3708,
+          "congestion_score": 17.410903516991194,
+          "congestion_level": "LOW",
+          "level_is_provisional": false,
+          "level_unavailable_reason": null,
+          "detector_version": null,
+          "detector_status": null,
+          "detector_accuracy": null,
+          "thresholds_version": "random_forest/demo-p7-probe-r20261120t111512",
+          "paired_estimate": null,
+          "regions": [
+            {
+              "region_name": "demo_woodlands_sg_to_my",
+              "camera_id": "2701",
+              "observed_at": "2026-11-21T16:20:00Z",
+              "image_id": null,
+              "counts": {
+                "car": 2,
+                "motorcycle": 3,
+                "bus": 0,
+                "heavy_vehicle": 0,
+                "total": 5
+              },
+              "vehicle_density": 0.047059,
+              "median_spacing": 0.167448,
+              "is_saturated": false,
+              "congestion_score": 17.410903516991194,
+              "mean_detection_confidence": 0.3708,
+              "detector_version": null,
+              "detector_status": null,
+              "detector_accuracy": null
+            }
+          ]
+        },
+        {
+          "direction": "MY_TO_SG",
+          "status": "ok",
+          "regions_confirmed": 1,
+          "regions_unconfirmed": 0,
+          "regions_reporting": 1,
+          "observed_from": "2026-11-21T16:20:00Z",
+          "observed_to": "2026-11-21T16:20:00Z",
+          "counts": {
+            "car": 1,
+            "motorcycle": 1,
+            "bus": 0,
+            "heavy_vehicle": 0,
+            "total": 2
+          },
+          "type_shares": {
+            "car": 0.5,
+            "motorcycle": 0.5,
+            "bus": 0.0,
+            "heavy_vehicle": 0.0
+          },
+          "counts_are_lower_bound": false,
+          "vehicle_density": 0.021975,
+          "median_spacing": null,
+          "saturated_fraction": 0.0,
+          "mean_detection_confidence": 0.7419,
+          "congestion_score": 3.3991666666666664,
+          "congestion_level": "LOW",
+          "level_is_provisional": false,
+          "level_unavailable_reason": null,
+          "detector_version": null,
+          "detector_status": null,
+          "detector_accuracy": null,
+          "thresholds_version": "random_forest/demo-p7-probe-r20261120t111512",
+          "paired_estimate": null,
+          "regions": [
+            {
+              "region_name": "demo_woodlands_my_to_sg",
+              "camera_id": "2701",
+              "observed_at": "2026-11-21T16:20:00Z",
+              "image_id": null,
+              "counts": {
+                "car": 1,
+                "motorcycle": 1,
+                "bus": 0,
+                "heavy_vehicle": 0,
+                "total": 2
+              },
+              "vehicle_density": 0.021975,
+              "median_spacing": null,
+              "is_saturated": false,
+              "congestion_score": 3.3991666666666664,
+              "mean_detection_confidence": 0.7419,
+              "detector_version": null,
+              "detector_status": null,
+              "detector_accuracy": null
+            }
+          ]
+        }
+      ]
+    },
+    "level_rule": {
+      "rule": "serving_forecaster",
+      "serving_model_version": "random_forest/demo-p7-probe-r20261120t111512",
+      "training_data_source": "synthetic",
+      "note": "Levels are worked out when the rows are read, from a score recomputed with the references and class thresholds of the serving forecaster random_forest/demo-p7-probe-r20261120t111512; the stored score is not used."
+    }
+  }
+}

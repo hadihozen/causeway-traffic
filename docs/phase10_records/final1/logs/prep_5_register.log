@@ -1,0 +1,12 @@
+2026-11-24 23:56:54,375 INFO app.workers.forecast_startup register_forecasters starting: app_env=test database_mode=test database=causeway_traffic_test
+2026-11-24 23:56:54,785 INFO app.workers.startup database-mode guard passed: connected to 'causeway_traffic_test' in mode 'test'
+2026-11-24 23:57:09,145 INFO app.serving.register PIPELINE TEST ON MADE-UP DATA - not a result
+PIPELINE TEST ON MADE-UP DATA - not a result
+2026-11-24 23:57:09,146 INFO app.serving.register registered historical_average/madeup-p10-r20261124t235549 as id 2; 384 pattern row(s)
+registered historical_average/madeup-p10-r20261124t235549 as id 2; 384 pattern row(s)
+2026-11-24 23:57:09,146 INFO app.serving.register registered random_forest/madeup-p10-r20261124t235549 as id 3; 0 pattern row(s)
+registered random_forest/madeup-p10-r20261124t235549 as id 3; 0 pattern row(s)
+2026-11-24 23:57:09,146 INFO app.serving.register registered lstm/madeup-p10-r20261124t235549 as id 4; 0 pattern row(s)
+registered lstm/madeup-p10-r20261124t235549 as id 4; 0 pattern row(s)
+2026-11-24 23:57:09,146 INFO app.serving.register .\.venv\Scripts\python.exe scripts\activate_forecaster.py --serving random_forest/madeup-p10-r20261124t235549 --historical-average madeup-p10-r20261124t235549
+.\.venv\Scripts\python.exe scripts\activate_forecaster.py --serving random_forest/madeup-p10-r20261124t235549 --historical-average madeup-p10-r20261124t235549

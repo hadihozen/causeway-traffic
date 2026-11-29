@@ -1,0 +1,473 @@
+{
+  "label": "SYNTHETIC_DEMO",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/analytics/monthly",
+    "auth": "none",
+    "body": null
+  },
+  "status": 200,
+  "elapsed_ms_on_shared_cpu": 3496,
+  "headers": {
+    "content-length": "9102",
+    "content-type": "application/json"
+  },
+  "body": {
+    "kind": "monthly",
+    "retrieved_at": "2026-11-21T16:29:10.085504Z",
+    "timezone": "Asia/Singapore",
+    "start_date": "2026-08-22",
+    "end_date": "2026-11-22",
+    "bucket_seconds": 300,
+    "min_buckets_per_figure": 30,
+    "data_source": "synthetic",
+    "notice": "Demonstration data - not real traffic",
+    "level_rule": {
+      "rule": "serving_forecaster",
+      "serving_model_version": "random_forest/demo-p7-probe-r20261120t111512",
+      "training_data_source": "synthetic",
+      "note": "Levels are worked out when the rows are read, from a score recomputed with the references and class thresholds of the serving forecaster random_forest/demo-p7-probe-r20261120t111512; the stored score is not used."
+    },
+    "score_note": "The congestion score is a proxy from 0 to 100 built from camera counts; it is never a waiting time.",
+    "wait_note": "Analytics show congestion from camera counts only; no waiting time is shown (not enough measured data yet).",
+    "grouping_note": "One figure per calendar month in Singapore time, cut to the asked dates.",
+    "pairs": [
+      {
+        "checkpoint_code": "WOODLANDS",
+        "checkpoint_name": "Woodlands Checkpoint",
+        "direction": "SG_TO_MY",
+        "is_paired_estimate": false,
+        "source_checkpoint": null,
+        "paired_checkpoint": "JB_CIQ",
+        "regions_confirmed": 1,
+        "status": "ok",
+        "weather_area": null,
+        "peak_hours": null,
+        "peak_measure": null,
+        "figures": [
+          {
+            "key": "2026-08",
+            "first_date": "2026-08-22",
+            "last_date": "2026-08-31",
+            "record_rows": 0,
+            "buckets": 0,
+            "complete_buckets": 0,
+            "distinct_dates": 0,
+            "enough_data": false,
+            "mean_vehicle_count": null,
+            "level_buckets": 0,
+            "level_counts": null,
+            "level_shares": null,
+            "mean_congestion_score": null,
+            "level_unavailable": {}
+          },
+          {
+            "key": "2026-09",
+            "first_date": "2026-09-01",
+            "last_date": "2026-09-30",
+            "record_rows": 1728,
+            "buckets": 1728,
+            "complete_buckets": 1728,
+            "distinct_dates": 6,
+            "enough_data": true,
+            "mean_vehicle_count": 11.518518518518519,
+            "level_buckets": 1728,
+            "level_counts": {
+              "low": 860,
+              "moderate": 517,
+              "high": 265,
+              "severe": 86
+            },
+            "level_shares": {
+              "low": 0.4976851851851852,
+              "moderate": 0.2991898148148148,
+              "high": 0.15335648148148148,
+              "severe": 0.04976851851851852
+            },
+            "mean_congestion_score": 33.59901874223349,
+            "level_unavailable": {}
+          },
+          {
+            "key": "2026-10",
+            "first_date": "2026-10-01",
+            "last_date": "2026-10-31",
+            "record_rows": 8928,
+            "buckets": 8928,
+            "complete_buckets": 8928,
+            "distinct_dates": 31,
+            "enough_data": true,
+            "mean_vehicle_count": 11.587029569892474,
+            "level_buckets": 8928,
+            "level_counts": {
+              "low": 4432,
+              "moderate": 2705,
+              "high": 1341,
+              "severe": 450
+            },
+            "level_shares": {
+              "low": 0.496415770609319,
+              "moderate": 0.3029793906810036,
+              "high": 0.1502016129032258,
+              "severe": 0.05040322580645161
+            },
+            "mean_congestion_score": 33.80867592492464,
+            "level_unavailable": {}
+          },
+          {
+            "key": "2026-11",
+            "first_date": "2026-11-01",
+            "last_date": "2026-11-22",
+            "record_rows": 6053,
+            "buckets": 6053,
+            "complete_buckets": 6053,
+            "distinct_dates": 22,
+            "enough_data": true,
+            "mean_vehicle_count": 11.507021311746241,
+            "level_buckets": 6053,
+            "level_counts": {
+              "low": 3040,
+              "moderate": 1836,
+              "high": 864,
+              "severe": 313
+            },
+            "level_shares": {
+              "low": 0.5022302990252767,
+              "moderate": 0.30332066743763425,
+              "high": 0.14273913761771023,
+              "severe": 0.05170989591937882
+            },
+            "mean_congestion_score": 33.66133131837645,
+            "level_unavailable": {}
+          }
+        ]
+      },
+      {
+        "checkpoint_code": "WOODLANDS",
+        "checkpoint_name": "Woodlands Checkpoint",
+        "direction": "MY_TO_SG",
+        "is_paired_estimate": false,
+        "source_checkpoint": null,
+        "paired_checkpoint": "JB_CIQ",
+        "regions_confirmed": 1,
+        "status": "ok",
+        "weather_area": null,
+        "peak_hours": null,
+        "peak_measure": null,
+        "figures": [
+          {
+            "key": "2026-08",
+            "first_date": "2026-08-22",
+            "last_date": "2026-08-31",
+            "record_rows": 0,
+            "buckets": 0,
+            "complete_buckets": 0,
+            "distinct_dates": 0,
+            "enough_data": false,
+            "mean_vehicle_count": null,
+            "level_buckets": 0,
+            "level_counts": null,
+            "level_shares": null,
+            "mean_congestion_score": null,
+            "level_unavailable": {}
+          },
+          {
+            "key": "2026-09",
+            "first_date": "2026-09-01",
+            "last_date": "2026-09-30",
+            "record_rows": 1728,
+            "buckets": 1728,
+            "complete_buckets": 1728,
+            "distinct_dates": 6,
+            "enough_data": true,
+            "mean_vehicle_count": 9.60300925925926,
+            "level_buckets": 1728,
+            "level_counts": {
+              "low": 861,
+              "moderate": 529,
+              "high": 263,
+              "severe": 75
+            },
+            "level_shares": {
+              "low": 0.4982638888888889,
+              "moderate": 0.30613425925925924,
+              "high": 0.15219907407407407,
+              "severe": 0.043402777777777776
+            },
+            "mean_congestion_score": 32.96008781585225,
+            "level_unavailable": {}
+          },
+          {
+            "key": "2026-10",
+            "first_date": "2026-10-01",
+            "last_date": "2026-10-31",
+            "record_rows": 8928,
+            "buckets": 8928,
+            "complete_buckets": 8928,
+            "distinct_dates": 31,
+            "enough_data": true,
+            "mean_vehicle_count": 9.76747311827957,
+            "level_buckets": 8928,
+            "level_counts": {
+              "low": 4481,
+              "moderate": 2660,
+              "high": 1343,
+              "severe": 444
+            },
+            "level_shares": {
+              "low": 0.5019041218637993,
+              "moderate": 0.2979390681003584,
+              "high": 0.15042562724014336,
+              "severe": 0.04973118279569892
+            },
+            "mean_congestion_score": 33.22522187777361,
+            "level_unavailable": {}
+          },
+          {
+            "key": "2026-11",
+            "first_date": "2026-11-01",
+            "last_date": "2026-11-22",
+            "record_rows": 6053,
+            "buckets": 6053,
+            "complete_buckets": 6053,
+            "distinct_dates": 22,
+            "enough_data": true,
+            "mean_vehicle_count": 9.875103254584504,
+            "level_buckets": 6053,
+            "level_counts": {
+              "low": 2969,
+              "moderate": 1837,
+              "high": 933,
+              "severe": 314
+            },
+            "level_shares": {
+              "low": 0.4905005782256732,
+              "moderate": 0.3034858747728399,
+              "high": 0.15413844374690236,
+              "severe": 0.051875103254584505
+            },
+            "mean_congestion_score": 33.499986445840634,
+            "level_unavailable": {}
+          }
+        ]
+      },
+      {
+        "checkpoint_code": "TUAS",
+        "checkpoint_name": "Tuas Checkpoint",
+        "direction": "SG_TO_MY",
+        "is_paired_estimate": false,
+        "source_checkpoint": null,
+        "paired_checkpoint": "SECOND_LINK",
+        "regions_confirmed": 1,
+        "status": "ok",
+        "weather_area": null,
+        "peak_hours": null,
+        "peak_measure": null,
+        "figures": [
+          {
+            "key": "2026-08",
+            "first_date": "2026-08-22",
+            "last_date": "2026-08-31",
+            "record_rows": 0,
+            "buckets": 0,
+            "complete_buckets": 0,
+            "distinct_dates": 0,
+            "enough_data": false,
+            "mean_vehicle_count": null,
+            "level_buckets": 0,
+            "level_counts": null,
+            "level_shares": null,
+            "mean_congestion_score": null,
+            "level_unavailable": {}
+          },
+          {
+            "key": "2026-09",
+            "first_date": "2026-09-01",
+            "last_date": "2026-09-30",
+            "record_rows": 1728,
+            "buckets": 1728,
+            "complete_buckets": 1728,
+            "distinct_dates": 6,
+            "enough_data": true,
+            "mean_vehicle_count": 5.445023148148148,
+            "level_buckets": 1728,
+            "level_counts": {
+              "low": 865,
+              "moderate": 513,
+              "high": 265,
+              "severe": 85
+            },
+            "level_shares": {
+              "low": 0.5005787037037037,
+              "moderate": 0.296875,
+              "high": 0.15335648148148148,
+              "severe": 0.04918981481481482
+            },
+            "mean_congestion_score": 25.620943471791925,
+            "level_unavailable": {}
+          },
+          {
+            "key": "2026-10",
+            "first_date": "2026-10-01",
+            "last_date": "2026-10-31",
+            "record_rows": 8928,
+            "buckets": 8928,
+            "complete_buckets": 8928,
+            "distinct_dates": 31,
+            "enough_data": true,
+            "mean_vehicle_count": 5.396057347670251,
+            "level_buckets": 8928,
+            "level_counts": {
+              "low": 4442,
+              "moderate": 2685,
+              "high": 1333,
+              "severe": 468
+            },
+            "level_shares": {
+              "low": 0.4975358422939068,
+              "moderate": 0.30073924731182794,
+              "high": 0.14930555555555555,
+              "severe": 0.05241935483870968
+            },
+            "mean_congestion_score": 25.55946846111284,
+            "level_unavailable": {}
+          },
+          {
+            "key": "2026-11",
+            "first_date": "2026-11-01",
+            "last_date": "2026-11-22",
+            "record_rows": 6053,
+            "buckets": 6053,
+            "complete_buckets": 6053,
+            "distinct_dates": 22,
+            "enough_data": true,
+            "mean_vehicle_count": 5.388567652403767,
+            "level_buckets": 6053,
+            "level_counts": {
+              "low": 3011,
+              "moderate": 1801,
+              "high": 929,
+              "severe": 312
+            },
+            "level_shares": {
+              "low": 0.4974392863043119,
+              "moderate": 0.2975384107054353,
+              "high": 0.15347761440607963,
+              "severe": 0.05154468858417314
+            },
+            "mean_congestion_score": 25.508804519677494,
+            "level_unavailable": {}
+          }
+        ]
+      },
+      {
+        "checkpoint_code": "TUAS",
+        "checkpoint_name": "Tuas Checkpoint",
+        "direction": "MY_TO_SG",
+        "is_paired_estimate": false,
+        "source_checkpoint": null,
+        "paired_checkpoint": "SECOND_LINK",
+        "regions_confirmed": 1,
+        "status": "ok",
+        "weather_area": null,
+        "peak_hours": null,
+        "peak_measure": null,
+        "figures": [
+          {
+            "key": "2026-08",
+            "first_date": "2026-08-22",
+            "last_date": "2026-08-31",
+            "record_rows": 0,
+            "buckets": 0,
+            "complete_buckets": 0,
+            "distinct_dates": 0,
+            "enough_data": false,
+            "mean_vehicle_count": null,
+            "level_buckets": 0,
+            "level_counts": null,
+            "level_shares": null,
+            "mean_congestion_score": null,
+            "level_unavailable": {}
+          },
+          {
+            "key": "2026-09",
+            "first_date": "2026-09-01",
+            "last_date": "2026-09-30",
+            "record_rows": 1728,
+            "buckets": 1728,
+            "complete_buckets": 1728,
+            "distinct_dates": 6,
+            "enough_data": true,
+            "mean_vehicle_count": 4.555555555555555,
+            "level_buckets": 1728,
+            "level_counts": {
+              "low": 872,
+              "moderate": 523,
+              "high": 253,
+              "severe": 80
+            },
+            "level_shares": {
+              "low": 0.5046296296296297,
+              "moderate": 0.30266203703703703,
+              "high": 0.14641203703703703,
+              "severe": 0.046296296296296294
+            },
+            "mean_congestion_score": 24.59851187195509,
+            "level_unavailable": {}
+          },
+          {
+            "key": "2026-10",
+            "first_date": "2026-10-01",
+            "last_date": "2026-10-31",
+            "record_rows": 8928,
+            "buckets": 8928,
+            "complete_buckets": 8928,
+            "distinct_dates": 31,
+            "enough_data": true,
+            "mean_vehicle_count": 4.640793010752688,
+            "level_buckets": 8928,
+            "level_counts": {
+              "low": 4463,
+              "moderate": 2670,
+              "high": 1344,
+              "severe": 451
+            },
+            "level_shares": {
+              "low": 0.49988799283154123,
+              "moderate": 0.29905913978494625,
+              "high": 0.15053763440860216,
+              "severe": 0.050515232974910396
+            },
+            "mean_congestion_score": 24.99550478453036,
+            "level_unavailable": {}
+          },
+          {
+            "key": "2026-11",
+            "first_date": "2026-11-01",
+            "last_date": "2026-11-22",
+            "record_rows": 6053,
+            "buckets": 6053,
+            "complete_buckets": 6053,
+            "distinct_dates": 22,
+            "enough_data": true,
+            "mean_vehicle_count": 4.668098463571782,
+            "level_buckets": 6053,
+            "level_counts": {
+              "low": 2990,
+              "moderate": 1844,
+              "high": 917,
+              "severe": 302
+            },
+            "level_shares": {
+              "low": 0.4939699322649926,
+              "moderate": 0.3046423261192797,
+              "high": 0.15149512638361143,
+              "severe": 0.04989261523211631
+            },
+            "mean_congestion_score": 25.19094075459757,
+            "level_unavailable": {}
+          }
+        ]
+      }
+    ]
+  }
+}

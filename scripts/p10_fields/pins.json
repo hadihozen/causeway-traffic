@@ -1,0 +1,148 @@
+{
+  "_about": [
+    "Pinned numbers and WRITTEN EXCEPTIONS of the Phase 10 field check (scripts/p10_field_check.py).",
+    "Rule: nothing is excused silently. Every difference between the API schemas and the Flutter",
+    "models fails the check unless it is listed here with its reason. An entry that no longer",
+    "matches anything fails the check too, so this file cannot go stale.",
+    "The numbers under PINS are counts of what the check was able to read. A different count is a",
+    "finding: a model, a call or a list was added, removed or written in a style the check cannot",
+    "read. Change a pin only after looking at what changed."
+  ],
+  "PINS": {
+    "model_classes": 42,
+    "keys_read": 359,
+    "keys_written": 20,
+    "unparsed_reads": 0,
+    "code_lists": 40,
+    "call_sites": 25
+  },
+  "WRITERS": {
+    "PlanRequest.toJson": "PlanRequest",
+    "Preferences.toUpdateJson": "PreferencesUpdate",
+    "NotificationSettings.toUpdateJson": "NotificationSettingsUpdate",
+    "WaitReportRequest.toJson": "ObservationCreate"
+  },
+  "LENIENT": [
+    {
+      "schema": "TokenResponse",
+      "key": "token_type",
+      "reason": "Always 'bearer' in the API (a default, not in the 'required' list). The app accepts null and fills 'bearer' (difference D-1)."
+    }
+  ],
+  "TEXT_ON_PURPOSE": [
+    {
+      "schema": "AnalyticsResponse",
+      "key": "start_date",
+      "reason": "A calendar date (YYYY-MM-DD) has no zone to convert; shown through formatApiDate (N-1)."
+    },
+    {
+      "schema": "AnalyticsResponse",
+      "key": "end_date",
+      "reason": "A calendar date (YYYY-MM-DD) has no zone to convert; shown through formatApiDate (N-1)."
+    },
+    {
+      "schema": "Figure",
+      "key": "first_date",
+      "reason": "A calendar date (YYYY-MM-DD) has no zone to convert; shown through formatApiDate (N-1)."
+    },
+    {
+      "schema": "Figure",
+      "key": "last_date",
+      "reason": "A calendar date (YYYY-MM-DD) has no zone to convert; shown through formatApiDate (N-1)."
+    },
+    {
+      "schema": "UserResponse",
+      "key": "id",
+      "reason": "A UUID kept as text: the app never computes with the account id (N-2)."
+    }
+  ],
+  "IGNORED_KEYS": [],
+  "FIELD_NAME_NOTE": [],
+  "QUERY_NOTE": [
+    {
+      "key": "checkpoint",
+      "path": "/api/v1/analytics/checkpoint-comparison",
+      "reason": "analytics_api.dart can pass 'checkpoint' to every kind, and this route has no such parameter. The screen sets the checkpoint to null for this kind (analytics_screen.dart, _chooseKind) and nulls are dropped from the query, so the key is never sent (N-5)."
+    }
+  ],
+  "AUTH_NOTE": [
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/register",
+      "reason": "The call uses AuthMode.ifAvailable on purpose: with a guest's token the guest account is upgraded in place, without a token a new account is made. The document marks the route as taking a token."
+    }
+  ],
+  "STATUS_USED": [
+    {
+      "method": "POST",
+      "path": "/api/v1/observations",
+      "status": 201,
+      "reason": "ObservationsApi.send decides 'new report' on 201 and 'already stored' on any other 2xx (contract FC10-3 b)."
+    }
+  ],
+  "UNLISTED_STATUS": [
+    {
+      "method": "POST",
+      "path": "/api/v1/observations",
+      "status": 200,
+      "same_body_as": 201,
+      "reason": "The route answers 200 with the stored row when the slot already holds the report. The document lists only 201 (backend note BD10-3); the body is the same ObservationResponse."
+    }
+  ],
+  "PARTIAL_LIST": [
+    {
+      "what": "texts AppTexts.reportStatus",
+      "kind": "switch",
+      "file": "core/texts.dart",
+      "name": "reportStatus",
+      "schema": "ObservationResponse",
+      "key": "quality_status",
+      "missing_on_purpose": ["rejected"],
+      "reason": "'rejected' is never returned by POST /observations: a rejected row holds no slot. If it ever arrives it is shown as sent (contract RP10-11)."
+    }
+  ],
+  "ERROR_CODES_USED": {
+    "_about": "What the report screen switches on (contract FC10-11, RP10-13, RP10-7). Read as text from the backend.",
+    "codes": ["observation_entry_closed", "demo_mode_read_only", "daily_limit_reached"],
+    "detail_types": ["in_future", "too_old"],
+    "limits": [
+      {"schema": "ObservationCreate", "key": "wait_minutes", "minimum": 0, "maximum": 600}
+    ]
+  },
+  "SKIPPED_SAMPLES": [
+    {
+      "file": "EMPTY_TEST_DB__auth_expired_access_token_flow.json",
+      "reason": "a multi-step flow file (a list of steps without request paths); read by eye on 24 November 2026"
+    }
+  ],
+  "NOT_MIRRORED": [
+    {"schema": "MyReportsResponse", "reason": "GET /observations/my-reports: the app has no list of the user's own reports (item O10-6)."},
+    {"schema": "AdminObservationResponse", "reason": "Admin review routes: the app has no admin screen."},
+    {"schema": "ReviewQueueItem", "reason": "Admin review routes: the app has no admin screen."},
+    {"schema": "ReviewQueueResponse", "reason": "Admin review routes: the app has no admin screen."},
+    {"schema": "ReviewRequest", "reason": "Admin review routes: the app has no admin screen."},
+    {"schema": "ThroughputCreate", "reason": "Field counts of a field_surveyor: entered with scripts/post_sheet.py, not the app."},
+    {"schema": "ThroughputResponse", "reason": "Field counts of a field_surveyor: entered with scripts/post_sheet.py, not the app."},
+    {"schema": "ThroughputListResponse", "reason": "Field counts of a field_surveyor: entered with scripts/post_sheet.py, not the app."},
+    {"schema": "DatabaseHealthResponse", "reason": "GET /health/database: an operator page, not shown in the app."},
+    {"schema": "ExternalApisHealthResponse", "reason": "GET /health/external-apis: an operator page, not shown in the app."},
+    {"schema": "ExternalSourceHealth", "reason": "GET /health/external-apis: an operator page, not shown in the app."},
+    {"schema": "ModelsHealthResponse", "reason": "GET /health/models: an operator page, not shown in the app."},
+    {"schema": "ActiveModelVersion", "reason": "GET /health/models: an operator page, not shown in the app."},
+    {"schema": "LatestCycleVersion", "reason": "GET /health/models: an operator page, not shown in the app."},
+    {"schema": "LatestPredictions", "reason": "GET /health/models: an operator page, not shown in the app."},
+    {"schema": "ForecastRequest", "reason": "POST /predictions/forecast: the app shows only the stored current forecasts."},
+    {"schema": "ForecastResponse", "reason": "POST /predictions/forecast: the app shows only the stored current forecasts."},
+    {"schema": "PredictionHistoryResponse", "reason": "GET /predictions/{id}/history: the app shows only the stored current forecasts."},
+    {"schema": "PredictionHistoryRow", "reason": "GET /predictions/{id}/history: the app shows only the stored current forecasts."},
+    {"schema": "LoginRequest", "reason": "Sent as a small inline map in auth_api.dart; its keys are checked by the routes part of this check."},
+    {"schema": "RegisterRequest", "reason": "Sent as a small inline map in auth_api.dart; its keys are checked by the routes part of this check."},
+    {"schema": "RefreshTokenRequest", "reason": "Sent as a small inline map (logout and refresh); its keys are checked by the routes part of this check."},
+    {"schema": "ProfileUpdate", "reason": "Sent as a small inline map in users_api.dart; its keys are checked by the routes part of this check."},
+    {"schema": "ErrorResponse", "reason": "The one error shape: read by lib/core/app_error.dart, not by a model."},
+    {"schema": "ErrorBody", "reason": "The one error shape: read by lib/core/app_error.dart, not by a model."},
+    {"schema": "ErrorDetail", "reason": "The one error shape: read by lib/core/app_error.dart, not by a model."},
+    {"schema": "HTTPValidationError", "reason": "FastAPI's default 422 entry, listed only for DELETE /observations/throughput/{count_id}; not used by the app."},
+    {"schema": "ValidationError", "reason": "FastAPI's default 422 entry, listed only for DELETE /observations/throughput/{count_id}; not used by the app."}
+  ]
+}

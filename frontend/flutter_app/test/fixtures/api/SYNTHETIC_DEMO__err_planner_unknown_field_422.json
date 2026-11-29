@@ -1,0 +1,34 @@
+{
+  "label": "SYNTHETIC_DEMO",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/planner/recommend",
+    "auth": "guest bearer",
+    "body": {
+      "direction": "SG_TO_MY",
+      "foo": 1
+    }
+  },
+  "status": 422,
+  "elapsed_ms_on_shared_cpu": 31,
+  "headers": {
+    "content-length": "174",
+    "content-type": "application/json"
+  },
+  "body": {
+    "error": {
+      "code": "validation_error",
+      "message": "The request is not valid.",
+      "details": [
+        {
+          "loc": [
+            "body",
+            "foo"
+          ],
+          "msg": "Extra inputs are not permitted",
+          "type": "extra_forbidden"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "label": "SYNTHETIC_DEMO",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/analytics/checkpoint-comparison",
+    "auth": "none",
+    "body": null
+  },
+  "status": 200,
+  "elapsed_ms_on_shared_cpu": 2055,
+  "headers": {
+    "content-length": "4316",
+    "content-type": "application/json"
+  },
+  "body": {
+    "kind": "checkpoint_comparison",
+    "retrieved_at": "2026-11-21T16:29:15.222765Z",
+    "timezone": "Asia/Singapore",
+    "start_date": "2026-10-26",
+    "end_date": "2026-11-22",
+    "bucket_seconds": 300,
+    "min_buckets_per_figure": 30,
+    "data_source": "synthetic",
+    "notice": "Demonstration data - not real traffic",
+    "level_rule": {
+      "rule": "serving_forecaster",
+      "serving_model_version": "random_forest/demo-p7-probe-r20261120t111512",
+      "training_data_source": "synthetic",
+      "note": "Levels are worked out when the rows are read, from a score recomputed with the references and class thresholds of the serving forecaster random_forest/demo-p7-probe-r20261120t111512; the stored score is not used."
+    },
+    "score_note": "The congestion score is a proxy from 0 to 100 built from camera counts; it is never a waiting time.",
+    "wait_note": "Analytics show congestion from camera counts only; no waiting time is shown (not enough measured data yet).",
+    "grouping_note": "One figure per checkpoint with cameras and direction over the asked dates; the Malaysian checkpoint of each crossing has no cameras. mean_vehicle_count adds up the vehicles of all the pair's confirmed regions (regions_confirmed), so it is not comparable between pairs with a different regions_confirmed; compare the level shares instead.",
+    "pairs": [
+      {
+        "checkpoint_code": "WOODLANDS",
+        "checkpoint_name": "Woodlands Checkpoint",
+        "direction": "SG_TO_MY",
+        "is_paired_estimate": false,
+        "source_checkpoint": null,
+        "paired_checkpoint": "JB_CIQ",
+        "regions_confirmed": 1,
+        "status": "ok",
+        "weather_area": null,
+        "peak_hours": null,
+        "peak_measure": null,
+        "figures": [
+          {
+            "key": "all",
+            "first_date": "2026-10-26",
+            "last_date": "2026-11-22",
+            "record_rows": 7781,
+            "buckets": 7781,
+            "complete_buckets": 7781,
+            "distinct_dates": 28,
+            "enough_data": true,
+            "mean_vehicle_count": 11.46574990361136,
+            "level_buckets": 7781,
+            "level_counts": {
+              "low": 3900,
+              "moderate": 2370,
+              "high": 1125,
+              "severe": 386
+            },
+            "level_shares": {
+              "low": 0.5012209227605706,
+              "moderate": 0.3045880992160391,
+              "high": 0.14458295848862615,
+              "severe": 0.04960801953476417
+            },
+            "mean_congestion_score": 33.61239333350711,
+            "level_unavailable": {}
+          }
+        ]
+      },
+      {
+        "checkpoint_code": "WOODLANDS",
+        "checkpoint_name": "Woodlands Checkpoint",
+        "direction": "MY_TO_SG",
+        "is_paired_estimate": false,
+        "source_checkpoint": null,
+        "paired_checkpoint": "JB_CIQ",
+        "regions_confirmed": 1,
+        "status": "ok",
+        "weather_area": null,
+        "peak_hours": null,
+        "peak_measure": null,
+        "figures": [
+          {
+            "key": "all",
+            "first_date": "2026-10-26",
+            "last_date": "2026-11-22",
+            "record_rows": 7781,
+            "buckets": 7781,
+            "complete_buckets": 7781,
+            "distinct_dates": 28,
+            "enough_data": true,
+            "mean_vehicle_count": 9.918519470505077,
+            "level_buckets": 7781,
+            "level_counts": {
+              "low": 3836,
+              "moderate": 2326,
+              "high": 1209,
+              "severe": 410
+            },
+            "level_shares": {
+              "low": 0.49299575889988434,
+              "moderate": 0.29893329906181726,
+              "high": 0.1553784860557769,
+              "severe": 0.05269245598252153
+            },
+            "mean_congestion_score": 33.59129760994299,
+            "level_unavailable": {}
+          }
+        ]
+      },
+      {
+        "checkpoint_code": "TUAS",
+        "checkpoint_name": "Tuas Checkpoint",
+        "direction": "SG_TO_MY",
+        "is_paired_estimate": false,
+        "source_checkpoint": null,
+        "paired_checkpoint": "SECOND_LINK",
+        "regions_confirmed": 1,
+        "status": "ok",
+        "weather_area": null,
+        "peak_hours": null,
+        "peak_measure": null,
+        "figures": [
+          {
+            "key": "all",
+            "first_date": "2026-10-26",
+            "last_date": "2026-11-22",
+            "record_rows": 7781,
+            "buckets": 7781,
+            "complete_buckets": 7781,
+            "distinct_dates": 28,
+            "enough_data": true,
+            "mean_vehicle_count": 5.382984192263205,
+            "level_buckets": 7781,
+            "level_counts": {
+              "low": 3879,
+              "moderate": 2308,
+              "high": 1192,
+              "severe": 402
+            },
+            "level_shares": {
+              "low": 0.49852204086878293,
+              "moderate": 0.29661997172599924,
+              "high": 0.1531936769052821,
+              "severe": 0.051664310499935744
+            },
+            "mean_congestion_score": 25.473026795285524,
+            "level_unavailable": {}
+          }
+        ]
+      },
+      {
+        "checkpoint_code": "TUAS",
+        "checkpoint_name": "Tuas Checkpoint",
+        "direction": "MY_TO_SG",
+        "is_paired_estimate": false,
+        "source_checkpoint": null,
+        "paired_checkpoint": "SECOND_LINK",
+        "regions_confirmed": 1,
+        "status": "ok",
+        "weather_area": null,
+        "peak_hours": null,
+        "peak_measure": null,
+        "figures": [
+          {
+            "key": "all",
+            "first_date": "2026-10-26",
+            "last_date": "2026-11-22",
+            "record_rows": 7781,
+            "buckets": 7781,
+            "complete_buckets": 7781,
+            "distinct_dates": 28,
+            "enough_data": true,
+            "mean_vehicle_count": 4.6938696825600825,
+            "level_buckets": 7781,
+            "level_counts": {
+              "low": 3853,
+              "moderate": 2328,
+              "high": 1200,
+              "severe": 400
+            },
+            "level_shares": {
+              "low": 0.49518056805037913,
+              "moderate": 0.2991903354324637,
+              "high": 0.15422182238786789,
+              "severe": 0.0514072741292893
+            },
+            "mean_congestion_score": 25.26373712906159,
+            "level_unavailable": {}
+          }
+        ]
+      }
+    ]
+  }
+}

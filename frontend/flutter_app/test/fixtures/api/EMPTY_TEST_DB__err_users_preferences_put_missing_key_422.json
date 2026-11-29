@@ -1,0 +1,36 @@
+{
+  "label": "EMPTY_TEST_DB",
+  "request": {
+    "method": "PUT",
+    "path": "/api/v1/users/preferences",
+    "auth": "guest bearer",
+    "body": {
+      "commuter_type": null,
+      "usual_direction": null,
+      "preferred_checkpoint_code": null,
+      "onboarding_completed": true
+    }
+  },
+  "status": 422,
+  "elapsed_ms_on_shared_cpu": 25,
+  "headers": {
+    "content-length": "166",
+    "content-type": "application/json"
+  },
+  "body": {
+    "error": {
+      "code": "validation_error",
+      "message": "The request is not valid.",
+      "details": [
+        {
+          "loc": [
+            "body",
+            "usual_travel_period"
+          ],
+          "msg": "Field required",
+          "type": "missing"
+        }
+      ]
+    }
+  }
+}

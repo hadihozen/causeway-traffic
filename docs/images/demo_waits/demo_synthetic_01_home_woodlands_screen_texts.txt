@@ -1,0 +1,9 @@
+# uiautomator dump at 2026-11-25T04:00:29Z (SYNTHETIC demonstration screen)
+(42, 165, 480, 238) 'Causeway Traffic'
+(42, 317, 1038, 433) 'Demonstration data - not real traffic'
+(42, 433, 1038, 2127) [click] 'Woodlands Checkpoint\nWOODLANDS\nSingapore to Malaysia\nMeasured now\nCongestion: Moderate\nVehicles: 9\nObserved: 25 Nov 2026, 11:55 SGT\nConfidence: not rated for camera counts.\nDetector: not named in this answer.\nForecast\n30-minute forecast\nCongestion: Low\nConfidence: Unavailable\nWaiting time: 15.2 min (range 5.4 to 25.1 min)\nCar waiting time at this checkpoint only; total journey time is not estimated.\nFor: 25 Nov 2026, 12:25 SGT\nForecast made: 25 Nov 2026, 12:00 SGT\nMalaysia to Singapore\nMeasured now\nCongestion: Low\nVehicles: 4\nObserved: 25 Nov 2026, 11:55 SGT\nConfidence: not rated for camera counts.\nDetector: not named in this answer.\nForecast\n30-minute forecast\nCongestion: Low\nConfidence: Unavailable\nWaiting time: 12.0 min (range 3.0 to 21.1 min)\nCar waiting time at this checkpoint only; total journey time is not estimated.\nFor: 25 Nov 2026, 12:25 SGT\nForecast made: 25 Nov 2026, 12:00 SGT'
+(0, 2127, 216, 2337) [click] 'Home\nTab 1 of 5'
+(216, 2127, 432, 2337) [click] 'Map\nTab 2 of 5'
+(432, 2127, 648, 2337) [click] 'Planner\nTab 3 of 5'
+(648, 2127, 864, 2337) [click] 'Analytics\nTab 4 of 5'
+(864, 2127, 1080, 2337) [click] 'Settings\nTab 5 of 5'

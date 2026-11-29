@@ -1,0 +1,100 @@
+{
+  "label": "P10_TEST_MADEUP",
+  "note": "TEST MODE on the test database causeway_traffic_test. Camera frames, weather and holidays are real. The forecaster is trained on a MADE-UP dataset; every level, score and forecast class is a pipeline value, not a traffic condition; a report or an account in this file is MADE-UP. Not a result.",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/traffic/TUAS/history?hours=1",
+    "auth": "none",
+    "body": null
+  },
+  "status": 200,
+  "body": {
+    "checkpoint_code": "TUAS",
+    "checkpoint_name": "Tuas Checkpoint",
+    "has_camera_coverage": true,
+    "paired_checkpoint": {
+      "id": 4,
+      "code": "SECOND_LINK",
+      "name": "Kompleks Sultan Abu Bakar (Second Link CIQ)"
+    },
+    "retrieved_at": "2026-11-25T00:00:30.241144Z",
+    "window_start": "2026-11-24T23:00:30.241144Z",
+    "window_end": "2026-11-25T00:00:30.241144Z",
+    "bucket_seconds": 300,
+    "data_source": "real",
+    "directions": [
+      {
+        "direction": "SG_TO_MY",
+        "status": "ok",
+        "regions_confirmed": 1,
+        "regions_unconfirmed": 0,
+        "buckets": [
+          {
+            "bucket_start": "2026-11-24T23:55:00Z",
+            "bucket_end": "2026-11-25T00:00:00Z",
+            "is_complete": true,
+            "regions_reporting": 1,
+            "counts": {
+              "car": 6,
+              "motorcycle": 2,
+              "bus": 0,
+              "heavy_vehicle": 0,
+              "total": 8
+            },
+            "vehicle_density": 0.22025093,
+            "median_spacing": 0.13258554,
+            "saturated_fraction": 0.0,
+            "mean_detection_confidence": 0.59740347,
+            "congestion_score": 62.922179666666665,
+            "congestion_level": "MODERATE",
+            "level_is_provisional": false,
+            "level_unavailable_reason": null,
+            "detector_version": "yolov10n-coco-1280-p1",
+            "detector_status": "provisional",
+            "detector_accuracy": "not measured: no labelled frame exists",
+            "thresholds_version": "random_forest/madeup-p10-r20261124t235549"
+          }
+        ]
+      },
+      {
+        "direction": "MY_TO_SG",
+        "status": "ok",
+        "regions_confirmed": 1,
+        "regions_unconfirmed": 0,
+        "buckets": [
+          {
+            "bucket_start": "2026-11-24T23:55:00Z",
+            "bucket_end": "2026-11-25T00:00:00Z",
+            "is_complete": true,
+            "regions_reporting": 1,
+            "counts": {
+              "car": 0,
+              "motorcycle": 0,
+              "bus": 0,
+              "heavy_vehicle": 0,
+              "total": 0
+            },
+            "vehicle_density": 0.0,
+            "median_spacing": null,
+            "saturated_fraction": 0.0,
+            "mean_detection_confidence": null,
+            "congestion_score": 0.0,
+            "congestion_level": "LOW",
+            "level_is_provisional": false,
+            "level_unavailable_reason": null,
+            "detector_version": "yolov10n-coco-1280-p1",
+            "detector_status": "provisional",
+            "detector_accuracy": "not measured: no labelled frame exists",
+            "thresholds_version": "random_forest/madeup-p10-r20261124t235549"
+          }
+        ]
+      }
+    ],
+    "level_rule": {
+      "rule": "serving_forecaster",
+      "serving_model_version": "random_forest/madeup-p10-r20261124t235549",
+      "training_data_source": "real",
+      "note": "Levels are worked out when the rows are read, from a score recomputed with the references and class thresholds of the serving forecaster random_forest/madeup-p10-r20261124t235549; the stored score is not used."
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "label": "EMPTY_TEST_DB",
+  "request": {
+    "method": "PUT",
+    "path": "/api/v1/users/preferences",
+    "auth": "guest bearer",
+    "body": {
+      "commuter_type": null,
+      "usual_direction": null,
+      "preferred_checkpoint_code": "NOPE",
+      "usual_travel_period": null,
+      "onboarding_completed": true
+    }
+  },
+  "status": 422,
+  "elapsed_ms_on_shared_cpu": 32,
+  "headers": {
+    "content-length": "193",
+    "content-type": "application/json"
+  },
+  "body": {
+    "error": {
+      "code": "validation_error",
+      "message": "The request is not valid.",
+      "details": [
+        {
+          "loc": [
+            "body",
+            "preferred_checkpoint_code"
+          ],
+          "msg": "Unknown checkpoint code.",
+          "type": "unknown_checkpoint"
+        }
+      ]
+    }
+  }
+}

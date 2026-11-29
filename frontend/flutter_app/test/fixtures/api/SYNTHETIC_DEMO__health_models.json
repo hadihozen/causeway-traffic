@@ -1,0 +1,78 @@
+{
+  "label": "SYNTHETIC_DEMO",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/health/models",
+    "auth": "none",
+    "body": null
+  },
+  "status": 200,
+  "elapsed_ms_on_shared_cpu": 130,
+  "headers": {
+    "content-length": "1496",
+    "content-type": "application/json"
+  },
+  "body": {
+    "status": "ok",
+    "database_mode": "demo",
+    "checked_at": "2026-11-21T16:29:06.581953Z",
+    "active_versions": [
+      {
+        "model_type": "historical_average",
+        "version": "demo-p7-probe-r20261120t111512",
+        "framework": "none",
+        "is_active": true,
+        "is_serving": false,
+        "training_data_source": "synthetic",
+        "trained_at": "2026-11-20T11:15:12Z",
+        "training_data_start": "2026-09-24T16:00:00Z",
+        "training_data_end": "2026-10-27T23:10:00Z",
+        "registered_at": "2026-11-20T11:18:02.860135Z"
+      },
+      {
+        "model_type": "random_forest",
+        "version": "demo-p7-probe-r20261120t111512",
+        "framework": "sklearn",
+        "is_active": true,
+        "is_serving": true,
+        "training_data_source": "synthetic",
+        "trained_at": "2026-11-20T11:15:12Z",
+        "training_data_start": "2026-09-24T16:00:00Z",
+        "training_data_end": "2026-10-27T23:10:00Z",
+        "registered_at": "2026-11-20T11:18:02.860135Z"
+      }
+    ],
+    "serving_model": {
+      "model_type": "random_forest",
+      "version": "demo-p7-probe-r20261120t111512",
+      "framework": "sklearn",
+      "is_active": true,
+      "is_serving": true,
+      "training_data_source": "synthetic",
+      "trained_at": "2026-11-20T11:15:12Z",
+      "training_data_start": "2026-09-24T16:00:00Z",
+      "training_data_end": "2026-10-27T23:10:00Z",
+      "registered_at": "2026-11-20T11:18:02.860135Z"
+    },
+    "latest_predictions": {
+      "generated_at": "2026-11-21T16:28:05.050071Z",
+      "data_source": "synthetic",
+      "rows": 32,
+      "versions": [
+        {
+          "model_type": "random_forest",
+          "version": "demo-p7-probe-r20261120t111512",
+          "method": "paired_estimate",
+          "rows": 16
+        },
+        {
+          "model_type": "random_forest",
+          "version": "demo-p7-probe-r20261120t111512",
+          "method": "random_forest",
+          "rows": 16
+        }
+      ]
+    },
+    "serving_in_latest_cycle": true
+  }
+}

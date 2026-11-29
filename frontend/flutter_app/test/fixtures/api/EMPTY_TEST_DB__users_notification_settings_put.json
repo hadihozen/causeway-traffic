@@ -1,0 +1,29 @@
+{
+  "label": "EMPTY_TEST_DB",
+  "request": {
+    "method": "PUT",
+    "path": "/api/v1/users/notification-settings",
+    "auth": "guest bearer",
+    "body": {
+      "high_congestion_enabled": true,
+      "wait_threshold_enabled": true,
+      "wait_threshold_minutes": 45,
+      "weather_enabled": false,
+      "holiday_surge_enabled": false
+    }
+  },
+  "status": 200,
+  "elapsed_ms_on_shared_cpu": 41,
+  "headers": {
+    "content-length": "187",
+    "content-type": "application/json"
+  },
+  "body": {
+    "high_congestion_enabled": true,
+    "wait_threshold_enabled": true,
+    "wait_threshold_minutes": 45,
+    "weather_enabled": false,
+    "holiday_surge_enabled": false,
+    "updated_at": "2026-11-21T16:25:46.184453Z"
+  }
+}

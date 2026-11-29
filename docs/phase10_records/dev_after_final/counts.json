@@ -1,0 +1,253 @@
+{
+  "taken_utc": "2026-11-25T00:39:35.354194Z",
+  "database": "causeway_traffic",
+  "who": "Phase 10 fix-and-final-runs agent",
+  "note": "read-only: counts, largest ids and times only",
+  "tables": {
+    "api_collection_logs": {
+      "count": 8064,
+      "max_id": 8155
+    },
+    "camera_regions": {
+      "count": 10,
+      "max_id": 20
+    },
+    "cameras": {
+      "count": 6,
+      "max_id": 6
+    },
+    "historical_patterns": {
+      "count": 384,
+      "max_id": 384
+    },
+    "holiday_records": {
+      "count": 69,
+      "max_id": 69
+    },
+    "locations": {
+      "count": 4,
+      "max_id": 4
+    },
+    "model_versions": {
+      "count": 4,
+      "max_id": 4
+    },
+    "notification_settings": {
+      "count": 0,
+      "max_id": null
+    },
+    "prediction_results": {
+      "count": 3488,
+      "max_id": 3488
+    },
+    "refresh_tokens": {
+      "count": 1,
+      "max_id": 1
+    },
+    "school_holiday_periods": {
+      "count": 37,
+      "max_id": 37
+    },
+    "throughput_observations": {
+      "count": 0,
+      "max_id": null
+    },
+    "traffic_images": {
+      "count": 141134,
+      "max_id": 141200
+    },
+    "traffic_records": {
+      "count": 164319,
+      "max_id": 164328
+    },
+    "travel_plans": {
+      "count": 0,
+      "max_id": null
+    },
+    "user_preferences": {
+      "count": 1,
+      "max_id": null
+    },
+    "users": {
+      "count": 1,
+      "max_id": null
+    },
+    "wait_observations": {
+      "count": 0,
+      "max_id": null
+    },
+    "weather_records": {
+      "count": 4502,
+      "max_id": 4535
+    }
+  },
+  "newest": {
+    "traffic_images_captured_at": "2026-11-25T00:36:15.000000Z",
+    "traffic_records_created_at": "2026-11-25T00:37:00.669549Z",
+    "prediction_results_generated_at": "2026-11-25T00:37:57.833393Z",
+    "wait_observations_created_at": ""
+  },
+  "madeup_markers": {
+    "madeup_model_versions": 0,
+    "madeup_camera_regions": 0
+  },
+  "compared_with": {
+    "taken_utc": "2026-11-24T23:44:22.766850Z",
+    "differences": [
+      {
+        "table": "api_collection_logs",
+        "before": 8005,
+        "after": 8064,
+        "difference": 59,
+        "max_id_before": 8096,
+        "max_id_after": 8155
+      },
+      {
+        "table": "camera_regions",
+        "before": 10,
+        "after": 10,
+        "difference": 0,
+        "max_id_before": 20,
+        "max_id_after": 20
+      },
+      {
+        "table": "cameras",
+        "before": 6,
+        "after": 6,
+        "difference": 0,
+        "max_id_before": 6,
+        "max_id_after": 6
+      },
+      {
+        "table": "historical_patterns",
+        "before": 384,
+        "after": 384,
+        "difference": 0,
+        "max_id_before": 384,
+        "max_id_after": 384
+      },
+      {
+        "table": "holiday_records",
+        "before": 69,
+        "after": 69,
+        "difference": 0,
+        "max_id_before": 69,
+        "max_id_after": 69
+      },
+      {
+        "table": "locations",
+        "before": 4,
+        "after": 4,
+        "difference": 0,
+        "max_id_before": 4,
+        "max_id_after": 4
+      },
+      {
+        "table": "model_versions",
+        "before": 4,
+        "after": 4,
+        "difference": 0,
+        "max_id_before": 4,
+        "max_id_after": 4
+      },
+      {
+        "table": "notification_settings",
+        "before": 0,
+        "after": 0,
+        "difference": 0,
+        "max_id_before": null,
+        "max_id_after": null
+      },
+      {
+        "table": "prediction_results",
+        "before": 3136,
+        "after": 3488,
+        "difference": 352,
+        "max_id_before": 3136,
+        "max_id_after": 3488
+      },
+      {
+        "table": "refresh_tokens",
+        "before": 1,
+        "after": 1,
+        "difference": 0,
+        "max_id_before": 1,
+        "max_id_after": 1
+      },
+      {
+        "table": "school_holiday_periods",
+        "before": 37,
+        "after": 37,
+        "difference": 0,
+        "max_id_before": 37,
+        "max_id_after": 37
+      },
+      {
+        "table": "throughput_observations",
+        "before": 0,
+        "after": 0,
+        "difference": 0,
+        "max_id_before": null,
+        "max_id_after": null
+      },
+      {
+        "table": "traffic_images",
+        "before": 141068,
+        "after": 141134,
+        "difference": 66,
+        "max_id_before": 141134,
+        "max_id_after": 141200
+      },
+      {
+        "table": "traffic_records",
+        "before": 164242,
+        "after": 164319,
+        "difference": 77,
+        "max_id_before": 164251,
+        "max_id_after": 164328
+      },
+      {
+        "table": "travel_plans",
+        "before": 0,
+        "after": 0,
+        "difference": 0,
+        "max_id_before": null,
+        "max_id_after": null
+      },
+      {
+        "table": "user_preferences",
+        "before": 1,
+        "after": 1,
+        "difference": 0,
+        "max_id_before": null,
+        "max_id_after": null
+      },
+      {
+        "table": "users",
+        "before": 1,
+        "after": 1,
+        "difference": 0,
+        "max_id_before": null,
+        "max_id_after": null
+      },
+      {
+        "table": "wait_observations",
+        "before": 0,
+        "after": 0,
+        "difference": 0,
+        "max_id_before": null,
+        "max_id_after": null
+      },
+      {
+        "table": "weather_records",
+        "before": 4494,
+        "after": 4502,
+        "difference": 8,
+        "max_id_before": 4527,
+        "max_id_after": 4535
+      }
+    ],
+    "users_created_since": 0,
+    "a_count_or_largest_id_became_smaller": false
+  }
+}

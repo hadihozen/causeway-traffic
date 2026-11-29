@@ -1,0 +1,90 @@
+{
+  "label": "EMPTY_TEST_DB",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/traffic/WOODLANDS",
+    "auth": "none",
+    "body": null
+  },
+  "status": 200,
+  "elapsed_ms_on_shared_cpu": 42,
+  "headers": {
+    "content-length": "1749",
+    "content-type": "application/json"
+  },
+  "body": {
+    "retrieved_at": "2026-11-21T16:25:43.661530Z",
+    "max_age_seconds": 900,
+    "data_source": "real",
+    "checkpoint": {
+      "checkpoint_code": "WOODLANDS",
+      "checkpoint_name": "Woodlands Checkpoint",
+      "has_camera_coverage": true,
+      "paired_checkpoint": {
+        "id": 3,
+        "code": "JB_CIQ",
+        "name": "Bangunan Sultan Iskandar (Johor Bahru CIQ)"
+      },
+      "directions": [
+        {
+          "direction": "SG_TO_MY",
+          "status": "no_confirmed_region",
+          "regions_confirmed": 0,
+          "regions_unconfirmed": 0,
+          "regions_reporting": 0,
+          "observed_from": null,
+          "observed_to": null,
+          "counts": null,
+          "type_shares": null,
+          "counts_are_lower_bound": null,
+          "vehicle_density": null,
+          "median_spacing": null,
+          "saturated_fraction": null,
+          "mean_detection_confidence": null,
+          "congestion_score": null,
+          "congestion_level": null,
+          "level_is_provisional": false,
+          "level_unavailable_reason": "no_confirmed_region",
+          "detector_version": null,
+          "detector_status": null,
+          "detector_accuracy": null,
+          "thresholds_version": null,
+          "paired_estimate": null,
+          "regions": []
+        },
+        {
+          "direction": "MY_TO_SG",
+          "status": "no_confirmed_region",
+          "regions_confirmed": 0,
+          "regions_unconfirmed": 0,
+          "regions_reporting": 0,
+          "observed_from": null,
+          "observed_to": null,
+          "counts": null,
+          "type_shares": null,
+          "counts_are_lower_bound": null,
+          "vehicle_density": null,
+          "median_spacing": null,
+          "saturated_fraction": null,
+          "mean_detection_confidence": null,
+          "congestion_score": null,
+          "congestion_level": null,
+          "level_is_provisional": false,
+          "level_unavailable_reason": "no_confirmed_region",
+          "detector_version": null,
+          "detector_status": null,
+          "detector_accuracy": null,
+          "thresholds_version": null,
+          "paired_estimate": null,
+          "regions": []
+        }
+      ]
+    },
+    "level_rule": {
+      "rule": "provisional_detector",
+      "serving_model_version": null,
+      "training_data_source": null,
+      "note": "No serving forecaster: a level is shown only from the provisional thresholds of the rows' own detector version, and it is marked provisional."
+    }
+  }
+}

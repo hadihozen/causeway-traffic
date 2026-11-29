@@ -1,0 +1,23 @@
+{
+  "label": "EMPTY_TEST_DB",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/users/preferences",
+    "auth": "guest bearer",
+    "body": null
+  },
+  "status": 200,
+  "elapsed_ms_on_shared_cpu": 28,
+  "headers": {
+    "content-length": "152",
+    "content-type": "application/json"
+  },
+  "body": {
+    "commuter_type": null,
+    "usual_direction": null,
+    "preferred_checkpoint_code": null,
+    "usual_travel_period": null,
+    "onboarding_completed": false,
+    "updated_at": null
+  }
+}

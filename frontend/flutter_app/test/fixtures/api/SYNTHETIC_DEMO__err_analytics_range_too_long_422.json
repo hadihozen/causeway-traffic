@@ -1,0 +1,31 @@
+{
+  "label": "SYNTHETIC_DEMO",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/analytics/daily?start_date=2026-01-01&end_date=2026-11-01",
+    "auth": "none",
+    "body": null
+  },
+  "status": 422,
+  "elapsed_ms_on_shared_cpu": 18,
+  "headers": {
+    "content-length": "182",
+    "content-type": "application/json"
+  },
+  "body": {
+    "error": {
+      "code": "validation_error",
+      "message": "The request is not valid.",
+      "details": [
+        {
+          "loc": [
+            "query",
+            "start_date"
+          ],
+          "msg": "the range may span at most 93 days",
+          "type": "value_error"
+        }
+      ]
+    }
+  }
+}

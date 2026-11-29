@@ -1,0 +1,84 @@
+INFO:     Started server process [27148]
+INFO:     Waiting for application startup.
+2026-11-24 23:55:14,712 INFO app.main API starting: app_env=test database_mode=test database=causeway_traffic_test
+2026-11-24 23:55:15,194 INFO app.main database-mode guard passed: connected to 'causeway_traffic_test' in mode 'test'
+2026-11-24 23:55:15,212 INFO app.main deleted 0 expired refresh token(s) at start-up
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8011 (Press CTRL+C to quit)
+2026-11-24 23:55:15,397 INFO app.main GET /api/v1/health -> 200 (13 ms)
+INFO:     127.0.0.1:63341 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-11-24 23:55:15,404 INFO app.main GET /api/v1/health -> 200 (3 ms)
+INFO:     127.0.0.1:63341 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-11-24 23:55:15,419 INFO app.main GET /api/v1/health/database -> 200 (12 ms)
+INFO:     127.0.0.1:63341 - "GET /api/v1/health/database HTTP/1.1" 200 OK
+2026-11-25 00:00:30,234 INFO app.main GET /api/v1/traffic/WOODLANDS/history -> 200 (356 ms)
+INFO:     127.0.0.1:56487 - "GET /api/v1/traffic/WOODLANDS/history?hours=1 HTTP/1.1" 200 OK
+2026-11-25 00:00:30,288 INFO app.main GET /api/v1/traffic/TUAS/history -> 200 (48 ms)
+INFO:     127.0.0.1:56487 - "GET /api/v1/traffic/TUAS/history?hours=1 HTTP/1.1" 200 OK
+2026-11-25 00:02:07,359 INFO app.main GET /api/v1/predictions/current -> 200 (176 ms)
+INFO:     127.0.0.1:55668 - "GET /api/v1/predictions/current HTTP/1.1" 200 OK
+2026-11-25 00:02:07,406 INFO app.main GET /api/v1/traffic/current -> 200 (40 ms)
+INFO:     127.0.0.1:55668 - "GET /api/v1/traffic/current HTTP/1.1" 200 OK
+2026-11-25 00:02:07,507 INFO app.main GET /api/v1/health/models -> 200 (94 ms)
+INFO:     127.0.0.1:55668 - "GET /api/v1/health/models HTTP/1.1" 200 OK
+2026-11-25 00:02:07,554 INFO app.main GET /api/v1/predictions/WOODLANDS -> 200 (42 ms)
+INFO:     127.0.0.1:55668 - "GET /api/v1/predictions/WOODLANDS HTTP/1.1" 200 OK
+2026-11-25 00:02:07,598 INFO app.main GET /api/v1/predictions/JB_CIQ -> 200 (38 ms)
+INFO:     127.0.0.1:55668 - "GET /api/v1/predictions/JB_CIQ HTTP/1.1" 200 OK
+2026-11-25 00:02:07,640 INFO app.main GET /api/v1/traffic/WOODLANDS -> 200 (36 ms)
+INFO:     127.0.0.1:55668 - "GET /api/v1/traffic/WOODLANDS HTTP/1.1" 200 OK
+2026-11-25 00:02:07,679 INFO app.main GET /api/v1/traffic/JB_CIQ -> 200 (34 ms)
+INFO:     127.0.0.1:55668 - "GET /api/v1/traffic/JB_CIQ HTTP/1.1" 200 OK
+2026-11-25 00:02:07,728 INFO app.main GET /api/v1/traffic/WOODLANDS/images -> 200 (43 ms)
+INFO:     127.0.0.1:55668 - "GET /api/v1/traffic/WOODLANDS/images?per_camera=1 HTTP/1.1" 200 OK
+2026-11-25 00:02:07,745 INFO app.main GET /api/v1/traffic/checkpoints -> 200 (11 ms)
+INFO:     127.0.0.1:55668 - "GET /api/v1/traffic/checkpoints HTTP/1.1" 200 OK
+2026-11-25 00:02:07,753 INFO app.main GET /api/v1/health -> 200 (3 ms)
+INFO:     127.0.0.1:55668 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-11-25 00:02:12,639 INFO app.main GET /api/v1/health -> 200 (3 ms)
+INFO:     127.0.0.1:55668 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-11-25 00:05:46,147 INFO app.services.auth guest created user_id=7a620536-842e-484f-953b-23b2ad0cb94f family_id=e809ae7c-9f2a-4021-9449-0929bc5ad83c
+2026-11-25 00:05:46,150 INFO app.main POST /api/v1/auth/guest -> 201 (93 ms)
+INFO:     127.0.0.1:62833 - "POST /api/v1/auth/guest HTTP/1.1" 201 Created
+2026-11-25 00:05:46,419 INFO app.main GET /api/v1/auth/me -> 200 (24 ms)
+INFO:     127.0.0.1:62833 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+2026-11-25 00:05:50,321 INFO app.main GET /api/v1/users/preferences -> 200 (2192 ms)
+INFO:     127.0.0.1:62833 - "GET /api/v1/users/preferences HTTP/1.1" 200 OK
+2026-11-25 00:05:50,398 INFO app.main GET /api/v1/traffic/current -> 200 (129 ms)
+INFO:     127.0.0.1:62835 - "GET /api/v1/traffic/current HTTP/1.1" 200 OK
+2026-11-25 00:05:50,462 INFO app.main GET /api/v1/predictions/current -> 200 (191 ms)
+INFO:     127.0.0.1:62836 - "GET /api/v1/predictions/current HTTP/1.1" 200 OK
+2026-11-25 00:05:51,038 INFO app.main GET /api/v1/users/notification-settings -> 200 (21 ms)
+INFO:     127.0.0.1:62835 - "GET /api/v1/users/notification-settings HTTP/1.1" 200 OK
+2026-11-25 00:05:54,697 INFO app.main GET /api/v1/traffic/current -> 200 (38 ms)
+INFO:     127.0.0.1:62840 - "GET /api/v1/traffic/current HTTP/1.1" 200 OK
+2026-11-25 00:05:54,799 INFO app.main GET /api/v1/predictions/current -> 200 (99 ms)
+INFO:     127.0.0.1:62840 - "GET /api/v1/predictions/current HTTP/1.1" 200 OK
+2026-11-25 00:06:02,168 INFO app.main GET /api/v1/traffic/WOODLANDS -> 200 (60 ms)
+INFO:     127.0.0.1:62847 - "GET /api/v1/traffic/WOODLANDS HTTP/1.1" 200 OK
+2026-11-25 00:06:02,175 INFO app.main GET /api/v1/predictions/WOODLANDS -> 200 (58 ms)
+INFO:     127.0.0.1:62848 - "GET /api/v1/predictions/WOODLANDS HTTP/1.1" 200 OK
+2026-11-25 00:06:02,501 INFO app.main GET /api/v1/traffic/WOODLANDS/history -> 200 (63 ms)
+INFO:     127.0.0.1:62847 - "GET /api/v1/traffic/WOODLANDS/history?hours=6 HTTP/1.1" 200 OK
+2026-11-25 00:06:11,664 INFO app.main GET /api/v1/traffic/current -> 200 (61 ms)
+INFO:     127.0.0.1:62853 - "GET /api/v1/traffic/current HTTP/1.1" 200 OK
+2026-11-25 00:06:11,727 INFO app.main GET /api/v1/predictions/current -> 200 (120 ms)
+INFO:     127.0.0.1:62854 - "GET /api/v1/predictions/current HTTP/1.1" 200 OK
+2026-11-25 00:06:13,169 INFO app.main GET /api/v1/health -> 200 (4 ms)
+INFO:     127.0.0.1:62853 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-11-25 00:06:24,614 INFO app.services.auth guest upgraded user_id=7a620536-842e-484f-953b-23b2ad0cb94f family_id=32e57a28-979d-4625-8b32-44b8890cfd7d revoked_tokens=1
+2026-11-25 00:06:24,617 INFO app.main POST /api/v1/auth/register -> 201 (296 ms)
+INFO:     127.0.0.1:62859 - "POST /api/v1/auth/register HTTP/1.1" 201 Created
+2026-11-25 00:06:24,846 INFO app.main GET /api/v1/auth/me -> 200 (16 ms)
+INFO:     127.0.0.1:62859 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+2026-11-25 00:06:25,460 INFO app.main GET /api/v1/traffic/current -> 200 (58 ms)
+INFO:     127.0.0.1:62859 - "GET /api/v1/traffic/current HTTP/1.1" 200 OK
+2026-11-25 00:06:25,971 INFO app.main GET /api/v1/predictions/current -> 200 (163 ms)
+INFO:     127.0.0.1:62860 - "GET /api/v1/predictions/current HTTP/1.1" 200 OK
+2026-11-25 00:06:50,023 INFO app.services.observations observation stored id=1 source=user_report quality_status=accepted user_id=7a620536-842e-484f-953b-23b2ad0cb94f
+2026-11-25 00:06:50,025 INFO app.main POST /api/v1/observations -> 201 (162 ms)
+INFO:     127.0.0.1:57666 - "POST /api/v1/observations HTTP/1.1" 201 Created
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [27148]

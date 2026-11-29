@@ -1,0 +1,31 @@
+2026-11-24 23:55:49,414 INFO app.workers.forecast_startup train_forecasters starting: app_env=test database_mode=test database=causeway_traffic_test
+2026-11-24 23:55:49,856 INFO app.workers.startup database-mode guard passed: connected to 'causeway_traffic_test' in mode 'test'
+2026-11-24 23:55:50,423 INFO app.forecasting.train training madeup-p10-r20261124t235549 on dataset madeup_p10 (test mode)
+2026-11-24 23:55:51,667 INFO app.forecasting.train train windows: 13288
+2026-11-24 23:55:51,667 INFO app.forecasting.train validation windows: 3180
+2026-11-24 23:55:51,667 INFO app.forecasting.train calibration windows: 2056
+2026-11-24 23:56:09,802 INFO app.forecasting.train random forest trained in 2.9 s
+2026-11-24 23:56:17,836 INFO app.forecasting.lstm lstm hidden=16 epoch 1: validation deciding metric 0.3792875745660121
+2026-11-24 23:56:18,884 INFO app.forecasting.lstm lstm hidden=16 epoch 2: validation deciding metric 0.45061489211789585
+2026-11-24 23:56:19,724 INFO app.forecasting.lstm lstm hidden=16 epoch 3: validation deciding metric 0.5604084666423789
+2026-11-24 23:56:19,742 INFO app.forecasting.train lstm trained in 9.9 s
+2026-11-24 23:56:21,702 INFO app.forecasting.train artifact historical_average/madeup-p10-r20261124t235549 written and checked
+2026-11-24 23:56:22,622 INFO app.forecasting.train artifact random_forest/madeup-p10-r20261124t235549 written and checked
+2026-11-24 23:56:22,884 INFO app.forecasting.train artifact lstm/madeup-p10-r20261124t235549 written and checked
+2026-11-24 23:56:22,884 INFO app.forecasting.train training finished in 32.5 s
+PIPELINE TEST ON MADE-UP DATA - not a result
+Training run of dataset madeup_p10 (test mode)
+Modelled pairs: WOODLANDS/SG_TO_MY, WOODLANDS/MY_TO_SG, TUAS/SG_TO_MY, TUAS/MY_TO_SG
+Windows: train 13288, validation 3180, calibration 2056 (the test block was not used: its rows are checked for format and then dropped)
+Waiting-time models: none (the label policy of ml_plan 5 passed for no pair)
+Random Forest: max_depth 12, min_samples_leaf 20
+LSTM: hidden size 16, best epoch 3 of 3
+Training seconds: historical_average 1.3, random_forest 2.9, lstm 9.9 (measured on the development PC with the CPU shared with the collector)
+Validation deciding metric (validation block: it selects the LSTM size and epoch only; not a test result):
+  persistence: 0.5043
+  historical_average: 0.5823
+  random_forest: 0.6351
+  lstm: 0.5604
+Report folder: <a folder outside the project>
+Version: madeup-p10-r20261124t235549
+Next: python ml\evaluation\final_run.py --dataset madeup_p10 --version madeup-p10-r20261124t235549 (run ONCE)

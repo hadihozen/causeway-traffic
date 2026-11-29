@@ -1,0 +1,29 @@
+{
+  "label": "EMPTY_TEST_DB",
+  "request": {
+    "method": "PUT",
+    "path": "/api/v1/users/preferences",
+    "auth": "guest bearer",
+    "body": {
+      "commuter_type": "daily_commuter",
+      "usual_direction": "SG_TO_MY",
+      "preferred_checkpoint_code": "WOODLANDS",
+      "usual_travel_period": "morning",
+      "onboarding_completed": true
+    }
+  },
+  "status": 200,
+  "elapsed_ms_on_shared_cpu": 43,
+  "headers": {
+    "content-length": "206",
+    "content-type": "application/json"
+  },
+  "body": {
+    "commuter_type": "daily_commuter",
+    "usual_direction": "SG_TO_MY",
+    "preferred_checkpoint_code": "WOODLANDS",
+    "usual_travel_period": "morning",
+    "onboarding_completed": true,
+    "updated_at": "2026-11-21T16:25:46.077847Z"
+  }
+}

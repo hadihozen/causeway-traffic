@@ -1,0 +1,49 @@
+Final run 1 of dataset sept_nov_v1, version sept-nov-v1-r20261124t145947 (real mode); test block 2026-11-10T07:00:00Z to 2026-11-22T15:55:00Z
+
+Congestion class on the common test set (macro-F1 = mean F1 of the classes):
+model                horizon       n  accuracy  macro-F1  coverage
+persistence              +30   13446    0.5211    0.4361 undefined
+historical_average       +30   13446    0.5406    0.3331    0.8077
+random_forest            +30   13446    0.5528    0.4898    0.8034
+lstm                     +30   13446    0.5452    0.4739    0.7920
+persistence              +60   13416    0.4934    0.4048 undefined
+historical_average       +60   13416    0.5403    0.3326    0.8078
+random_forest            +60   13416    0.5400    0.4686    0.8223
+lstm                     +60   13416    0.5333    0.4557    0.8032
+persistence             +120   13412    0.4511    0.3576 undefined
+historical_average      +120   13412    0.5401    0.3306    0.8074
+random_forest           +120   13412    0.5318    0.4506    0.8181
+lstm                    +120   13412    0.5207    0.4268    0.8174
++0 (the class of the latest bucket, an observation):
+persistence               +0   13503    1.0000    1.0000 undefined
+historical_average        +0   13503    0.5412    0.3335    0.8075
+random_forest             +0   13503    0.9921    0.9901    0.7940
+lstm                      +0   13503    0.9319    0.9155    0.8058
+Waiting time (pairs with waiting-time output; 'constant' = MAE of the training median on the same labels; persistence gives no waiting time):
+model                horizon  labels       MAE      RMSE      MAPE  constant
+historical_average        +0       0 undefined undefined undefined undefined
+historical_average       +30       0 undefined undefined undefined undefined
+historical_average       +60       0 undefined undefined undefined undefined
+historical_average      +120       0 undefined undefined undefined undefined
+random_forest             +0       0 undefined undefined undefined undefined
+random_forest            +30       0 undefined undefined undefined undefined
+random_forest            +60       0 undefined undefined undefined undefined
+random_forest           +120       0 undefined undefined undefined undefined
+lstm                      +0       0 undefined undefined undefined undefined
+lstm                     +30       0 undefined undefined undefined undefined
+lstm                     +60       0 undefined undefined undefined undefined
+lstm                    +120       0 undefined undefined undefined undefined
+
+The test block was used once, in this final run, to make three decisions: which model is activated, whether waiting-time output is enabled for each pair, and the coverage cap. The test metrics of the chosen model are therefore slightly optimistic; the unbiased figure is the later scoring of stored predictions against what happened (ml_plan section 10, architecture decision 19).
+Winner: random_forest (deciding metric 0.4697, mean macro-F1 over +30, +60 and +120 minutes, pooled over all checkpoint and direction pairs)
+The winner is not the LSTM: the simpler or better model is put into service (ml_plan 10).
+Persistence scored 0.3995; the activated model scored 0.4697.
+For WOODLANDS/MY_TO_SG, lstm scored higher than the winner (0.3661 against 0.3556); the global winner still serves every pair (ml_plan 10).
++0 is the class of the latest bucket, an observation; it is not forecasting skill and is not in the deciding metric.
+The test block holds no public holiday: holiday effects cannot be evaluated on it.
+Waiting-time output: off for every pair (not enough measured data; ml_plan 5).
+Real waiting-time labels behind the winner's waiting-time metrics: 0 (real test car labels that are targets of a usable test end: 0)
+
+Next commands (from the project root):
+python scripts\register_forecasters.py --final-run ml\evaluation\results\sept_nov_v1\final_run
+python scripts\activate_forecaster.py --serving random_forest/sept-nov-v1-r20261124t145947 --historical-average sept-nov-v1-r20261124t145947

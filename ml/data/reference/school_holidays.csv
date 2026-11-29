@@ -1,0 +1,38 @@
+country_code,subdivision_code,name,start_date,end_date,source_url,notes
+SG,,March vacation,2026-03-14,2026-03-22,https://www.moe.gov.sg/news/press-releases/20250730-school-terms-and-holidays-for-2026,Primary and secondary schools; between Term 1 and Term 2
+SG,,Off-in-lieu school closure (Hari Raya Puasa),2026-03-23,2026-03-23,https://www.moe.gov.sg/news/press-releases/20250730-school-terms-and-holidays-for-2026,Single day; schools closed in lieu of Hari Raya Puasa
+SG,,Mid-year vacation,2026-05-30,2026-06-28,https://www.moe.gov.sg/news/press-releases/20250730-school-terms-and-holidays-for-2026,Primary and secondary schools; between Term 2 and Term 3
+SG,,Youth Day school holiday,2026-07-06,2026-07-06,https://www.moe.gov.sg/news/press-releases/20250730-school-terms-and-holidays-for-2026,Single day; Youth Day itself is Sunday 5 July and the school holiday is the Monday
+SG,,Teachers' Day school holiday,2026-09-04,2026-09-04,https://www.moe.gov.sg/news/press-releases/20250730-school-terms-and-holidays-for-2026,Single day; the day before the September vacation
+SG,,September vacation,2026-09-05,2026-09-13,https://www.moe.gov.sg/news/press-releases/20250730-school-terms-and-holidays-for-2026,Primary and secondary schools; between Term 3 and Term 4
+SG,,Children's Day school holiday,2026-10-02,2026-10-02,https://www.moe.gov.sg/news/press-releases/20250730-school-terms-and-holidays-for-2026,Single day; PRIMARY SCHOOLS ONLY
+SG,,Year-end vacation,2026-11-21,2026-12-31,https://www.moe.gov.sg/news/press-releases/20250730-school-terms-and-holidays-for-2026,Primary and secondary schools; after Term 4
+SG,,Off-in-lieu school closure,2027-02-09,2027-02-09,https://www.moe.gov.sg/news/press-releases/20260714-school-terms-and-holidays-for-2027,Single day; the research did not record which holiday this day is in lieu of
+SG,,March vacation,2027-03-13,2027-03-21,https://www.moe.gov.sg/news/press-releases/20260714-school-terms-and-holidays-for-2027,Primary and secondary schools; between Term 1 and Term 2
+SG,,Off-in-lieu school closure,2027-05-03,2027-05-03,https://www.moe.gov.sg/news/press-releases/20260714-school-terms-and-holidays-for-2027,Single day; the research did not record which holiday this day is in lieu of
+SG,,Mid-year vacation,2027-05-29,2027-06-27,https://www.moe.gov.sg/news/press-releases/20260714-school-terms-and-holidays-for-2027,Primary and secondary schools; between Term 2 and Term 3
+SG,,Youth Day school holiday,2027-07-05,2027-07-05,https://www.moe.gov.sg/news/press-releases/20260714-school-terms-and-holidays-for-2027,Single day; Youth Day itself is Sunday 4 July and the school holiday is the Monday
+SG,,Day after National Day school holiday,2027-08-10,2027-08-10,https://www.moe.gov.sg/news/press-releases/20260714-school-terms-and-holidays-for-2027,Single day
+SG,,Teachers' Day school holiday,2027-09-03,2027-09-03,https://www.moe.gov.sg/news/press-releases/20260714-school-terms-and-holidays-for-2027,Single day; the day before the September vacation
+SG,,September vacation,2027-09-04,2027-09-12,https://www.moe.gov.sg/news/press-releases/20260714-school-terms-and-holidays-for-2027,Primary and secondary schools; between Term 3 and Term 4
+SG,,Children's Day school holiday,2027-10-08,2027-10-08,https://www.moe.gov.sg/news/press-releases/20260714-school-terms-and-holidays-for-2027,Single day; PRIMARY SCHOOLS ONLY
+SG,,Year-end vacation,2027-11-20,2027-12-31,https://www.moe.gov.sg/news/press-releases/20260714-school-terms-and-holidays-for-2027,Primary and secondary schools; after Term 4
+MY,MY-01,Cuti Akhir Persekolahan (Sesi 2025/2026),2025-12-20,2026-01-11,https://www.moe.gov.my/storage/files/shares/Takwim/Takwim%20Persekolahan/Kalendar%20Akademik%202025_2026%20%28Pindaan%29.pdf,Kumpulan B; year-end break of the previous session; included because it covers 1 to 11 January 2026
+MY,MY-01,KPM additional festive holiday (Chinese New Year),2026-02-16,2026-02-16,https://www.moe.gov.my/storage/files/shares/Takwim/Takwim%20Persekolahan/Kalendar%20Akademik%202026.pdf,Kumpulan B; single day
+MY,MY-01,KPM additional festive holiday (Chinese New Year),2026-02-19,2026-02-20,https://www.moe.gov.my/storage/files/shares/Takwim/Takwim%20Persekolahan/Kalendar%20Akademik%202026.pdf,Kumpulan B
+MY,MY-01,KPM additional festive holiday (Hari Raya Aidilfitri),2026-03-19,2026-03-20,https://www.moe.gov.my/storage/files/shares/Takwim/Takwim%20Persekolahan/Kalendar%20Akademik%202026.pdf,Kumpulan B; runs straight into Cuti Penggal 1
+MY,MY-01,Cuti Penggal 1,2026-03-21,2026-03-29,https://www.moe.gov.my/storage/files/shares/Takwim/Takwim%20Persekolahan/Kalendar%20Akademik%202026.pdf,Kumpulan B
+MY,MY-01,Cuti Pertengahan Tahun,2026-05-23,2026-06-07,https://www.moe.gov.my/storage/files/shares/Takwim/Takwim%20Persekolahan/Kalendar%20Akademik%202026.pdf,Kumpulan B
+MY,MY-01,Cuti Penggal 2,2026-08-29,2026-09-06,https://www.moe.gov.my/storage/files/shares/Takwim/Takwim%20Persekolahan/Kalendar%20Akademik%202026.pdf,Kumpulan B
+MY,MY-01,KPM additional festive holiday (Deepavali),2026-11-10,2026-11-10,https://www.moe.gov.my/storage/files/shares/Takwim/Takwim%20Persekolahan/Kalendar%20Akademik%202026.pdf,Kumpulan B except Sarawak; single day
+MY,MY-01,Cuti Akhir Persekolahan,2026-12-05,2026-12-31,https://www.moe.gov.my/storage/files/shares/Takwim/Takwim%20Persekolahan/Kalendar%20Akademik%202026.pdf,Kumpulan B; the 2027 session starts on 4 January 2027
+MY,MY-01,KPM additional festive holiday (Chinese New Year),2027-02-05,2027-02-05,https://www.moe.gov.my/storage/files/shares/Takwim/Takwim%20Persekolahan/Kalendar%20Akademik%20Tahun%202027.pdf,Kumpulan B; single day
+MY,MY-01,KPM additional festive holiday (Chinese New Year),2027-02-09,2027-02-12,https://www.moe.gov.my/storage/files/shares/Takwim/Takwim%20Persekolahan/Kalendar%20Akademik%20Tahun%202027.pdf,Kumpulan B
+MY,MY-01,Cuti Penggal 1,2027-03-06,2027-03-14,https://www.moe.gov.my/storage/files/shares/Takwim/Takwim%20Persekolahan/Kalendar%20Akademik%20Tahun%202027.pdf,Kumpulan B
+MY,MY-01,KPM additional festive holiday (Hari Raya Korban),2027-05-18,2027-05-19,https://www.moe.gov.my/storage/files/shares/Takwim/Takwim%20Persekolahan/Kalendar%20Akademik%20Tahun%202027.pdf,Kumpulan B
+MY,MY-01,KPM additional festive holiday (Wesak),2027-05-21,2027-05-21,https://www.moe.gov.my/storage/files/shares/Takwim/Takwim%20Persekolahan/Kalendar%20Akademik%20Tahun%202027.pdf,Kumpulan B; single day; runs straight into Cuti Pertengahan Tahun
+MY,MY-01,Cuti Pertengahan Tahun,2027-05-22,2027-06-06,https://www.moe.gov.my/storage/files/shares/Takwim/Takwim%20Persekolahan/Kalendar%20Akademik%20Tahun%202027.pdf,Kumpulan B
+MY,MY-01,Cuti Penggal 2,2027-08-28,2027-09-05,https://www.moe.gov.my/storage/files/shares/Takwim/Takwim%20Persekolahan/Kalendar%20Akademik%20Tahun%202027.pdf,Kumpulan B
+MY,MY-01,KPM additional festive holiday (Deepavali),2027-10-27,2027-10-27,https://www.moe.gov.my/storage/files/shares/Takwim/Takwim%20Persekolahan/Kalendar%20Akademik%20Tahun%202027.pdf,Kumpulan B except Sarawak; single day
+MY,MY-01,KPM additional festive holiday (Deepavali),2027-10-29,2027-10-29,https://www.moe.gov.my/storage/files/shares/Takwim/Takwim%20Persekolahan/Kalendar%20Akademik%20Tahun%202027.pdf,Kumpulan B except Sarawak; single day
+MY,MY-01,Cuti Akhir Persekolahan,2027-12-04,2027-12-31,https://www.moe.gov.my/storage/files/shares/Takwim/Takwim%20Persekolahan/Kalendar%20Akademik%20Tahun%202027.pdf,Kumpulan B; the 2028 session start date (3 January 2028) comes from a third-party copy of the KPM circular

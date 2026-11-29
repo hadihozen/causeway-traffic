@@ -1,0 +1,13 @@
+model,pair,horizon_minutes,kind,n,coverage,coverage_se,mean_width,cap
+historical_average,ALL,0,classes,13503,0.8074501963,0.00344226941,,1
+historical_average,ALL,30,classes,13446,0.807675145,0.003449557892,,1
+historical_average,ALL,60,classes,13416,0.8078413834,0.003453412579,,1
+historical_average,ALL,120,classes,13412,0.8074112735,0.003453927514,,1
+random_forest,ALL,0,classes,13503,0.79397171,0.00344226941,,0
+random_forest,ALL,30,classes,13446,0.8034359661,0.003449557892,,0
+random_forest,ALL,60,classes,13416,0.8223017293,0.003453412579,,1
+random_forest,ALL,120,classes,13412,0.8180733671,0.003453927514,,1
+lstm,ALL,0,classes,13503,0.8058209287,0.00344226941,,0
+lstm,ALL,30,classes,13446,0.7919827458,0.003449557892,,1
+lstm,ALL,60,classes,13416,0.8032200358,0.003453412579,,0
+lstm,ALL,120,classes,13412,0.8174023263,0.003453927514,,1

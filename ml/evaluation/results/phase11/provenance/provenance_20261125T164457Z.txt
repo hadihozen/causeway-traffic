@@ -1,0 +1,6 @@
+PASS
+database: causeway_traffic
+  traffic_records.data_source: 0
+  prediction_results.data_source: 0
+  wait_observations.source: 0
+  model_versions.training_data_source: 0

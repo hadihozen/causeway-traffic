@@ -1,0 +1,4 @@
+INFO  [alembic.env] Database 'causeway_traffic_test' matches the mode 'test'.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial schema: the 19 tables of docs/database_design.md.

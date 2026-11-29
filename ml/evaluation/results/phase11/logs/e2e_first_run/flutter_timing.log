@@ -1,0 +1,56 @@
+00:00 +0: loading C:/Users/hadip/FYP/traffic_prediction_app/frontend/flutter_app/integration_test/p11_timing_test.dart
+Running Gradle task 'assembleDebug'...                            652.6s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...           6.6s
+00:00 +0: P11 E2E-1 first display and 20 refreshes on the demo API
+P11TIMING kind=first i=0 ms=3275.7 ok=true tick=false
+P11TIMING kind=refresh i=1 ms=30004.0 ok=false tick=false
+P11TIMING kind=refresh i=2 ms=30056.0 ok=false tick=false
+P11TIMING kind=refresh i=3 ms=30009.2 ok=false tick=false
+P11TIMING kind=refresh i=4 ms=30009.8 ok=false tick=false
+P11TIMING kind=refresh i=5 ms=30000.4 ok=false tick=false
+P11TIMING kind=refresh i=6 ms=30016.4 ok=false tick=false
+P11TIMING kind=refresh i=7 ms=30055.0 ok=false tick=false
+P11TIMING kind=refresh i=8 ms=30017.5 ok=false tick=false
+P11TIMING kind=refresh i=9 ms=30027.9 ok=false tick=false
+P11TIMING kind=refresh i=10 ms=30015.4 ok=false tick=false
+P11TIMING kind=refresh i=11 ms=30002.3 ok=false tick=false
+P11TIMING kind=refresh i=12 ms=30034.2 ok=false tick=false
+P11TIMING kind=refresh i=13 ms=30023.1 ok=false tick=false
+P11TIMING kind=refresh i=14 ms=30029.8 ok=false tick=false
+P11TIMING kind=refresh i=15 ms=30055.1 ok=false tick=false
+P11TIMING kind=refresh i=16 ms=30032.3 ok=false tick=false
+P11TIMING kind=refresh i=17 ms=30004.5 ok=false tick=false
+P11TIMING kind=refresh i=18 ms=30020.7 ok=false tick=false
+P11TIMING kind=refresh i=19 ms=30011.0 ok=false tick=true
+P11TIMING kind=refresh i=20 ms=30000.2 ok=false tick=false
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: <0>
+  Actual: <20>
+some refresh repeats failed (see P11TIMING)
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///C:/Users/hadip/FYP/traffic_prediction_app/frontend/flutter_app/integration_test/p11_timing_test.dart:191:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///C:/Users/hadip/FYP/traffic_prediction_app/frontend/flutter_app/integration_test/p11_timing_test.dart line 191
+The test description was:
+  P11 E2E-1 first display and 20 refreshes on the demo API
+════════════════════════════════════════════════════════════════════════════════════════════════════
+11:40 +0 -1: P11 E2E-1 first display and 20 refreshes on the demo API [E]
+  Test failed. See exception logs above.
+  The test description was: P11 E2E-1 first display and 20 refreshes on the demo API
+  
+11:40 +0 -1: (tearDownAll)
+11:43 +0 -1: Some tests failed.
+
+Failing tests:
+  C:/Users/hadip/FYP/traffic_prediction_app/frontend/flutter_app/integration_test/p11_timing_test.dart: P11 E2E-1 first display and 20 refreshes on the demo API
