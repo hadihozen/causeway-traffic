@@ -41,6 +41,7 @@ from pydantic import AwareDatetime
 
 from app.api.deps import DbSession, RequestTime, SettingsDep
 from app.schemas.common import CheckpointCode, Direction, error_responses
+from app.schemas.detections import ImageDetectionsResponse
 from app.schemas.traffic import (
     HISTORY_DEFAULT_HOURS,
     HISTORY_MAX_HOURS,
@@ -51,6 +52,7 @@ from app.schemas.traffic import (
     CheckpointTrafficResponse,
     TrafficCurrentResponse,
 )
+from app.services import detections as detections_service
 from app.services import traffic as traffic_service
 
 router = APIRouter(prefix="/traffic", tags=["traffic"])
@@ -155,6 +157,27 @@ def read_image_file(
         max_bytes=settings.image_max_bytes,
     )
     return Response(content=data, media_type="image/jpeg", headers=_IMAGE_HEADERS)
+
+
+@router.get(
+    "/images/{image_id}/detections",
+    response_model=ImageDetectionsResponse,
+    summary="Vehicle boxes found in one stored frame",
+    responses=error_responses(404, 422, 503),
+)
+def read_image_detections(
+    image_id: Annotated[int, Path(ge=1, le=_MAX_IMAGE_ID)],
+    db: DbSession,
+) -> ImageDetectionsResponse:
+    """Return the vehicle boxes the detector stored for one frame, per region.
+
+    `image_id` is the `id` of an image listed by
+    `GET /traffic/{checkpoint_id}/images`. Box and region coordinates are
+    fractions of the frame (0 to 1). `analysed` is false when the frame has
+    not been analysed yet or its boxes were not kept. The same 404 as the
+    file endpoint covers an unknown id and a frame that may not be shown.
+    """
+    return detections_service.read_image_detections(db, image_id=image_id)
 
 
 @router.get(

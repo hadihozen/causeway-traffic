@@ -6,6 +6,7 @@ import 'package:causeway_traffic/providers/session_provider.dart';
 import 'package:causeway_traffic/providers/user_settings_providers.dart';
 import 'package:causeway_traffic/routing/routes.dart';
 import 'package:causeway_traffic/widgets/state_views.dart';
+import 'package:causeway_traffic/widgets/glass/glass.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -140,7 +141,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       ),
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.all(16),
+          // Centred, at most 520 wide on tablets and desktop.
+          padding: formPadding(context, 16),
           children: [
             if (!widget.editMode) ...[
               const Text(

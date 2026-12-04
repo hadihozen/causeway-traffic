@@ -23,6 +23,7 @@ import 'package:causeway_traffic/providers/user_settings_providers.dart';
 import 'package:causeway_traffic/routing/routes.dart';
 import 'package:causeway_traffic/widgets/banners.dart';
 import 'package:causeway_traffic/widgets/state_views.dart';
+import 'package:causeway_traffic/routing/app_shell.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -291,6 +292,7 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen>
             icon: const Icon(Icons.history),
             onPressed: () => context.push(AppRoutes.plannerHistory),
           ),
+          const AppTopActions(),
         ],
       ),
       // UI9-6: the demonstration notice is fixed above the list (above the
@@ -300,7 +302,7 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen>
         show: shown != null && PlanAnswerView.isDemoAnswer(shown),
         notice: shown?.notice,
         child: ListView(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
           children: [
             const Text(
               'The planner compares checkpoints for the time you expect to '

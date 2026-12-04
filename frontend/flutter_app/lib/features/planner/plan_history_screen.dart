@@ -161,7 +161,7 @@ class _PlanHistoryScreenState extends ConsumerState<PlanHistoryScreen> {
           onRefresh: () => _loadFirstPage(keepList: true),
           child: ListView(
             physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
             children: _children(),
           ),
         ),

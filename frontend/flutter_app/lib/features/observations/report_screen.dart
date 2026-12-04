@@ -23,6 +23,7 @@ import 'package:causeway_traffic/providers/core_providers.dart';
 import 'package:causeway_traffic/providers/session_provider.dart';
 import 'package:causeway_traffic/providers/user_settings_providers.dart';
 import 'package:causeway_traffic/services/observations_api.dart';
+import 'package:causeway_traffic/routing/app_shell.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -329,7 +330,10 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
     return PopScope(
       canPop: !_sending,
       child: Scaffold(
-        appBar: AppBar(title: const Text('Report a waiting time')),
+        appBar: AppBar(
+          title: const Text('Report a waiting time'),
+          actions: const [AppTopActions()],
+        ),
         body: SingleChildScrollView(
           padding: const EdgeInsets.all(16),
           child: Column(

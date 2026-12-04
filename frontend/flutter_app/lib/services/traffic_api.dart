@@ -1,5 +1,6 @@
 import 'package:causeway_traffic/core/app_error.dart';
 import 'package:causeway_traffic/core/fetched.dart';
+import 'package:causeway_traffic/models/detection_models.dart';
 import 'package:causeway_traffic/models/traffic_models.dart';
 import 'package:causeway_traffic/services/api_client.dart';
 
@@ -36,5 +37,12 @@ class TrafficApi {
       query: <String, Object?>{'per_camera': perCamera},
     );
     return parseAnswer(body, CheckpointImages.fromJson);
+  }
+
+  /// The vehicle boxes stored for one frame (UI redesign D3). Not cached:
+  /// like the image list it belongs to one frame shown now.
+  Future<ImageDetections> detections(int imageId) async {
+    final body = await _client.getJson('/traffic/images/$imageId/detections');
+    return parseAnswer(body, ImageDetections.fromJson);
   }
 }

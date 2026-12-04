@@ -9,12 +9,12 @@
     "read. Change a pin only after looking at what changed."
   ],
   "PINS": {
-    "model_classes": 42,
-    "keys_read": 359,
+    "model_classes": 45,
+    "keys_read": 378,
     "keys_written": 20,
     "unparsed_reads": 0,
     "code_lists": 40,
-    "call_sites": 25
+    "call_sites": 26
   },
   "WRITERS": {
     "PlanRequest.toJson": "PlanRequest",

@@ -3,7 +3,8 @@
 What is checked here:
 
 - create_app() builds a FastAPI application without contacting the database.
-- The API has exactly the 43 endpoints of Phases 3 to 8, and the documentation
+- The API has exactly the 44 endpoints of Phases 3 to 8 plus the detections
+  endpoint of the UI redesign (decision D3), and the documentation
   pages list them under the eight tags health, auth, users, traffic, observations,
   predictions, planner and analytics.
 - Swagger's "Authorize" button exists (the security scheme "AccessToken").
@@ -38,7 +39,8 @@ from tests.api_fixtures import api_url, assert_error
 # the tests without it use no database and must also run while PostgreSQL is
 # stopped (conftest.py skips every test marked "db" in that case).
 
-# The 43 endpoints of Phases 3 to 8, written out, under the eight tags health,
+# The 44 endpoints (43 of Phases 3 to 8, and the detections endpoint of the
+# UI redesign, decision D3), written out, under the eight tags health,
 # auth, users, traffic, observations, predictions, planner and analytics. The
 # test below builds the same set from /openapi.json and compares the two.
 EXPECTED_ENDPOINTS: set[tuple[str, str]] = {
@@ -60,6 +62,7 @@ EXPECTED_ENDPOINTS: set[tuple[str, str]] = {
     ("GET", "/api/v1/health/external-apis"),
     ("GET", "/api/v1/traffic/{checkpoint_id}/images"),
     ("GET", "/api/v1/traffic/images/{image_id}/file"),
+    ("GET", "/api/v1/traffic/images/{image_id}/detections"),
     ("GET", "/api/v1/traffic/current"),
     ("GET", "/api/v1/traffic/{checkpoint_id}"),
     ("GET", "/api/v1/traffic/{checkpoint_id}/history"),
@@ -164,7 +167,7 @@ def test_importing_app_main_creates_no_engine() -> None:
 # Routes and documentation
 # ---------------------------------------------------------------------
 @pytest.mark.db
-def test_openapi_lists_exactly_the_forty_three_endpoints(client: TestClient) -> None:
+def test_openapi_lists_exactly_the_forty_four_endpoints(client: TestClient) -> None:
     document = client.get("/openapi.json").json()
 
     api_paths = [path for path in document["paths"] if path.startswith("/api/v1")]
@@ -175,13 +178,13 @@ def test_openapi_lists_exactly_the_forty_three_endpoints(client: TestClient) -> 
         if method in HTTP_METHODS
     }
 
-    # Three paths carry both GET and PUT and one carries both POST and GET, so 43
-    # endpoints are 39 path keys.
-    assert len(api_paths) == 39
+    # Three paths carry both GET and PUT and one carries both POST and GET, so 44
+    # endpoints are 40 path keys.
+    assert len(api_paths) == 40
     assert endpoints == EXPECTED_ENDPOINTS
     # Nothing is served outside the prefix (the documentation pages
     # themselves are not part of the document).
-    assert len(document["paths"]) == 39
+    assert len(document["paths"]) == 40
 
 
 @pytest.mark.db

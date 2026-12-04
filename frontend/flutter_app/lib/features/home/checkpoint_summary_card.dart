@@ -1,12 +1,15 @@
 import 'package:causeway_traffic/core/labels.dart';
 import 'package:causeway_traffic/core/texts.dart';
+import 'package:causeway_traffic/core/theme.dart';
 import 'package:causeway_traffic/models/api_codes.dart';
 import 'package:causeway_traffic/models/prediction_models.dart';
 import 'package:causeway_traffic/models/traffic_models.dart';
 import 'package:causeway_traffic/routing/routes.dart';
 import 'package:causeway_traffic/widgets/confidence_badge.dart';
 import 'package:causeway_traffic/widgets/counts_confidence_line.dart';
+import 'package:causeway_traffic/widgets/checkpoint_map.dart';
 import 'package:causeway_traffic/widgets/estimate_labels.dart';
+import 'package:causeway_traffic/widgets/glass/glass.dart';
 import 'package:causeway_traffic/widgets/level_chip.dart';
 import 'package:causeway_traffic/widgets/timestamp_line.dart';
 import 'package:causeway_traffic/widgets/wait_text.dart';
@@ -47,37 +50,64 @@ class CheckpointSummaryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final titleStyle = Theme.of(context).textTheme.titleMedium;
-    return Card(
+    final t = Theme.of(context).textTheme;
+    final p = AppPalette.of(context);
+    final worst = worstLevel(traffic);
+    void open() => context.push(AppRoutes.checkpoint(code));
+    return GlassCard(
       key: Key('home.card.$code'),
-      margin: const EdgeInsets.symmetric(vertical: 6),
-      child: InkWell(
-        onTap: () => context.push(AppRoutes.checkpoint(code)),
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Column(
+      onTap: open,
+      accent: levelColor(worst),
+      padding: const EdgeInsets.fromLTRB(16, 18, 16, 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(name, softWrap: true, style: titleStyle),
-              Text(code),
-              if (_hasNoCamera)
-                PairedEstimateLabel(
-                  sourceCheckpoint:
-                      traffic?.pairedCheckpoint?.code ??
-                      predictions?.pairedCheckpoint,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(name, softWrap: true, style: t.titleMedium),
+                    Text(code, style: t.bodySmall),
+                  ],
                 ),
-              for (final direction in Directions.all)
-                _DirectionSection(
-                  key: Key('home.dir.$code.$direction'),
-                  direction: direction,
-                  traffic: _trafficOf(direction),
-                  predictions: _predictionsOf(direction),
-                  trafficIsOld: trafficIsOld,
-                  predictionsIsOld: predictionsIsOld,
-                ),
+              ),
+              Icon(
+                _hasNoCamera ? Icons.link : Icons.videocam_outlined,
+                size: 18,
+                color: p.textMuted,
+                semanticLabel: _hasNoCamera ? 'No camera' : 'Camera',
+              ),
             ],
           ),
-        ),
+          if (_hasNoCamera)
+            PairedEstimateLabel(
+              sourceCheckpoint:
+                  traffic?.pairedCheckpoint?.code ??
+                  predictions?.pairedCheckpoint,
+            ),
+          for (final direction in Directions.all)
+            _DirectionSection(
+              key: Key('home.dir.$code.$direction'),
+              direction: direction,
+              traffic: _trafficOf(direction),
+              predictions: _predictionsOf(direction),
+              trafficIsOld: trafficIsOld,
+              predictionsIsOld: predictionsIsOld,
+            ),
+          Align(
+            alignment: Alignment.centerRight,
+            child: TextButton.icon(
+              key: Key('home.details.$code'),
+              onPressed: open,
+              icon: const Icon(Icons.arrow_forward_rounded, size: 18),
+              label: const Text('View details'),
+              iconAlignment: IconAlignment.end,
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -124,20 +154,51 @@ class _DirectionSection extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     final measured = traffic;
     final forecast = predictions;
-    return Padding(
-      padding: const EdgeInsets.only(top: 12),
+    final p = AppPalette.of(context);
+    return Container(
+      margin: const EdgeInsets.only(top: 12),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: p.glassFill,
+        borderRadius: BorderRadius.circular(AppRadius.sm),
+        border: Border.all(color: p.glassBorder),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(directionLabel(direction), style: textTheme.titleSmall),
+          Row(
+            children: [
+              Icon(
+                direction == Directions.sgToMy
+                    ? Icons.north_west_rounded
+                    : Icons.south_east_rounded,
+                size: 16,
+                color: AppAccents.cyan,
+              ),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  directionLabel(direction),
+                  style: textTheme.titleSmall,
+                  softWrap: true,
+                ),
+              ),
+            ],
+          ),
           if (measured != null) ...[
-            const SizedBox(height: 4),
-            Text('Measured now', style: textTheme.labelLarge),
+            const SizedBox(height: 6),
+            Text(
+              'Measured now',
+              style: textTheme.labelMedium?.copyWith(color: p.textMuted),
+            ),
             ..._measuredNow(measured, trafficIsOld),
           ],
           if (forecast != null) ...[
-            const SizedBox(height: 4),
-            Text('Forecast', style: textTheme.labelLarge),
+            const SizedBox(height: 8),
+            Text(
+              'Forecast',
+              style: textTheme.labelMedium?.copyWith(color: p.textMuted),
+            ),
             ..._forecast(forecast, predictionsIsOld),
           ],
         ],

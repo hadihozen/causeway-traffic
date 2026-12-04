@@ -35,6 +35,8 @@ READERS: dict[str, tuple[set[str], bool]] = {
     "readStringList": ({"array"}, False),
     "readIntListOrNull": ({"array"}, True),
     "readIntMap": ({"object"}, False),
+    # UI redesign (4 December 2026): a list of [x, y] number pairs.
+    "readPointList": ({"array"}, False),
 }
 # Readers that fix the type of the items of a list or of the values of a map.
 ITEM_KIND = {"readIntMap": "integer", "readIntListOrNull": "integer", "readStringList": "string"}

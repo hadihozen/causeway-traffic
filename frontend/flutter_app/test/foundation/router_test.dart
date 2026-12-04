@@ -58,14 +58,16 @@ void main() {
   testWidgets('T9F-53 five destinations; analytics branch', (tester) async {
     setPhoneSize(tester);
     final apis = TestApis();
-    // Rule (contract NV9-3): exact keys and labels, in order.
+    // Rule (contract NV9-3, as changed by the UI redesign of 4 December
+    // 2026): exact keys and labels, in order. Settings moved to the account
+    // button of the top bar (key nav.settings); Predictions is a new tab.
     await pumpApp(tester, apis: apis);
     const destinations = {
-      'nav.home': 'Home',
-      'nav.map': 'Map',
+      'nav.home': 'Dashboard',
+      'nav.map': 'Live traffic',
+      'nav.predictions': 'Predictions',
       'nav.planner': 'Planner',
       'nav.analytics': 'Analytics',
-      'nav.settings': 'Settings',
     };
     final bar = tester.widget<NavigationBar>(find.byType(NavigationBar));
     expect(
@@ -84,6 +86,8 @@ void main() {
         findsOneWidget,
       );
     }
+    // The account button of the top bar opens Settings.
+    expect(find.byKey(const Key('nav.settings')), findsOneWidget);
     await tester.tap(find.byKey(const Key('nav.analytics')));
     await tester.pump();
     await tester.pump();
@@ -176,9 +180,9 @@ void main() {
         ),
         findsOneWidget,
       );
-      // The Settings tab is the selected one.
+      // Settings is not a tab (UI redesign): no tab is highlighted.
       final bar = tester.widget<NavigationBar>(find.byType(NavigationBar));
-      expect(bar.selectedIndex, 4);
+      expect(bar.indicatorColor, Colors.transparent);
     });
 
     testWidgets('a signed-out user lands on Welcome', (tester) async {

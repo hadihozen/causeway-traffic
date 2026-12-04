@@ -10,6 +10,7 @@ import 'package:causeway_traffic/features/onboarding/onboarding_screen.dart';
 import 'package:causeway_traffic/features/planner/plan_detail_screen.dart';
 import 'package:causeway_traffic/features/planner/plan_history_screen.dart';
 import 'package:causeway_traffic/features/planner/planner_screen.dart';
+import 'package:causeway_traffic/features/predictions/predictions_screen.dart';
 import 'package:causeway_traffic/features/settings/about_screen.dart';
 import 'package:causeway_traffic/features/settings/settings_screen.dart';
 import 'package:causeway_traffic/features/traffic/checkpoint_detail_screen.dart';
@@ -119,6 +120,14 @@ GoRouter buildRouter(Ref ref) {
           StatefulShellBranch(
             routes: [
               GoRoute(
+                path: AppRoutes.predictions,
+                builder: (context, state) => const PredictionsScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
                 path: AppRoutes.planner,
                 builder: (context, state) => const PlannerScreen(),
                 routes: [
@@ -144,6 +153,8 @@ GoRouter buildRouter(Ref ref) {
               ),
             ],
           ),
+          // Branch 5 (kSettingsBranch): not a tab; the account button of
+          // the top bar opens it.
           StatefulShellBranch(
             routes: [
               GoRoute(

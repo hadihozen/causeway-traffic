@@ -203,3 +203,21 @@ Map<String, int> readIntMap(Map<String, dynamic> j, String key) {
   }
   return result;
 }
+
+/// A list of [x, y] points, each a list of exactly two numbers (for
+/// example a camera region outline in fractions of the frame).
+List<List<double>> readPointList(Map<String, dynamic> j, String key) {
+  final points = <List<double>>[];
+  for (final item in _list(j, key)) {
+    if (item is! List || item.length != 2) {
+      _wrong(key, 'holds an item that is not an [x, y] point');
+    }
+    final x = item[0];
+    final y = item[1];
+    if (x is! num || y is! num) {
+      _wrong(key, 'holds a point that is not two numbers');
+    }
+    points.add([x.toDouble(), y.toDouble()]);
+  }
+  return points;
+}

@@ -335,6 +335,43 @@ phone; the backup rehearsed on the test database. 7115 backend tests pass
 no box is ticked. Going live is the owner's job
 (`docs/phase12_deployment_runbook.md`). Row 12 is kept as written.
 
+**Update, 4 December 2026 SGT: GLASS UI REDESIGN (owner request, approved
+the same day with decisions D1 to D4 of `docs/ui_redesign_proposal.md`).**
+Built by the orchestrator in one session. App: new design system
+(`lib/core/theme/`, `lib/widgets/glass/`, Inter 4.1 bundled under SIL OFL
+after the owner allowed the one-time download from the official rsms/inter
+release), dark default plus light mode with a saved choice, responsive
+navigation (bottom bar / side rail / side bar), tabs Dashboard, Live traffic,
+Predictions (new), Planner, Analytics; Settings moved to the account button
+(same key `nav.settings`, same RP10-9 behaviour). New screens or widgets:
+`features/predictions/predictions_screen.dart`,
+`features/home/dashboard_panels.dart`, `features/traffic/frame_viewer_screen.dart`,
+`widgets/checkpoint_map.dart`, `widgets/level_timeline_chart.dart`. Contract
+changes recorded in the tests: NV9-3 (tab list), MP9-2 (a marker tap selects;
+"Details" opens the checkpoint), C9-17 (Live traffic now shows measured levels
+with their time, so it shows the demonstration notice on synthetic data).
+Backend: one new read-only endpoint `GET /traffic/images/{image_id}/detections`
+(`app/services/detections.py`, `app/schemas/detections.py`; class names copied
+from the detector configuration because the API must not import ML modules,
+test P8A-60; a test checks they are equal); the endpoint-count tests now say
+44 endpoints on 40 paths. Checked: 900 Flutter tests pass (14 new in
+`test/redesign/`), `flutter analyze` clean, `dart format` applied; backend: the
+new endpoint's 18 tests and the 5 inventory/import test files pass on the
+test database. Full backend runs: the first gave 5 failures, all caused by
+the redesign (the Phase 10 field check did not yet know the 3 new Dart
+models, their doc comments, the polygon reader and the new pinned counts;
+the route-order test T-A-33 did not list the new route). Fixed: doc comments
+name the API schemas, a new `readPointList` reader (taught to the check),
+`levelColor` kept in `lib/core/theme.dart`, pins raised to 45 model classes,
+378 keys read and 26 call sites, the route listed. The second full run gave
+7141 passed, 1 failed (T-A-33, then fixed and its file re-run: 26 passed),
+1 skipped, 8 deselected; the field check gives 0 findings. The app
+was run on the emulator against the DEMONSTRATION API (synthetic) and looked
+at (welcome, onboarding, dashboard, Live traffic, Predictions, light mode).
+NOT checked: a phone, the real API, real tablets or desktops (widget tests
+only), iPhone. Nothing was committed or pushed; Render and the release APK
+still have the old design until the owner commits, pushes and rebuilds.
+
 ## 2. What is done
 
 ### Phase 1 (11 November 2026)
@@ -4660,6 +4697,31 @@ Full list with sources: `docs/phase11_evaluation_record.md`, section 7.
   causeway_traffic in mode real, detection ready, the first runs succeeded.
   The API on port 8000 was not restarted. A re-score with a newer cutoff must
   name this gap.)
+  (Update, 30 November 2026 SGT, orchestrator: SECOND GAP. No collection from
+  2026-11-29 21:15:13Z to 2026-11-30 02:31:59Z, about 5.3 hours (the laptop
+  had stopped again). Docker started, collector restarted in the tab
+  "collector detection 6": guard passed on causeway_traffic in mode real,
+  detection ready, first runs succeeded.)
+  (Update, 4 December 2026 SGT, orchestrator: THIRD GAP. Last collection
+  started 2026-12-03 05:57:31Z; Docker was not running (laptop restart).
+  Collector restarted 2026-12-04 03:42:24Z in the tab "collector detection 7":
+  guard passed on causeway_traffic in mode real, detection ready, scheduler
+  started. About 21.75 hours lost.)
+  (Update, 4 December 2026 SGT, orchestrator: P12 R-4 and R-7 PREPARED, owner
+  chose R-7 (b) "Both". deploy/hosted_setup_rows.sql = read-only pg_dump
+  --data-only of model_versions (4), camera_regions (10, 7 confirmed active)
+  and historical_patterns (384) from causeway_traffic; the
+  "SET transaction_timeout" line removed. Import tested into a throwaway local
+  database (schema from causeway_traffic, then dropped): 4|7|384, serving
+  random_forest sept-nov-v1-r20261124t145947. deploy/start_hosted_worker.ps1
+  asks for the URL and JWT secret at hidden prompts, refuses local URLs,
+  checks current_database()=postgres plus auth/storage schemas, imports the
+  rows once (-ImportSetupRows, one transaction, refused if model_versions is
+  not empty), then starts the worker with APP_ENV=production,
+  IMAGE_STORAGE_DIR=backend/storage_hosted/images (gitignored) and
+  LABEL_POOL_ENABLED=false. Dry start against a .invalid host: settings checks
+  passed (app_env=production, database=postgres), stopped at connect.
+  NOT YET RUN against Supabase: owner to run it.)
 - O11-3. The detector: is the 25 November figure enough, or will you make a
   cleaner run (performance power mode and/or your own detection paused; only
   you may change these)? Were you on mains power overnight on 24 to

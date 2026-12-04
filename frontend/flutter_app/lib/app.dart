@@ -3,7 +3,9 @@ import 'dart:async';
 import 'package:causeway_traffic/config/app_info.dart';
 import 'package:causeway_traffic/core/theme.dart';
 import 'package:causeway_traffic/providers/core_providers.dart';
+import 'package:causeway_traffic/providers/theme_mode_provider.dart';
 import 'package:causeway_traffic/routing/app_router.dart';
+import 'package:causeway_traffic/widgets/glass/glass.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -50,12 +52,16 @@ class _CausewayAppState extends ConsumerState<CausewayApp> {
   Widget build(BuildContext context) {
     return MaterialApp.router(
       title: kAppName,
-      theme: buildAppTheme(),
+      theme: buildAppTheme(brightness: Brightness.light),
+      darkTheme: buildAppTheme(),
+      themeMode: ref.watch(themeModeProvider),
+      themeAnimationDuration: AppMotion.base,
       routerConfig: ref.watch(routerProvider),
       debugShowCheckedModeBanner: false,
+      // The glass background is drawn once under every route.
       builder: (context, child) => MediaQuery(
         data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true),
-        child: child ?? const SizedBox.shrink(),
+        child: AppBackground(child: child ?? const SizedBox.shrink()),
       ),
     );
   }

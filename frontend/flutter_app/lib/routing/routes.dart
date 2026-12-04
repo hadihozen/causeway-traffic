@@ -6,7 +6,10 @@ abstract final class AppRoutes {
   static const String register = '/register';
   static const String onboarding = '/onboarding';
   static const String home = '/home';
+
+  /// The Live traffic tab (the path is kept from the old Map tab).
   static const String map = '/map';
+  static const String predictions = '/predictions';
   static const String planner = '/planner';
   static const String plannerHistory = '/planner/history';
   static const String analytics = '/analytics';

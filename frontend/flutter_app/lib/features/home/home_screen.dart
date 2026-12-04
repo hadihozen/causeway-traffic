@@ -4,6 +4,7 @@ import 'package:causeway_traffic/core/app_error.dart';
 import 'package:causeway_traffic/core/fetched.dart';
 import 'package:causeway_traffic/features/home/alert_check.dart';
 import 'package:causeway_traffic/features/home/checkpoint_summary_card.dart';
+import 'package:causeway_traffic/features/home/dashboard_panels.dart';
 import 'package:causeway_traffic/models/api_codes.dart';
 import 'package:causeway_traffic/models/prediction_models.dart';
 import 'package:causeway_traffic/models/traffic_models.dart';
@@ -12,8 +13,10 @@ import 'package:causeway_traffic/providers/api_providers.dart';
 import 'package:causeway_traffic/providers/core_providers.dart';
 import 'package:causeway_traffic/providers/ui_providers.dart';
 import 'package:causeway_traffic/providers/user_settings_providers.dart';
+import 'package:causeway_traffic/routing/app_shell.dart';
 import 'package:causeway_traffic/widgets/attribution_footer.dart';
 import 'package:causeway_traffic/widgets/banners.dart';
+import 'package:causeway_traffic/widgets/glass/glass.dart';
 import 'package:causeway_traffic/widgets/state_views.dart';
 import 'package:causeway_traffic/widgets/timestamp_line.dart';
 import 'package:flutter/foundation.dart';
@@ -221,7 +224,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Causeway Traffic')),
+      appBar: AppBar(
+        title: const Text('Causeway Traffic'),
+        actions: const [AppTopActions()],
+      ),
       // UI9-6: the demonstration notice is fixed above the list, so it
       // stays on the screen when the list is scrolled.
       body: PinnedDemoNotice(
@@ -231,8 +237,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
           onRefresh: _refresh,
           child: ListView(
             physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.all(16),
-            children: _content(context),
+            // Room at the bottom for the floating navigation bar.
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+            children: [
+              PageWidth(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: _content(context),
+                ),
+              ),
+            ],
           ),
         ),
       ),
@@ -245,6 +259,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     final trafficError = _traffic.error;
     final predictionsError = _predictions.error;
     final children = <Widget>[];
+
+    DateTime? updatedAt;
+    for (final part in [traffic?.receivedAt, predictions?.receivedAt]) {
+      if (part != null && (updatedAt == null || part.isAfter(updatedAt))) {
+        updatedAt = part;
+      }
+    }
+    children.add(DashboardHeader(updatedAt: updatedAt));
 
     if (traffic != null && traffic.isOld) {
       children.add(
@@ -323,7 +345,26 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
       );
     }
 
-    children.addAll(_cards(traffic, predictions));
+    children.add(ResponsiveGrid(children: _cards(traffic, predictions)));
+    children.add(
+      LayoutBuilder(
+        builder: (context, constraints) {
+          final map = DashboardMapCard(traffic: traffic?.data);
+          final ai = AiOverviewCard(predictions: predictions);
+          if (constraints.maxWidth < 900) {
+            return Column(children: [map, ai]);
+          }
+          return Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(child: map),
+              const SizedBox(width: 12),
+              Expanded(child: ai),
+            ],
+          );
+        },
+      ),
+    );
 
     final textTheme = Theme.of(context).textTheme;
     if (traffic != null) {

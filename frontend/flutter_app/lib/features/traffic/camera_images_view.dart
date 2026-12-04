@@ -7,6 +7,7 @@ import 'package:causeway_traffic/providers/ui_providers.dart';
 import 'package:causeway_traffic/widgets/attribution_footer.dart';
 import 'package:causeway_traffic/widgets/state_views.dart';
 import 'package:causeway_traffic/widgets/timestamp_line.dart';
+import 'package:causeway_traffic/features/traffic/frame_viewer_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -179,11 +180,59 @@ class _CameraTile extends ConsumerWidget {
             const Text('No stored image from this camera yet.')
           else
             for (final image in camera.images) ...[
-              _frame(config.resolveFileUrl(image.fileUrl), imageFor),
+              _tappable(
+                context,
+                image,
+                config.resolveFileUrl(image.fileUrl),
+                _frame(config.resolveFileUrl(image.fileUrl), imageFor),
+              ),
               TimestampLine(label: 'Captured', time: image.capturedAt),
             ],
         ],
       ),
+    );
+  }
+
+  /// A tap opens the frame with its stored YOLO detections (UI redesign D3).
+  Widget _tappable(
+    BuildContext context,
+    CameraImage image,
+    String? url,
+    Widget child,
+  ) {
+    if (url == null) return child;
+    return Stack(
+      children: [
+        child,
+        Positioned.fill(
+          child: Material(
+            type: MaterialType.transparency,
+            child: InkWell(
+              key: Key('images.open.${image.id}'),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => FrameViewerScreen(
+                    image: image,
+                    imageUrl: url,
+                    cameraName: camera.description,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+        const Positioned(
+          right: 8,
+          bottom: 12,
+          child: IgnorePointer(
+            child: Chip(
+              avatar: Icon(Icons.center_focus_weak, size: 16),
+              label: Text('Detections'),
+              visualDensity: VisualDensity.compact,
+            ),
+          ),
+        ),
+      ],
     );
   }
 

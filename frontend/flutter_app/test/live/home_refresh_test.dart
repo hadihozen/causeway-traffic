@@ -129,11 +129,13 @@ void main() {
     expect(find.byType(HomeScreen), findsOneWidget);
     verify(() => apis.traffic.current()).called(1);
 
-    await tester.tap(find.byKey(const Key('nav.map')));
+    // Analytics, not Live traffic: since the UI redesign Live traffic reads
+    // GET /traffic/current itself, which is not a refresh of Home.
+    await tester.tap(find.byKey(const Key('nav.analytics')));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
     // Rule (contract SCR9-6): a hidden branch is under TickerMode(false),
-    // so no refresh while the map tab is shown.
+    // so no refresh while another tab is shown.
     await tester.pump(const Duration(seconds: 5));
     await _settle(tester);
     verifyNever(() => apis.traffic.current());

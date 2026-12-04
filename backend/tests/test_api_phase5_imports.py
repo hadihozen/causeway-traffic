@@ -482,6 +482,8 @@ def test_the_traffic_routes_are_declared_in_the_order_of_api_2() -> None:
         "/traffic/checkpoints",
         "/traffic/current",
         "/traffic/images/{image_id}/file",
+        # UI redesign (4 December 2026), also before the checkpoint routes.
+        "/traffic/images/{image_id}/detections",
         "/traffic/{checkpoint_id}/images",
         "/traffic/{checkpoint_id}/history",
         "/traffic/{checkpoint_id}",

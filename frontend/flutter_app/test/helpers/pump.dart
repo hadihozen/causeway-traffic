@@ -128,6 +128,7 @@ const List<String> kProbePaths = [
   AppRoutes.onboarding,
   AppRoutes.home,
   AppRoutes.map,
+  AppRoutes.predictions,
   AppRoutes.planner,
   AppRoutes.plannerHistory,
   AppRoutes.analytics,

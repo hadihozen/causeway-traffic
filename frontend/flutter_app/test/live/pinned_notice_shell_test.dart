@@ -76,7 +76,7 @@ void main() {
   setUpAll(registerFallbacks);
 
   testWidgets('PIN-S1 the whole app on SYNTHETIC data: the notice is pinned '
-      'on Home above the bottom bar, is not on the map, and is pinned on the '
+      'on Home above the bottom bar, is pinned on Live traffic, and is pinned on the '
       'checkpoint screen opened from a scrolled Home', (tester) async {
     setPhoneSize(tester);
     final apis = TestApis();
@@ -103,14 +103,19 @@ void main() {
     expect(expectDemoNoticePinned(tester, wholeApp: true), homeNotice);
     await scrollListToTop(tester);
 
-    // (2) The map tab: no notice on stage (contract 1.3: the map cannot
-    // know). Home stays in the tree under it, with its own notice; that is
-    // why these checks count only what is on stage.
+    // (2) The Live traffic tab (the old map tab). Since the UI redesign of
+    // 4 December 2026 it colours the markers with the measured levels of
+    // GET /traffic/current, so on SYNTHETIC data it shows its own pinned
+    // notice. Home stays in the tree under it with its own notice: more than
+    // one in the tree, one pinned on stage.
     await tester.tap(find.byKey(const Key('nav.map')));
     await _frames(tester);
     expect(find.byKey(const Key('map.view')), findsOneWidget);
-    expectNoDemoNotice(tester, wholeApp: true);
-    expect(find.byKey(kDemoNoticeKey, skipOffstage: false), findsOneWidget);
+    expectDemoNoticePinned(tester, wholeApp: true);
+    expect(
+      find.byKey(kDemoNoticeKey, skipOffstage: false),
+      findsAtLeastNWidgets(2),
+    );
     await tester.tap(find.byKey(const Key('nav.home')));
     await _frames(tester);
     expect(expectDemoNoticePinned(tester, wholeApp: true), homeNotice);
@@ -135,7 +140,10 @@ void main() {
     final detailNotice = expectDemoNoticePinned(tester, wholeApp: true);
     expect(detailNotice, homeNotice);
     // Home is still in the tree under the checkpoint screen.
-    expect(find.byKey(kDemoNoticeKey, skipOffstage: false), findsNWidgets(2));
+    expect(
+      find.byKey(kDemoNoticeKey, skipOffstage: false),
+      findsAtLeastNWidgets(2),
+    );
     await scrollListToEnd(tester);
     expect(expectDemoNoticePinned(tester, wholeApp: true), detailNotice);
 

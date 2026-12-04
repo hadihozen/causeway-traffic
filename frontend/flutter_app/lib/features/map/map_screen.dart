@@ -1,23 +1,25 @@
-import 'package:causeway_traffic/config/app_info.dart';
 import 'package:causeway_traffic/core/app_error.dart';
 import 'package:causeway_traffic/core/fetched.dart';
+import 'package:causeway_traffic/core/labels.dart';
 import 'package:causeway_traffic/core/texts.dart';
+import 'package:causeway_traffic/core/theme.dart';
+import 'package:causeway_traffic/features/traffic/camera_images_view.dart';
+import 'package:causeway_traffic/models/api_codes.dart';
 import 'package:causeway_traffic/models/traffic_models.dart';
 import 'package:causeway_traffic/providers/api_providers.dart';
-import 'package:causeway_traffic/providers/ui_providers.dart';
+import 'package:causeway_traffic/routing/app_shell.dart';
 import 'package:causeway_traffic/routing/routes.dart';
 import 'package:causeway_traffic/widgets/attribution_footer.dart';
 import 'package:causeway_traffic/widgets/banners.dart';
+import 'package:causeway_traffic/widgets/checkpoint_map.dart';
+import 'package:causeway_traffic/widgets/estimate_labels.dart';
+import 'package:causeway_traffic/widgets/glass/glass.dart';
+import 'package:causeway_traffic/widgets/level_chip.dart';
 import 'package:causeway_traffic/widgets/state_views.dart';
+import 'package:causeway_traffic/widgets/timestamp_line.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:latlong2/latlong.dart';
-
-/// The map's first view: the Causeway and the Second Link (MP9-2 (P)).
-const LatLng _initialCenter = LatLng(1.41, 103.70);
-const double _initialZoom = 10.5;
 
 /// The checkpoint list of the map, loaded once when the screen opens
 /// (MP9-1). Private to the map feature (FL9-4).
@@ -26,16 +28,41 @@ final _checkpointListProvider =
       (ref) => ref.watch(trafficApiProvider).checkpoints(),
     );
 
-/// Where the four checkpoints are (contract 6.10). The map shows positions
-/// only, no figure, so it needs no timestamp (C9-17). Tiles come from
-/// OpenStreetMap with the app's own User-Agent; nothing is pre-loaded or
-/// stored for offline use.
-class MapScreen extends ConsumerWidget {
+/// The measured traffic now (marker colours and the selected panel).
+final _trafficProvider = FutureProvider.autoDispose<Fetched<TrafficCurrent>>(
+  (ref) => ref.watch(trafficApiProvider).current(),
+);
+
+/// The Live traffic screen: the interactive checkpoint map coloured by the
+/// measured level, the selected checkpoint's readings and its newest camera
+/// frames. Markers show positions from OpenStreetMap and, when the traffic
+/// answer is there, the measured level with its time (C9-17 now carries a
+/// timestamp, "Levels measured at ...").
+class MapScreen extends ConsumerStatefulWidget {
   const MapScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<MapScreen> createState() => _MapScreenState();
+}
+
+class _MapScreenState extends ConsumerState<MapScreen> {
+  String? _selected;
+
+  Future<void> _refresh() async {
+    ref
+      ..invalidate(_checkpointListProvider)
+      ..invalidate(_trafficProvider);
+    try {
+      await ref.read(_trafficProvider.future);
+    } catch (_) {
+      // Shown in the panel.
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final answer = ref.watch(_checkpointListProvider);
+    final traffic = ref.watch(_trafficProvider);
     final Widget body;
     if (answer.isLoading) {
       body = const _Centered(child: LoadingState());
@@ -54,11 +81,162 @@ class MapScreen extends ConsumerWidget {
                 message: 'No checkpoints are set up on the server.',
               ),
             )
-          : _MapView(fetched: fetched);
+          : _layout(context, fetched, traffic);
     }
+    final shown = traffic.value;
     return Scaffold(
-      appBar: AppBar(title: const Text('Map')),
-      body: body,
+      appBar: AppBar(
+        title: const Text('Live traffic'),
+        actions: const [AppTopActions()],
+      ),
+      body: PinnedDemoNotice(
+        show: shown != null && isSyntheticSource(shown.data.dataSource),
+        child: body,
+      ),
+    );
+  }
+
+  Widget _layout(
+    BuildContext context,
+    Fetched<CheckpointList> list,
+    AsyncValue<Fetched<TrafficCurrent>> traffic,
+  ) {
+    final checkpoints = list.data.checkpoints;
+    final selected = _selected ?? checkpoints.first.code;
+    final current = traffic.value;
+    final levels = <String, String?>{
+      for (final c in current?.data.checkpoints ?? const <CheckpointTraffic>[])
+        c.checkpointCode: worstLevel(c),
+    };
+    CheckpointInfo info = checkpoints.first;
+    for (final c in checkpoints) {
+      if (c.code == selected) info = c;
+    }
+    CheckpointTraffic? selectedTraffic;
+    for (final c in current?.data.checkpoints ?? const <CheckpointTraffic>[]) {
+      if (c.checkpointCode == selected) selectedTraffic = c;
+    }
+
+    final map = ClipRRect(
+      borderRadius: BorderRadius.circular(AppRadius.md),
+      child: CheckpointMap(
+        checkpoints: checkpoints,
+        levels: levels,
+        selected: selected,
+        onSelect: (code) => setState(() => _selected = code),
+      ),
+    );
+
+    final panel = <Widget>[
+      if (list.isOld)
+        OldDataBanner(subject: 'checkpoint list', receivedAt: list.receivedAt),
+      if (current != null)
+        TimestampLine(
+          label: 'Levels measured, received',
+          time: current.receivedAt,
+          isOld: current.isOld,
+        ),
+      Padding(
+        padding: const EdgeInsets.symmetric(vertical: AppSpace.sm),
+        child: Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final c in checkpoints)
+              ChoiceChip(
+                key: Key('live.cp.${c.code}'),
+                avatar: Icon(
+                  Icons.circle,
+                  size: 12,
+                  color: levelColor(levels[c.code]),
+                ),
+                label: Text(c.name),
+                selected: c.code == selected,
+                onSelected: (_) => setState(() => _selected = c.code),
+              ),
+          ],
+        ),
+      ),
+      _SelectedPanel(
+        info: info,
+        traffic: selectedTraffic,
+        error: traffic.hasError ? asAppError(traffic.error!) : null,
+        loading: traffic.isLoading,
+        isOld: current?.isOld ?? false,
+      ),
+      GlassCard(
+        key: const Key('live.cameras'),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const SectionHeader(
+              icon: Icons.photo_camera_outlined,
+              title: 'Camera images',
+              subtitle: 'Newest stored LTA frame per camera',
+            ),
+            if (info.hasCameraCoverage)
+              CameraImagesView(
+                key: Key('live.images.$selected'),
+                code: selected,
+              )
+            else
+              PairedEstimateLabel(
+                sourceCheckpoint: info.pairedCheckpoint?.code,
+              ),
+          ],
+        ),
+      ),
+      const SizedBox(height: AppSpace.sm),
+      const Text(AppTexts.mapPositionsNote, softWrap: true),
+      const SizedBox(height: 4),
+      const Text(
+        'Tap a checkpoint to see its traffic. JB_CIQ and '
+        'SECOND_LINK have no camera.',
+        softWrap: true,
+      ),
+      const AttributionFooter(sources: [Attribution.openStreetMap]),
+    ];
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        if (constraints.maxWidth >= 900) {
+          return Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(flex: 3, child: map),
+                const SizedBox(width: AppSpace.lg),
+                Expanded(
+                  flex: 2,
+                  child: RefreshIndicator(
+                    onRefresh: _refresh,
+                    child: ListView(
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      children: panel,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          );
+        }
+        return RefreshIndicator(
+          key: const Key('live.refresh'),
+          onRefresh: _refresh,
+          child: ListView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+            children: [
+              SizedBox(
+                height: (constraints.maxHeight * 0.45).clamp(260, 420),
+                child: map,
+              ),
+              ...panel,
+            ],
+          ),
+        );
+      },
     );
   }
 }
@@ -80,133 +258,164 @@ class _Centered extends StatelessWidget {
   }
 }
 
-/// The map with one marker per checkpoint, and the notes under it.
-class _MapView extends ConsumerWidget {
-  const _MapView({required this.fetched});
+/// The selected checkpoint: what the cameras measured per direction.
+class _SelectedPanel extends StatelessWidget {
+  const _SelectedPanel({
+    required this.info,
+    required this.traffic,
+    required this.error,
+    required this.loading,
+    required this.isOld,
+  });
 
-  final Fetched<CheckpointList> fetched;
+  final CheckpointInfo info;
+  final CheckpointTraffic? traffic;
+  final AppError? error;
+  final bool loading;
+  final bool isOld;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final tilesEnabled = ref.watch(osmTilesEnabledProvider);
-    final checkpoints = fetched.data.checkpoints;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        if (fetched.isOld)
-          OldDataBanner(
-            subject: 'checkpoint list',
-            receivedAt: fetched.receivedAt,
-          ),
-        Expanded(
-          flex: 3,
-          child: FlutterMap(
-            key: const Key('map.view'),
-            options: const MapOptions(
-              initialCenter: _initialCenter,
-              initialZoom: _initialZoom,
-            ),
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    final p = AppPalette.of(context);
+    final List<Widget> body;
+    if (loading) {
+      body = const [SkeletonBox(height: 90)];
+    } else if (error != null) {
+      body = [
+        Text(
+          'Measured traffic could not be loaded: ${error!.userMessage}',
+          softWrap: true,
+        ),
+      ];
+    } else if (traffic == null) {
+      body = [const Text('No measured traffic for this checkpoint.')];
+    } else {
+      body = [
+        ResponsiveGrid(
+          minItemWidth: 220,
+          spacing: AppSpace.sm,
+          children: [
+            for (final d in traffic!.directions)
+              _DirectionTile(d: d, isOld: isOld),
+          ],
+        ),
+      ];
+    }
+    return GlassCard(
+      key: Key('live.panel.${info.code}'),
+      accent: levelColor(worstLevel(traffic)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
             children: [
-              if (tilesEnabled)
-                TileLayer(
-                  urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                  userAgentPackageName: kAppId,
-                ),
-              MarkerLayer(
-                markers: [
-                  for (final checkpoint in checkpoints)
-                    Marker(
-                      point: LatLng(checkpoint.latitude, checkpoint.longitude),
-                      width: 120,
-                      height: 56,
-                      child: _MarkerBody(checkpoint: checkpoint),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(info.name, style: t.titleMedium, softWrap: true),
+                    Text(
+                      '${info.code} · ${info.crossing == 'CAUSEWAY'
+                          ? 'Causeway'
+                          : info.crossing == 'SECOND_LINK'
+                          ? 'Second Link'
+                          : info.crossing}',
+                      style: t.bodySmall?.copyWith(color: p.textMuted),
                     ),
-                ],
-              ),
-              // Always visible: scaled down on a narrow screen, never cut off.
-              const Align(
-                alignment: Alignment.bottomRight,
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: SimpleAttributionWidget(
-                    source: Text('OpenStreetMap contributors'),
-                  ),
+                  ],
                 ),
+              ),
+              TextButton.icon(
+                key: Key('live.details.${info.code}'),
+                onPressed: () => context.push(AppRoutes.checkpoint(info.code)),
+                icon: const Icon(Icons.arrow_forward_rounded, size: 18),
+                iconAlignment: IconAlignment.end,
+                label: const Text('Details'),
               ),
             ],
           ),
-        ),
-        Flexible(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: const [
-                Text(AppTexts.mapPositionsNote, softWrap: true),
-                SizedBox(height: 4),
-                Text(
-                  'Tap a checkpoint to see its traffic. JB_CIQ and '
-                  'SECOND_LINK have no camera.',
-                  softWrap: true,
-                ),
-                AttributionFooter(sources: [Attribution.openStreetMap]),
-              ],
-            ),
-          ),
-        ),
-      ],
+          const SizedBox(height: AppSpace.sm),
+          ...body,
+        ],
+      ),
     );
   }
 }
 
-/// A checkpoint marker: a camera icon where cameras exist, a pin where they
-/// do not, and the checkpoint code. Tap to open the checkpoint.
-class _MarkerBody extends StatelessWidget {
-  const _MarkerBody({required this.checkpoint});
+class _DirectionTile extends StatelessWidget {
+  const _DirectionTile({required this.d, required this.isOld});
 
-  final CheckpointInfo checkpoint;
+  final DirectionTraffic d;
+  final bool isOld;
 
   @override
   Widget build(BuildContext context) {
-    final code = checkpoint.code;
-    final colors = Theme.of(context).colorScheme;
-    return GestureDetector(
-      key: Key('map.marker.$code'),
-      behavior: HitTestBehavior.opaque,
-      onTap: () => context.push(AppRoutes.checkpoint(code)),
-      // Scaled down, never cut off, when a large font does not fit the box.
-      child: FittedBox(
-        fit: BoxFit.scaleDown,
-        child: _markerColumn(code, colors),
+    final t = Theme.of(context).textTheme;
+    final p = AppPalette.of(context);
+    final pe = d.pairedEstimate;
+    final level = d.congestionLevel ?? pe?.congestionLevel;
+    final counts = d.counts;
+    final density = d.vehicleDensity;
+    final observedTo = d.observedTo ?? pe?.observedTo;
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: p.glassFill,
+        borderRadius: BorderRadius.circular(AppRadius.sm),
+        border: Border.all(color: p.glassBorder),
       ),
-    );
-  }
-
-  Widget _markerColumn(String code, ColorScheme colors) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(
-          checkpoint.hasCameraCoverage ? Icons.videocam : Icons.place,
-          size: 28,
-          color: colors.primary,
-        ),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
-          decoration: BoxDecoration(
-            color: Colors.white.withValues(alpha: 0.85),
-            borderRadius: BorderRadius.circular(4),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            directionLabel(d.direction),
+            style: t.titleSmall,
+            softWrap: true,
           ),
-          child: Text(
-            code,
-            style: const TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.bold,
-              color: Colors.black,
+          const SizedBox(height: 6),
+          if (level != null)
+            LevelChip(level: level)
+          else
+            Text(
+              AppTexts.noLevel(
+                d.levelUnavailableReason ?? pe?.levelUnavailableReason,
+              ),
+              softWrap: true,
             ),
-          ),
-        ),
-      ],
+          if (pe != null)
+            PairedEstimateLabel(sourceCheckpoint: pe.sourceCheckpoint),
+          if (counts != null) ...[
+            const SizedBox(height: 6),
+            Text(
+              AppTexts.vehicles(
+                counts.total,
+                lowerBound: d.countsAreLowerBound == true,
+              ),
+            ),
+            Text(AppTexts.vehiclesByType(counts), style: t.bodySmall),
+          ],
+          if (density != null) ...[
+            const SizedBox(height: 6),
+            Text(
+              'Road covered by vehicles: ${(density * 100).round()}%',
+              style: t.bodySmall,
+            ),
+            const SizedBox(height: 4),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(4),
+              child: LinearProgressIndicator(
+                value: density.clamp(0, 1),
+                minHeight: 6,
+                color: levelColor(level),
+                backgroundColor: p.glassBorder,
+              ),
+            ),
+          ],
+          if (observedTo != null)
+            TimestampLine(label: 'Observed', time: observedTo, isOld: isOld),
+        ],
+      ),
     );
   }
 }

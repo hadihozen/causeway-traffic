@@ -93,6 +93,13 @@ void main() {
       find.textContaining('OpenStreetMap contributors'),
       findsAtLeastNWidgets(1),
     );
+    // Since the UI redesign the notes sit under the selected checkpoint's
+    // panel and camera images: scroll down to them.
+    await tester.scrollUntilVisible(
+      find.text('Map data: OpenStreetMap contributors (ODbL)'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(
       find.text('Map data: OpenStreetMap contributors (ODbL)'),
       findsOneWidget,
@@ -119,7 +126,7 @@ void main() {
     expect(find.byType(TileLayer), findsNothing);
   });
 
-  testWidgets('T9L-21 tapping the TUAS marker opens its checkpoint '
+  testWidgets('T9L-21 tapping the TUAS marker selects it and Details opens its checkpoint '
       '(rule MP9-2, NV9-6)', (tester) async {
     answerCheckpoints(sampleBody('EMPTY_TEST_DB__traffic_checkpoints'));
     await _pumpMap(tester, apis);
@@ -129,8 +136,13 @@ void main() {
       of: find.byKey(const Key('map.marker.TUAS')),
       matching: find.text('TUAS'),
     );
-    // Rule (contract MP9-2): tap -> context.push(AppRoutes.checkpoint(code)).
+    // Rule (contract MP9-2, as changed by the UI redesign): a tap selects
+    // the checkpoint (its panel opens); "Details" pushes its screen.
     await tester.tap(label);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.byKey(const Key('live.panel.TUAS')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('live.details.TUAS')));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('route: /checkpoint/TUAS'), findsOneWidget);

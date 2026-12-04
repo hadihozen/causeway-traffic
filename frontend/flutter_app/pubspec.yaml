@@ -38,3 +38,18 @@ dependency_overrides:
 
 flutter:
   uses-material-design: true
+
+  # Inter 4.1 (rsms/inter release, SIL Open Font License 1.1, assets/fonts/inter/OFL.txt).
+  # Bundled so the phone never fetches fonts at run time (UI redesign decision D1).
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/inter/Inter-Regular.ttf
+        - asset: assets/fonts/inter/Inter-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/inter/Inter-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/inter/Inter-Bold.ttf
+          weight: 700
+  assets:
+    - assets/fonts/inter/OFL.txt

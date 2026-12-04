@@ -1,7 +1,9 @@
 import 'package:causeway_traffic/core/app_error.dart';
 import 'package:causeway_traffic/core/texts.dart';
 import 'package:causeway_traffic/providers/session_provider.dart';
+import 'package:causeway_traffic/core/theme.dart';
 import 'package:causeway_traffic/routing/routes.dart';
+import 'package:causeway_traffic/widgets/glass/glass.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -19,7 +21,9 @@ class WelcomeScreen extends ConsumerWidget {
     final message = _signOutMessage(session);
     return Scaffold(
       appBar: AppBar(title: const Text('Causeway Traffic')),
-      body: SafeArea(child: _WelcomeBody(message: message)),
+      body: SafeArea(
+        child: PageWidth(maxWidth: 520, child: _WelcomeBody(message: message)),
+      ),
     );
   }
 }
@@ -83,11 +87,50 @@ class _WelcomeBodyState extends ConsumerState<_WelcomeBody> {
     return ListView(
       padding: const EdgeInsets.all(24),
       children: [
+        const Center(
+          child: GradientIcon(icon: Icons.traffic_rounded, size: 72),
+        ),
+        const SizedBox(height: 16),
         Text(
-          'Congestion estimates for the Woodlands and Tuas crossings between '
-          'Singapore and Johor.',
+          'Causeway AI',
+          textAlign: TextAlign.center,
+          style: textTheme.headlineMedium,
+        ),
+        const SizedBox(height: 4),
+        Text(
+          'Traffic intelligence for the Johor-Singapore checkpoints',
+          textAlign: TextAlign.center,
           softWrap: true,
-          style: textTheme.titleMedium,
+          style: textTheme.bodyMedium?.copyWith(
+            color: AppPalette.of(context).textMuted,
+          ),
+        ),
+        const SizedBox(height: 20),
+        GlassCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Congestion estimates for the Woodlands and Tuas crossings '
+                'between Singapore and Johor.',
+                softWrap: true,
+                style: textTheme.titleMedium,
+              ),
+              const SizedBox(height: 12),
+              const _Feature(
+                icon: Icons.sensors,
+                text: 'Levels measured from LTA traffic cameras',
+              ),
+              const _Feature(
+                icon: Icons.auto_awesome,
+                text: 'AI forecasts up to two hours ahead',
+              ),
+              const _Feature(
+                icon: Icons.route,
+                text: 'Compare crossings before you leave',
+              ),
+            ],
+          ),
         ),
         if (message != null) ...[
           const SizedBox(height: 16),
@@ -138,6 +181,27 @@ class _WelcomeBodyState extends ConsumerState<_WelcomeBody> {
         const SizedBox(height: 24),
         Text(AppTexts.guestLimits, softWrap: true, style: textTheme.bodySmall),
       ],
+    );
+  }
+}
+
+class _Feature extends StatelessWidget {
+  const _Feature({required this.icon, required this.text});
+
+  final IconData icon;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(
+        children: [
+          Icon(icon, size: 18, color: AppAccents.cyan),
+          const SizedBox(width: 10),
+          Expanded(child: Text(text, softWrap: true)),
+        ],
+      ),
     );
   }
 }

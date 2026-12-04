@@ -1,5 +1,6 @@
 import 'package:causeway_traffic/core/texts.dart';
 import 'package:causeway_traffic/providers/core_providers.dart';
+import 'package:causeway_traffic/routing/app_shell.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -15,7 +16,10 @@ class AboutScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final originText = ref.watch(apiConfigProvider).originText;
     return Scaffold(
-      appBar: AppBar(title: const Text('About and data sources')),
+      appBar: AppBar(
+        title: const Text('About and data sources'),
+        actions: const [AppTopActions()],
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

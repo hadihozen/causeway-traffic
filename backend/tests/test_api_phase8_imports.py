@@ -434,8 +434,8 @@ def test_p8a61_openapi_lists_43_endpoints_on_39_paths_under_eight_tags(
     }
 
     # Rule (contract API8-7): 43 endpoints on 39 paths under 8 tags.
-    assert len(paths) == 39
-    assert len(operations_of(openapi_document)) == 43
+    assert len(paths) == 40  # + the detections endpoint (UI redesign D3)
+    assert len(operations_of(openapi_document)) == 44
     assert tags == {
         "health",
         "auth",

@@ -10,6 +10,8 @@ import 'package:causeway_traffic/providers/core_providers.dart';
 import 'package:causeway_traffic/providers/session_provider.dart';
 import 'package:causeway_traffic/providers/user_settings_providers.dart';
 import 'package:causeway_traffic/routing/routes.dart';
+import 'package:causeway_traffic/routing/app_shell.dart';
+import 'package:causeway_traffic/providers/theme_mode_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -134,12 +136,17 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final nameError = _nameError;
     final serverMode = _serverModeText(health);
     return Scaffold(
-      appBar: AppBar(title: const Text('Settings')),
+      appBar: AppBar(
+        title: const Text('Settings'),
+        actions: const [AppTopActions()],
+      ),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
           if (signedIn != null)
             ..._accountPart(context, signedIn.isGuest, signedIn.user),
+          const SizedBox(height: 16),
+          const _AppearanceSetting(),
           const SizedBox(height: 16),
           TextField(
             key: const Key('settings.displayName'),
@@ -274,5 +281,46 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       );
     }
     return null;
+  }
+}
+
+/// Appearance: follow the phone, always dark, or always light.
+class _AppearanceSetting extends ConsumerWidget {
+  const _AppearanceSetting();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final mode = ref.watch(themeModeProvider);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('Appearance', style: Theme.of(context).textTheme.titleSmall),
+        const SizedBox(height: 8),
+        SegmentedButton<ThemeMode>(
+          key: const Key('settings.theme'),
+          showSelectedIcon: false,
+          segments: const [
+            ButtonSegment(
+              value: ThemeMode.system,
+              icon: Icon(Icons.phone_android_outlined),
+              label: Text('System'),
+            ),
+            ButtonSegment(
+              value: ThemeMode.dark,
+              icon: Icon(Icons.dark_mode_outlined),
+              label: Text('Dark'),
+            ),
+            ButtonSegment(
+              value: ThemeMode.light,
+              icon: Icon(Icons.light_mode_outlined),
+              label: Text('Light'),
+            ),
+          ],
+          selected: {mode},
+          onSelectionChanged: (s) =>
+              ref.read(themeModeProvider.notifier).set(s.first),
+        ),
+      ],
+    );
   }
 }

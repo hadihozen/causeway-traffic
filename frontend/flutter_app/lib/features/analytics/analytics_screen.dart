@@ -21,6 +21,7 @@ import 'package:causeway_traffic/widgets/banners.dart';
 import 'package:causeway_traffic/widgets/estimate_labels.dart';
 import 'package:causeway_traffic/widgets/state_views.dart';
 import 'package:causeway_traffic/widgets/timestamp_line.dart';
+import 'package:causeway_traffic/routing/app_shell.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -174,7 +175,10 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
         answer != null &&
         (answer.notice != null || isSyntheticSource(answer.dataSource));
     return Scaffold(
-      appBar: AppBar(title: const Text('Analytics')),
+      appBar: AppBar(
+        title: const Text('Analytics'),
+        actions: const [AppTopActions()],
+      ),
       // The demonstration notice is fixed above the list, so it stays on
       // the screen when the list is scrolled.
       body: PinnedDemoNotice(
@@ -185,7 +189,7 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
           onRefresh: _onRefresh,
           child: ListView(
             physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
             children: [
               if (fetched != null) ..._banners(fetched),
               _selectors(),

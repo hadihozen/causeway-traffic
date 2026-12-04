@@ -935,13 +935,14 @@ void main() {
         tester,
         endOfList: footer,
       );
-      // At the end of the list invented figures are in view (a home.dir
-      // section), together with the notice.
+      // At the end of the list invented figures are in view (since the UI
+      // redesign: the AI overview panel with its forecast figures),
+      // together with the notice.
       await scrollListToEnd(tester);
       expect(
-        isInListView(tester, findKeyStartingWith('home.dir.'), notice),
+        isInListView(tester, find.byKey(const Key('home.ai')), notice),
         isTrue,
-        reason: 'a direction section is in view at the end of the list',
+        reason: 'the AI overview is in view at the end of the list',
       );
       expect(expectDemoNoticePinned(tester), notice);
     });

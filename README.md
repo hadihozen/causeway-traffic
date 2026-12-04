@@ -1629,6 +1629,66 @@ Update, 25 November 2026, evening: after the work "Demonstration notice
 pinned" `flutter test` runs 856 tests in 40 test files (`01:18 +856: All
 tests passed!`, 19:42 SGT). `flutter analyze`: `No issues found!`.
 
+## The glass UI redesign (4 December 2026)
+
+The app was given a new look on 4 December 2026 at the owner's request
+(proposal and decisions: [docs/ui_redesign_proposal.md](docs/ui_redesign_proposal.md)).
+The data layer, the API calls and the honesty rules did not change; the
+screens were rebuilt on a new design system.
+
+- **Design system** (`lib/core/theme/`, `lib/widgets/glass/`): dark navy by
+  default with a light mode (System / Dark / Light in Settings, and a toggle
+  in the top bar; the choice is saved on the phone). Translucent "glass"
+  cards; real blur only on the floating navigation bar. Congestion levels are
+  coloured pills with a word AND an icon; the text on every level colour
+  reaches WCAG AA (checked by a test). Font: Inter 4.1, bundled in
+  `assets/fonts/inter` (SIL Open Font License, `OFL.txt` beside it); the phone
+  never fetches fonts.
+- **Navigation**: five tabs, Dashboard, Live traffic, Predictions, Planner,
+  Analytics. Phones get a floating bottom bar; from 600 px wide a side rail,
+  from 1024 px a full side bar. The top bar has Alerts, the light/dark toggle
+  and the account button (Profile and settings).
+- **Dashboard**: greeting and update time, one glass card per checkpoint
+  (measured now and the forecast, both directions), a checkpoint map coloured
+  by the measured level, and an AI overview (next forecast, confidence,
+  waiting time, model status, and a chart of the measured levels of the last
+  6 hours followed by the forecast steps, dashed).
+- **Live traffic** (the old Map tab, same path `/map`): interactive map with
+  zoom buttons, checkpoint chips, the selected checkpoint's measured
+  readings (level, vehicle counts by type, share of road covered) and its
+  newest camera frames. Tapping a frame opens a zoomable viewer that draws
+  the **vehicle boxes the detector stored for that frame** and the camera
+  regions (new read-only endpoint, below).
+- **Predictions** (new tab): checkpoint, direction and horizon (+30, +60,
+  +120 min, as the API gives them); level, confidence, waiting time (or why
+  there is none), basis, model and data freshness; "Plan for another date or
+  time" opens the planner, the only endpoint that forecasts for a chosen
+  departure time.
+- Unchanged honesty: no waiting time is shown unless the API gives one;
+  JB_CIQ and SECOND_LINK stay labelled paired estimates; synthetic answers
+  keep the pinned "Demonstration data - not real traffic" notice (Live
+  traffic now shows it too, because it now shows measured levels); the
+  planner has no start address, destination or travel time (decision D2).
+
+**New endpoint (decision D3):** `GET /api/v1/traffic/images/{image_id}/detections`,
+public and read-only. It returns the boxes the worker already stored in
+`traffic_records.detections` for one frame, per camera region, as fractions
+of the frame, with the vehicle type and the detector's score. An unknown id
+or a frame that may not be shown is the same 404 as the image file endpoint.
+The API now has **44 endpoints on 40 paths**.
+
+**Checked on 4 December 2026:** 900 Flutter tests pass (886 earlier ones,
+some updated for the new navigation, and 14 new in
+`test/redesign/redesign_test.dart`: theme contrast, the Predictions screen,
+the dashboard at 360, 768 and 1366 px with no overflow, the detection viewer,
+the light/dark toggle); `flutter analyze` clean. Backend: the new endpoint's
+tests pass on the test database. The app was run on the emulator
+`causeway_api35` against the **demonstration API (synthetic data)** only:
+welcome, onboarding, dashboard, Live traffic, Predictions and light mode were
+looked at on screen. **Not yet checked:** a physical phone, the real API, a
+tablet or desktop device (only widget tests at those widths), and iPhone
+(needs a Mac).
+
 ## Running the end-to-end check (Phase 10)
 
 One command runs the 14 steps of the roadmap in order (PostgreSQL verified

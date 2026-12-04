@@ -33,6 +33,7 @@ htmlcov/
 # (Patterns end in /* rather than / so the .gitkeep files can be re-included;
 # Git cannot re-include a file whose parent directory is itself ignored.)
 backend/storage/
+backend/storage_hosted/
 ml/data/raw/*
 ml/data/interim/*
 ml/data/processed/*

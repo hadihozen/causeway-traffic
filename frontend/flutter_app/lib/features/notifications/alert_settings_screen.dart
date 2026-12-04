@@ -7,6 +7,7 @@ import 'package:causeway_traffic/models/user_models.dart';
 import 'package:causeway_traffic/providers/core_providers.dart';
 import 'package:causeway_traffic/providers/user_settings_providers.dart';
 import 'package:causeway_traffic/widgets/state_views.dart';
+import 'package:causeway_traffic/routing/app_shell.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -214,7 +215,10 @@ class _AlertSettingsScreenState extends ConsumerState<AlertSettingsScreen>
     }
     final permitted = _permitted;
     return Scaffold(
-      appBar: AppBar(title: const Text('Alerts')),
+      appBar: AppBar(
+        title: const Text('Alerts'),
+        actions: const [AppTopActions()],
+      ),
       body: ListView(
         padding: const EdgeInsets.symmetric(vertical: 16),
         children: [
