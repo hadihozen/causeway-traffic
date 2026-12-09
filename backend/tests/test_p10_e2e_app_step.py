@@ -138,7 +138,7 @@ def home_texts(vehicles: str = "Vehicles: 2") -> list[str]:
         f"Detector: provisional; accuracy: {DETECTOR_ACCURACY}.",
         "Forecast",
         "30-minute forecast",
-        "Congestion: High",
+        "Congestion: Heavy",
         "Confidence: Low",
         NULL_WAIT,
         "For: 25 Nov 2026, 00:45 SGT",
@@ -183,7 +183,7 @@ def test_t10e07_the_expected_lines_come_from_one_snapshot() -> None:
         "Confidence: not rated for camera counts.",
         f"Detector: provisional; accuracy: {DETECTOR_ACCURACY}.",
         "30-minute forecast",
-        "Congestion: High",
+        "Congestion: Heavy",
         "Confidence: Low",
         "For: 25 Nov 2026, 00:45 SGT",
         "Forecast made: 25 Nov 2026, 00:22 SGT",
@@ -234,7 +234,7 @@ def changed(old: str, new: str, *, which: int = 0) -> list[str]:
         # the measured level chip shows another level than the API gave
         (changed("Congestion: Low", "Congestion: Severe"), ["missing", "Congestion: Low"]),
         # the forecast class, its confidence and its For time
-        (changed("Congestion: High", "Congestion: Moderate"), ["Congestion: Moderate"]),
+        (changed("Congestion: Heavy", "Congestion: Moderate"), ["Congestion: Moderate"]),
         (changed("Confidence: Low", "Confidence: High"), ["Confidence: High", "not in the API"]),
         (changed("For: 25 Nov 2026, 00:45 SGT", "For: 25 Nov 2026, 01:15 SGT"), ["For: 25 Nov"]),
         # another forecast step than the 30-minute one
@@ -264,8 +264,8 @@ def test_t10e07_a_changed_level_class_confidence_or_time_fails(
 
 
 def test_t10e07_the_two_levels_cannot_change_places() -> None:
-    # measured Low and forecast High on screen as measured High and forecast Low
-    texts = changed("Congestion: Low", "Congestion: High")
+    # measured Low and forecast Heavy on screen as measured Heavy and forecast Low
+    texts = changed("Congestion: Low", "Congestion: Heavy")
     texts = ["Congestion: Low" if index == 9 else text for index, text in enumerate(texts)]
     problem = app_step.home_problem(printed(TUAS__SG_TO_MY=texts), traffic(), predictions())
     assert problem == "TUAS SG_TO_MY: the lines on screen are not in the order of the API's values"
@@ -479,6 +479,31 @@ def test_t10e08_step12_rule(tmp_path: Path) -> None:
     assert good.result == "pass" and good.note == note
     assert any("test_mode_p10_madeup_01_home.png" in line for line in good.evidence)
     assert any("test_mode_p10_madeup_07_checkpoint_detail.png" in line for line in good.evidence)
+    # R26 (review of 9 December 2026): the record names the screen that was really compared.
+    # The cards are on the page "All checkpoints" now; the new Home is not compared at all.
+    assert app_step.COMPARED_PAGE == "All checkpoints"
+    for pair in (("WOODLANDS", "SG_TO_MY"), ("TUAS", "MY_TO_SG")):
+        assert any(
+            line.startswith(f"All checkpoints {pair[0]} {pair[1]}: ") for line in good.evidence
+        )
+    assert any(
+        line.startswith("The page All checkpoints (opened from Home) equals the API (snapshot 1")
+        for line in good.evidence
+    )
+    assert any(
+        "the app showed the page All checkpoints (opened from Home) (RUN/samples_home)" in line
+        for line in good.evidence
+    )
+    # no line says that Home was compared or shown
+    assert not any(line.startswith("Home ") for line in good.evidence)
+    assert not any("showed Home" in line for line in good.evidence)
+    # the picture keeps its file name; the line after it says what it shows
+    shot_line = good.evidence.index("screenshot: test_mode_p10_madeup_01_home.png")
+    assert good.evidence[shot_line + 1] == app_step.HOME_SHOT_NOTE
+    assert app_step.HOME_SHOT_NOTE == (
+        "the picture 01_home shows the page All checkpoints, one tap from Home; the new Home "
+        "screen (the journey cards, the total and the chart) is not compared in this step"
+    )
     # without an emulator the result is not_run, never pass
     none = app_step.rule_step12(emulator=False, app_run=None, extra_snapshots=[], levels_note=note)
     assert none.result == "not_run" and none.note == "no emulator was given"
@@ -1017,12 +1042,24 @@ def test_t10e06_steps_12_to_14_through_the_app(tmp_path: Path) -> None:
     # the second guard ran before the integration test was started (G10-4)
     guards = [call for call in fake.runs if call["command"][-1].endswith("child_guard.py")]
     assert len(guards) == 2
-    # the answers Home was compared with are saved (read when the app showed Home)
+    # the answers the page "All checkpoints" was compared with are saved (read when the app
+    # showed that page; the folder and the file names keep the word "home")
     saved = sorted(path.name for path in (tmp_path / "madeup_app" / "samples_home").iterdir())
     assert saved == [
         "P10_TEST_MADEUP__home_snapshot_1__predictions_current.json",
         "P10_TEST_MADEUP__home_snapshot_1__traffic_current.json",
     ]
+    # R26: what the record says was done and read names that page, not Home
+    assert run.record.step(12).what == (
+        "The app on the emulator; the page All checkpoints (opened from Home) compared with the API"
+    )
+    for name in saved:
+        content = json.loads(
+            (tmp_path / "madeup_app" / "samples_home" / name).read_text(encoding="ascii")
+        )
+        assert content["read"] == (
+            "by the helper when the app showed the page All checkpoints (step 12)"
+        )
     evidence = " ".join(run.record.step(12).evidence)
     assert "RUN/samples_home" in evidence and steps.SHOTS_SENTENCE in evidence
     assert steps.SHOTS_SENTENCE in run.record.step(13).evidence

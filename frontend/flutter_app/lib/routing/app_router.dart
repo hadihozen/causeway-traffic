@@ -1,4 +1,5 @@
 import 'package:causeway_traffic/features/analytics/analytics_screen.dart';
+import 'package:causeway_traffic/features/analytics/waiting_analytics_screen.dart';
 import 'package:causeway_traffic/features/authentication/login_screen.dart';
 import 'package:causeway_traffic/features/authentication/register_screen.dart';
 import 'package:causeway_traffic/features/authentication/welcome_screen.dart';
@@ -7,6 +8,8 @@ import 'package:causeway_traffic/features/map/map_screen.dart';
 import 'package:causeway_traffic/features/notifications/alert_settings_screen.dart';
 import 'package:causeway_traffic/features/observations/report_screen.dart';
 import 'package:causeway_traffic/features/onboarding/onboarding_screen.dart';
+import 'package:causeway_traffic/features/overview/overview_screen.dart';
+import 'package:causeway_traffic/features/planner/journey_planner_screen.dart';
 import 'package:causeway_traffic/features/planner/plan_detail_screen.dart';
 import 'package:causeway_traffic/features/planner/plan_history_screen.dart';
 import 'package:causeway_traffic/features/planner/planner_screen.dart';
@@ -97,6 +100,21 @@ GoRouter buildRouter(Ref ref) {
         builder: (context, state) =>
             CheckpointDetailScreen(code: state.pathParameters['code']!),
       ),
+      // Three pages pushed from Home, above the shell (no bottom bar): the
+      // Home tab stays below them. Their only top-bar control is the back
+      // arrow.
+      GoRoute(
+        path: AppRoutes.map,
+        builder: (context, state) => const MapScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.predictions,
+        builder: (context, state) => const PredictionsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.overview,
+        builder: (context, state) => const OverviewScreen(),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
             AppShell(navigationShell: navigationShell),
@@ -109,27 +127,22 @@ GoRouter buildRouter(Ref ref) {
               ),
             ],
           ),
+          // Branch 1: the waiting-time analytics of the chosen journey.
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: AppRoutes.map,
-                builder: (context, state) => const MapScreen(),
+                path: AppRoutes.analytics,
+                builder: (context, state) => const WaitingAnalyticsScreen(),
               ),
             ],
           ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: AppRoutes.predictions,
-                builder: (context, state) => const PredictionsScreen(),
-              ),
-            ],
-          ),
+          // Branch 2: the journey planner, with the stored plans and the
+          // old planner form ("Compare both crossings") as child pages.
           StatefulShellBranch(
             routes: [
               GoRoute(
                 path: AppRoutes.planner,
-                builder: (context, state) => const PlannerScreen(),
+                builder: (context, state) => const JourneyPlannerScreen(),
                 routes: [
                   GoRoute(
                     path: 'history',
@@ -141,20 +154,16 @@ GoRouter buildRouter(Ref ref) {
                       planIdText: state.pathParameters['planId']!,
                     ),
                   ),
+                  GoRoute(
+                    path: 'compare',
+                    builder: (context, state) => const PlannerScreen(),
+                  ),
                 ],
               ),
             ],
           ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: AppRoutes.analytics,
-                builder: (context, state) => const AnalyticsScreen(),
-              ),
-            ],
-          ),
-          // Branch 5 (kSettingsBranch): not a tab; the account button of
-          // the top bar opens it.
+          // Branch 3 (kSettingsBranch): the Profile tab; the account
+          // button of the top bar opens it too.
           StatefulShellBranch(
             routes: [
               GoRoute(
@@ -178,6 +187,11 @@ GoRouter buildRouter(Ref ref) {
                   GoRoute(
                     path: 'report',
                     builder: (context, state) => const ReportScreen(),
+                  ),
+                  // The old analytics screen with all seven kinds.
+                  GoRoute(
+                    path: 'advanced-analytics',
+                    builder: (context, state) => const AnalyticsScreen(),
                   ),
                 ],
               ),

@@ -1,0 +1,69 @@
+{
+  "label": "MADEUP_SHAPE",
+  "note": "MADE-UP shape written by hand from docs/ui_simplify_proposal.md section 3. It was not recorded from a running API and no value in it is a project result.",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/journey/context",
+    "auth": "none",
+    "body": null
+  },
+  "status": 200,
+  "elapsed_ms_on_shared_cpu": null,
+  "headers": {
+    "content-type": "application/json"
+  },
+  "body": {
+    "retrieved_at": "2026-12-09T06:05:00Z",
+    "data_source": "synthetic",
+    "timezone": "Asia/Singapore",
+    "local_date": "2026-12-09",
+    "weather_max_age_seconds": 2700,
+    "weather_unavailable_after_seconds": 21600,
+    "weather": [
+      {
+        "area_code": "SG",
+        "country_code": "SG",
+        "status": "unavailable",
+        "valid_at": null,
+        "age_seconds": null,
+        "temperature_c": null,
+        "weather_code": null,
+        "condition": null,
+        "source": null
+      },
+      {
+        "area_code": "JB",
+        "country_code": "MY",
+        "status": "unavailable",
+        "valid_at": null,
+        "age_seconds": null,
+        "temperature_c": null,
+        "weather_code": null,
+        "condition": null,
+        "source": null
+      }
+    ],
+    "holidays": [
+      {
+        "country_code": "SG",
+        "is_public_holiday": false,
+        "holiday_names": [],
+        "sources": [],
+        "is_school_holiday": true,
+        "school_holiday_names": [
+          "Year-end vacation"
+        ]
+      },
+      {
+        "country_code": "MY",
+        "is_public_holiday": false,
+        "holiday_names": [],
+        "sources": [],
+        "is_school_holiday": true,
+        "school_holiday_names": [
+          "Cuti Akhir Persekolahan"
+        ]
+      }
+    ]
+  }
+}

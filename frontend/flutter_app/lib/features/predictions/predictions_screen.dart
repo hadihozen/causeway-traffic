@@ -8,7 +8,6 @@ import 'package:causeway_traffic/models/prediction_models.dart';
 import 'package:causeway_traffic/models/traffic_models.dart';
 import 'package:causeway_traffic/providers/api_providers.dart';
 import 'package:causeway_traffic/providers/core_providers.dart';
-import 'package:causeway_traffic/routing/app_shell.dart';
 import 'package:causeway_traffic/routing/routes.dart';
 import 'package:causeway_traffic/widgets/banners.dart';
 import 'package:causeway_traffic/widgets/confidence_badge.dart';
@@ -67,10 +66,19 @@ class _PredictionsScreenState extends ConsumerState<PredictionsScreen> {
     final answer = ref.watch(_predictionsProvider);
     final shown = answer.value;
     final demo = shown != null && isSyntheticSource(shown.data.dataSource);
+    final canPop = context.canPop();
     return Scaffold(
+      // A pushed page: its only top-bar control is the back arrow. Opened
+      // directly (nothing below), the arrow goes to Home.
       appBar: AppBar(
         title: const Text('AI predictions'),
-        actions: const [AppTopActions()],
+        leading: canPop
+            ? null
+            : IconButton(
+                icon: const Icon(Icons.arrow_back),
+                tooltip: 'Back',
+                onPressed: () => context.go(AppRoutes.home),
+              ),
       ),
       body: PinnedDemoNotice(
         show: demo,

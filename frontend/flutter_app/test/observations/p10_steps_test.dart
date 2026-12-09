@@ -1,8 +1,13 @@
 // A dry run, under 'flutter test', of the steps the two Phase 10
 // integration tests use on the emulator (integration_test/p10_steps.dart;
-// contract IT10-1, IT10-2, rule MK10). It tries the marker lines, the
-// scrolling of Home and Settings, the server-mode check and the typed time
-// picker BEFORE the first emulator run. No network, no emulator.
+// contract IT10-1, IT10-2, rule MK10). It tries the marker lines, the way
+// from Home to the page "All checkpoints" and back, the scrolling of that
+// page and of Profile, the server-mode check and the typed time picker
+// BEFORE the first emulator run. No network, no emulator.
+//
+// Since the UI simplification of 9 December 2026 the four checkpoint cards
+// (home.card.*, home.dir.*) are on the page "All checkpoints". The marker
+// step opens it and stays there; p10BackToHome returns to Home.
 //
 // It is NOT the integration test: the API is a mock, and the account, the
 // tokens and the waiting-time report are MADE-UP. SYNTHETIC_DEMO__* answers
@@ -12,8 +17,13 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:causeway_traffic/config/api_config.dart';
+import 'package:causeway_traffic/core/fetched.dart';
+import 'package:causeway_traffic/features/home/home_screen.dart';
 import 'package:causeway_traffic/features/observations/report_screen.dart';
+import 'package:causeway_traffic/features/overview/overview_screen.dart';
+import 'package:causeway_traffic/features/settings/settings_screen.dart';
 import 'package:causeway_traffic/models/health_models.dart';
+import 'package:causeway_traffic/models/journey_models.dart';
 import 'package:causeway_traffic/models/observation_models.dart';
 import 'package:causeway_traffic/models/prediction_models.dart';
 import 'package:causeway_traffic/models/traffic_models.dart';
@@ -37,6 +47,9 @@ List<String> _captureMarkers() {
   return lines;
 }
 
+/// The two answers of the page "All checkpoints" (the old dashboard). The
+/// journey requests of the new Home stay pending: the steps need only its
+/// button "All checkpoints" and its account button.
 void _stubHome(TestApis apis) {
   when(() => apis.traffic.current()).thenAnswer(
     (_) async => live(
@@ -142,11 +155,17 @@ void main() {
     when(() => apis.observations.send(any())).thenAnswer((_) => pending.future);
     final lines = _captureMarkers();
     await pumpApp(tester, apis: apis, clock: FakeClock(kTestNow));
-    await p10WaitFor(tester, find.byKey(const Key('home.card.WOODLANDS')));
+    await p10WaitFor(tester, find.byKey(const Key(p10HomeKey)));
+    expect(p10HomeKey, 'home.selection');
+    // The cards are not on Home any more.
+    expect(find.byKey(const Key('home.card.WOODLANDS')), findsNothing);
 
     // Rule (contract MK10): four 'home' lines, each after its 'hometext'
-    // lines, with the number of lines just printed.
+    // lines, with the number of lines just printed. The step opens the
+    // page "All checkpoints" itself and does not go back.
     await p10PrintHomeMarkers(tester);
+    expect(find.byType(OverviewScreen), findsOneWidget);
+    expect(find.byType(HomeScreen), findsNothing);
 
     final homeLines = lines
         .where((l) => l.startsWith('P10-MARK home '))
@@ -184,10 +203,36 @@ void main() {
     );
     await p10Shot(tester, 'home');
     expect(lines.last, 'P10-MARK shot home');
+    // The section the emulator test taps next is on screen, on this page.
+    expect(
+      find.byKey(const Key('home.dir.WOODLANDS.SG_TO_MY')).hitTestable(),
+      findsOneWidget,
+    );
+
+    // A second call finds the page open: it reads the same lines again and
+    // opens nothing new.
+    final before = lines.length;
+    await p10PrintHomeMarkers(tester);
+    expect(find.byType(OverviewScreen), findsOneWidget);
+    expect(
+      lines.sublist(before).where((l) => l.startsWith('P10-MARK home ')),
+      hasLength(4),
+    );
+
+    // The pushed page has no account button: the step goes back to Home
+    // before the server-mode check.
+    expect(find.byKey(const Key('nav.settings')), findsNothing);
+    await p10BackToHome(tester);
+    expect(find.byType(OverviewScreen), findsNothing);
+    expect(find.byType(HomeScreen), findsOneWidget);
+    // On Home the step changes nothing.
+    await p10BackToHome(tester);
+    expect(find.byType(HomeScreen), findsOneWidget);
 
     // Rule (contract IT10-1): the server-mode check passes for the saved
     // test-mode /health answer ('Server mode: test').
     await p10ExpectTestServer(tester);
+    expect(find.byType(SettingsScreen), findsOneWidget);
 
     // The report screen, the typed MADE-UP report (kTestNow is 00:30 SGT,
     // so the join time is 00:00 SGT = 16:00 UTC and the wait 12 minutes).
@@ -244,7 +289,7 @@ void main() {
       (_) async => HealthInfo.fromJson(sampleBody('SYNTHETIC_DEMO__health')),
     );
     await pumpApp(tester, apis: apis, clock: FakeClock(kTestNow));
-    await p10WaitFor(tester, find.byKey(const Key('home.card.WOODLANDS')));
+    await p10WaitFor(tester, find.byKey(const Key(p10HomeKey)));
 
     // Rule (contract IT10-1): FAIL unless exactly 'Server mode: test'.
     Object? failure;
@@ -258,6 +303,89 @@ void main() {
     expect(find.byType(ReportScreen), findsNothing);
     verifyNever(() => apis.observations.send(any()));
   });
+
+  testWidgets('p10BackToHome returns from a page opened on "All '
+      'checkpoints" (the checkpoint details) to Home', (tester) async {
+    setPhoneSize(tester);
+    final apis = TestApis();
+    _stubHome(apis);
+    _captureMarkers();
+    await pumpApp(tester, apis: apis, clock: FakeClock(kTestNow));
+    await p10WaitFor(tester, find.byKey(const Key(p10HomeKey)));
+    await p10OpenOverview(tester);
+
+    // The emulator test taps this section; the details open over the page.
+    await p10ScrollAndTap(
+      tester,
+      find.byKey(const Key('home.dir.WOODLANDS.SG_TO_MY')),
+    );
+    for (var i = 0; i < 4; i++) {
+      await tester.pump(const Duration(milliseconds: 250));
+    }
+    expect(find.byType(OverviewScreen), findsNothing);
+    expect(find.byType(HomeScreen), findsNothing);
+
+    await p10BackToHome(tester);
+    expect(find.byType(HomeScreen), findsOneWidget);
+    expect(find.byType(OverviewScreen, skipOffstage: false), findsNothing);
+    expect(find.byKey(const Key('nav.settings')), findsOneWidget);
+  });
+
+  // R24 (review of 9 December 2026). On a first run Home asks for its
+  // estimate and its context by itself. When the answers arrive after the
+  // step has scrolled to "All checkpoints" and before it taps, the content
+  // above the button grows and the button moves, here below the end of the
+  // list: a tap at its place then lands on the bottom bar and opens nothing.
+  for (final size in const [Size(360, 640), Size(411, 891)]) {
+    testWidgets('R24: p10OpenOverview opens "All checkpoints" at '
+        '${size.width.round()} x ${size.height.round()} although the '
+        'answers of Home (MADE-UP) arrive between its scroll and its tap', (
+      tester,
+    ) async {
+      tester.view.physicalSize = size;
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+      final apis = TestApis();
+      _stubHome(apis);
+      final estimate = Completer<Fetched<JourneyEstimate>>();
+      final context = Completer<Fetched<JourneyContext>>();
+      when(
+        () => apis.journey.estimate(
+          crossing: any(named: 'crossing'),
+          direction: any(named: 'direction'),
+          travelMode: any(named: 'travelMode'),
+        ),
+      ).thenAnswer((_) => estimate.future);
+      when(() => apis.journey.context()).thenAnswer((_) => context.future);
+      await pumpApp(tester, apis: apis, clock: FakeClock(kJourneyNow));
+      await p10WaitFor(tester, find.byKey(const Key(p10HomeKey)));
+      // Nothing of the estimate is on Home yet.
+      expect(find.byKey(const Key('home.total')), findsNothing);
+
+      // 300 ms from now: after the step's scroll to the button (its first
+      // 250 ms) and before its tap (after 500 ms).
+      Timer(const Duration(milliseconds: 300), () {
+        estimate.complete(
+          live(journeyEstimateSample(kJourneyEstimateDemo), at: kJourneyNow),
+        );
+        context.complete(
+          live(journeyContextSample(kJourneyContextDemo), at: kJourneyNow),
+        );
+      });
+      await p10OpenOverview(tester);
+
+      expect(find.byType(OverviewScreen), findsOneWidget);
+      expect(find.byType(HomeScreen), findsNothing);
+      // The answers did arrive in between: Home (still built under the
+      // pushed page) holds the total of the estimate now.
+      expect(estimate.isCompleted, isTrue);
+      expect(context.isCompleted, isTrue);
+      expect(
+        find.byKey(const Key('home.total'), skipOffstage: false),
+        findsOneWidget,
+      );
+    });
+  }
 
   // The two guards below are all that keeps an integration test that was
   // started by hand WITHOUT --dart-define away from the REAL API: the
@@ -288,7 +416,7 @@ void main() {
       ),
     );
     await pumpApp(tester, apis: apis, clock: FakeClock(kTestNow));
-    await p10WaitFor(tester, find.byKey(const Key('home.card.WOODLANDS')));
+    await p10WaitFor(tester, find.byKey(const Key(p10HomeKey)));
 
     // Rule (contract IT10-1): FAIL unless exactly 'Server mode: test'.
     Object? failure;

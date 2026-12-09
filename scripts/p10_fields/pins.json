@@ -9,18 +9,19 @@
     "read. Change a pin only after looking at what changed."
   ],
   "PINS": {
-    "model_classes": 45,
-    "keys_read": 378,
-    "keys_written": 20,
+    "model_classes": 67,
+    "keys_read": 561,
+    "keys_written": 24,
     "unparsed_reads": 0,
     "code_lists": 40,
-    "call_sites": 26
+    "call_sites": 30
   },
   "WRITERS": {
     "PlanRequest.toJson": "PlanRequest",
     "Preferences.toUpdateJson": "PreferencesUpdate",
     "NotificationSettings.toUpdateJson": "NotificationSettingsUpdate",
-    "WaitReportRequest.toJson": "ObservationCreate"
+    "WaitReportRequest.toJson": "ObservationCreate",
+    "JourneyPlanRequest.toJson": "JourneyPlanRequest"
   },
   "LENIENT": [
     {
@@ -49,6 +50,31 @@
       "schema": "Figure",
       "key": "last_date",
       "reason": "A calendar date (YYYY-MM-DD) has no zone to convert; shown through formatApiDate (N-1)."
+    },
+    {
+      "schema": "JourneyContextResponse",
+      "key": "local_date",
+      "reason": "A calendar date (YYYY-MM-DD) has no zone to convert; kept as text, as AnalyticsResponse.start_date (N-1)."
+    },
+    {
+      "schema": "JourneyAnalyticsResponse",
+      "key": "daily_start_date",
+      "reason": "A calendar date (YYYY-MM-DD) has no zone to convert; kept as text, as AnalyticsResponse.start_date (N-1)."
+    },
+    {
+      "schema": "JourneyAnalyticsResponse",
+      "key": "daily_end_date",
+      "reason": "A calendar date (YYYY-MM-DD) has no zone to convert; kept as text, as AnalyticsResponse.start_date (N-1)."
+    },
+    {
+      "schema": "JourneyAnalyticsResponse",
+      "key": "pattern_start_date",
+      "reason": "A calendar date (YYYY-MM-DD) has no zone to convert; kept as text, as AnalyticsResponse.start_date (N-1)."
+    },
+    {
+      "schema": "JourneyAnalyticsResponse",
+      "key": "pattern_end_date",
+      "reason": "A calendar date (YYYY-MM-DD) has no zone to convert; kept as text, as AnalyticsResponse.start_date (N-1)."
     },
     {
       "schema": "UserResponse",

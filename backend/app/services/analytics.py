@@ -89,6 +89,17 @@ from app.schemas.analytics import (
     LevelShares,
     PairAnalytics,
 )
+from app.schemas.journey_analytics import (
+    DAILY_WINDOW_DAYS,
+    DAY_PART_BANDS,
+    GROUP_TODAY,
+    GROUP_WEEK,
+    PATTERN_WINDOW_DAYS,
+    JourneyLevelBusiest,
+    JourneyLevelCheckpoint,
+    JourneyLevelFallback,
+    JourneyLevelGroup,
+)
 from app.schemas.predictions import PREDICTIONS_MAX_YEAR, PREDICTIONS_MIN_YEAR
 
 # The seven kinds, as the schema's AnalyticsKind names them.
@@ -940,4 +951,298 @@ def holiday_impact(
         now=now,
         data_source=data_source,
         database_mode=database_mode,
+    )
+
+
+# ---------------------------------------------------------------------
+# The level block of GET /journey/analytics (docs/ui_simplify_proposal.md, 3.5)
+# ---------------------------------------------------------------------
+# _pair_analytics uses its kind only for the weather area and the peak hours.
+# The level block has neither, so it passes a kind that switches on nothing.
+_JOURNEY_KIND: Final[str] = KIND_COMPARISON
+# Why the level block names no busiest band (schema LevelBusiestUnavailableReason).
+LEVEL_BUSIEST_NO_RULE: Final[str] = "no_level_rule"
+LEVEL_BUSIEST_NOT_ENOUGH_DATA: Final[str] = "not_enough_data"
+LEVEL_BUSIEST_NO_HIGH_OR_SEVERE: Final[str] = "no_high_or_severe_periods"
+_BUCKET: Final[timedelta] = timedelta(seconds=BUCKET_SECONDS)
+
+
+def journey_band_code(at: datetime) -> str:
+    """The day-part band ("00_05" ... "21_24") of a moment, by its Singapore hour.
+
+    The bands are DAY_PART_BANDS: hours 0 to 4, 5 to 9, 10 to 15, 16 to 20
+    and 21 to 23.
+    """
+    hour = day_types.local_hour(_utc(at, "at"))
+    for code, first_hour, end_hour in DAY_PART_BANDS:
+        if first_hour <= hour < end_hour:
+            return code
+    raise ValueError("the day-part bands must cover every hour from 0 to 23")
+
+
+def journey_dates(now: datetime) -> tuple[date, date, date]:
+    """The Singapore dates (pattern_start, daily_start, today) of a journey analytics request.
+
+    The daily window is today and the DAILY_WINDOW_DAYS - 1 dates before it;
+    the pattern window is today and the PATTERN_WINDOW_DAYS - 1 dates before it.
+    """
+    today = day_types.local_date(_utc(now, "now"))
+    return (
+        today - timedelta(days=PATTERN_WINDOW_DAYS - 1),
+        today - timedelta(days=DAILY_WINDOW_DAYS - 1),
+        today,
+    )
+
+
+def journey_window_buckets(day: date, *, first_hour: int, end_hour: int, now: datetime) -> int:
+    """How many 5-minute periods of one Singapore date, from first_hour up to (not
+    including) end_hour, have started before now.
+
+    288 for a whole past day (hours 0 to 24), 0 for a day or band that has
+    not begun. This is arithmetic on the window bounds only; nothing is read.
+    """
+    if not 0 <= first_hour < end_hour <= 24:
+        raise ValueError("the hours must satisfy 0 <= first_hour < end_hour <= 24")
+    midnight = _singapore_midnight(_plain_date(day, "day"))
+    start = midnight + timedelta(hours=first_hour)
+    last = min(midnight + timedelta(hours=end_hour), _utc(now, "now"))
+    if last <= start:
+        return 0
+    # Whole periods, rounded up: a period that has started counts.
+    return -((start - last) // _BUCKET)
+
+
+def _journey_level_values(figure: Figure | None) -> tuple[float | None, int]:
+    """(share at HIGH or SEVERE, measured periods) of one figure; (None, 0) without a figure.
+
+    The share is (HIGH + SEVERE) / level_buckets, rounded to four decimals.
+    It is None when the figure withholds its level counts (fewer than
+    MIN_BUCKETS_PER_FIGURE measured periods, or no serving forecaster).
+    """
+    if figure is None:
+        return None, 0
+    counts = figure.level_counts
+    if counts is None or figure.level_buckets <= 0:
+        return None, figure.level_buckets
+    return round((counts.high + counts.severe) / figure.level_buckets, 4), figure.level_buckets
+
+
+def _journey_level_group(
+    key: str,
+    figure: Figure | None,
+    *,
+    window_buckets: int,
+    start_hour: int | None = None,
+    end_hour: int | None = None,
+) -> JourneyLevelGroup:
+    """One group of the level block from the figure of the existing grouping."""
+    share, level_buckets = _journey_level_values(figure)
+    return JourneyLevelGroup(
+        group_key=key,
+        start_hour=start_hour,
+        end_hour=end_hour,
+        high_or_severe_share=share,
+        level_buckets=level_buckets,
+        window_buckets=window_buckets,
+    )
+
+
+def journey_level_busiest(
+    day_parts: Sequence[JourneyLevelGroup], *, has_level_rule: bool
+) -> JourneyLevelBusiest:
+    """The busiest day-part band of the level block, or the reason why none is named.
+
+    A band is named only on evidence: its share at HIGH or SEVERE must be
+    above 0. Among those bands the highest share wins; on an equal share the
+    earlier band. Otherwise band_code and the share are None, with a reason:
+
+    - "no_level_rule": no forecaster serves, so no band has a share;
+    - "not_enough_data": a forecaster serves, but no band has a share (every
+      band is below MIN_BUCKETS_PER_FIGURE measured periods);
+    - "no_high_or_severe_periods": at least one band has a share and none is
+      above 0. No band is then "the busiest": naming the first band of a
+      0 % tie would present the tie-break as a finding (review fix R1).
+    """
+    best: tuple[str, float] | None = None
+    any_share = False
+    for group in day_parts:
+        share = group.high_or_severe_share
+        if share is None:
+            continue
+        any_share = True
+        if share > 0 and (best is None or share > best[1]):
+            best = (group.group_key, share)
+    if best is not None:
+        return JourneyLevelBusiest(
+            band_code=best[0], high_or_severe_share=best[1], unavailable_reason=None
+        )
+    if not has_level_rule:
+        reason = LEVEL_BUSIEST_NO_RULE
+    elif any_share:
+        reason = LEVEL_BUSIEST_NO_HIGH_OR_SEVERE
+    else:
+        reason = LEVEL_BUSIEST_NOT_ENOUGH_DATA
+    return JourneyLevelBusiest(band_code=None, high_or_severe_share=None, unavailable_reason=reason)
+
+
+def journey_level_figures(
+    session: Session, *, crossing: str, direction: str, now: datetime, data_source: str
+) -> JourneyLevelFallback:
+    """The level block of GET /journey/analytics for one crossing and direction. Read-only.
+
+    All figures are for the checkpoint WITH cameras of the crossing: the
+    share of its measured 5-minute periods at HIGH or SEVERE today, per day
+    and as one group over the daily window, per day-part band over the
+    pattern window, and for every camera checkpoint over the daily window.
+    The mean congestion score is not given.
+
+    It takes one analytics slot exactly as _analytics does: with every slot
+    taken the answer is 503 database_unavailable at once, before any query.
+    """
+    if not _ANALYTICS_SLOTS.acquire(blocking=False):
+        raise DatabaseUnavailableError()
+    try:
+        return _journey_level_figures_unlimited(
+            session, crossing=crossing, direction=direction, now=now, data_source=data_source
+        )
+    finally:
+        _ANALYTICS_SLOTS.release()
+
+
+def _journey_level_figures_unlimited(
+    session: Session, *, crossing: str, direction: str, now: datetime, data_source: str
+) -> JourneyLevelFallback:
+    """The work of journey_level_figures, without the limit on parallel requests.
+
+    The grouping is the existing _pair_analytics, called once grouped by
+    day, once grouped by band and once per camera checkpoint with the daily
+    window as a single group (the call for this crossing's camera checkpoint
+    is also the "week" group). Rows are read up to the request time only, so
+    level_buckets can never be larger than window_buckets.
+    """
+    now_utc = _utc(now, "now")
+    if direction not in DIRECTIONS:
+        raise ValueError("direction must be SG_TO_MY or MY_TO_SG")
+    if data_source not in DATA_SOURCES:
+        raise ValueError("data_source must be real or synthetic")
+    pattern_start, daily_start, today = journey_dates(now_utc)
+    days = _days(daily_start, today)
+
+    located = locations_repo.list_locations_with_pairs(session)
+    on_crossing = [location for location, _ in located if location.crossing == crossing]
+    if not on_crossing:
+        raise NotFoundError()
+    # _pairs maps a checkpoint without cameras to its paired camera checkpoint (AN-3).
+    named = next((item for item in on_crossing if item.has_camera_coverage), on_crossing[0])
+    asked = _pairs(located, checkpoint_code=named.code, direction=direction)[0]
+    camera_pairs = _pairs(located, checkpoint_code=None, direction=direction)
+
+    # Read once per request, before the row reads (AN-8).
+    context = _serving_context(session, data_source=data_source)
+    active = traffic_reads_repo.list_active_regions_with_cameras(session)
+    read_end = min(_singapore_midnight(today + timedelta(days=1)), now_utc)
+
+    def figures_of(
+        pair: _Pair,
+        group_spans: Sequence[tuple[str, date, date]],
+        classify: Callable[[datetime], str],
+        first_date: date,
+    ) -> dict[str, Figure]:
+        answer = _pair_analytics(
+            session,
+            kind=_JOURNEY_KIND,
+            pair=pair,
+            active=active,
+            group_spans=group_spans,
+            classify=classify,
+            context=context,
+            window_start=_singapore_midnight(first_date),
+            window_end=read_end,
+            data_source=data_source,
+        )
+        return {figure.key: figure for figure in answer.figures}
+
+    # _pair_analytics asks for the group of every 5-minute period with rows,
+    # so the day grouping can remember the newest period it was asked about.
+    seen: list[datetime] = []
+
+    def by_day(bucket_start: datetime) -> str:
+        seen.append(bucket_start)
+        return group_key(KIND_DAILY, bucket_start)
+
+    day_figures = figures_of(
+        asked, [(day.isoformat(), day, day) for day in days], by_day, daily_start
+    )
+    band_figures = figures_of(
+        asked,
+        [(code, pattern_start, today) for code, _, _ in DAY_PART_BANDS],
+        journey_band_code,
+        pattern_start,
+    )
+
+    day_windows = [
+        journey_window_buckets(day, first_hour=0, end_hour=24, now=now_utc) for day in days
+    ]
+    week_window = sum(day_windows)
+    daily = [
+        _journey_level_group(day.isoformat(), day_figures.get(day.isoformat()), window_buckets=size)
+        for day, size in zip(days, day_windows, strict=True)
+    ]
+    day_parts = [
+        _journey_level_group(
+            code,
+            band_figures.get(code),
+            window_buckets=sum(
+                journey_window_buckets(day, first_hour=first_hour, end_hour=end_hour, now=now_utc)
+                for day in _days(pattern_start, today)
+            ),
+            start_hour=first_hour,
+            end_hour=end_hour,
+        )
+        for code, first_hour, end_hour in DAY_PART_BANDS
+    ]
+
+    week = _journey_level_group(GROUP_WEEK, None, window_buckets=week_window)
+    comparison: list[JourneyLevelCheckpoint] = []
+    for pair in camera_pairs:
+        figure = figures_of(
+            pair, [(GROUP_WEEK, daily_start, today)], lambda _start: GROUP_WEEK, daily_start
+        ).get(GROUP_WEEK)
+        share, level_buckets = _journey_level_values(figure)
+        comparison.append(
+            JourneyLevelCheckpoint(
+                checkpoint_code=pair.asked.code,
+                checkpoint_name=pair.asked.name,
+                high_or_severe_share=share,
+                level_buckets=level_buckets,
+                window_buckets=week_window,
+            )
+        )
+        if asked.source is not None and pair.asked.id == asked.source.id:
+            week = _journey_level_group(GROUP_WEEK, figure, window_buckets=week_window)
+
+    busiest = journey_level_busiest(day_parts, has_level_rule=context is not None)
+
+    if context is None:
+        level_rule = levels.level_rule_for(
+            label=None, training_data_source=None, provisional_fallback=False
+        )
+    else:
+        level_rule = levels.level_rule_for(
+            label=context.rule.label,
+            training_data_source=context.rule.training_data_source,
+            provisional_fallback=False,
+        )
+    return JourneyLevelFallback(
+        source_checkpoint=asked.source.code if asked.source is not None else asked.asked.code,
+        min_buckets=MIN_BUCKETS_PER_FIGURE,
+        level_rule=level_rule,
+        latest_bucket_at=max(seen) if seen else None,
+        today=daily[-1].model_copy(update={"group_key": GROUP_TODAY}),
+        week=week,
+        daily=daily,
+        day_parts=day_parts,
+        busiest_period=busiest,
+        checkpoint_comparison=comparison,
+        note=ANALYTICS_WAIT_NOTE,
     )

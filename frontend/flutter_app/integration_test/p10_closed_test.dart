@@ -36,11 +36,14 @@ void main() {
     // this test does not judge Home.
     await p10TapKey(tester, 'welcome.guest');
     await p10TapKey(tester, 'onboarding.skip');
-    await p10WaitFor(tester, find.byKey(const Key('home.card.WOODLANDS')));
+    await p10WaitFor(tester, find.byKey(const Key(p10HomeKey)));
     // The four home markers try the marker mechanism; they are not judged.
+    // They are read on the page "All checkpoints", which the step opens.
     await p10PrintHomeMarkers(tester);
 
     // The server must say it is the test-mode API before anything is typed.
+    // The account button is on Home, not on the pushed page.
+    await p10BackToHome(tester);
     await p10ExpectTestServer(tester);
 
     // The report screen, as a guest.

@@ -107,6 +107,9 @@ FORBIDDEN_MODULES: Final[tuple[str, ...]] = (
     "app.services.image_checks",
     "app.repositories.historical_patterns",
     "app.repositories.model_versions",
+    # The insert function of the demo wait feed (docs/ui_simplify_proposal.md,
+    # 4.3, guard G6): no API module may load it, so no request can start the feed.
+    "app.repositories.synthetic_wait_feed",
 )
 
 # Contract API8-12, typed from the contract and in its order: the Phase 8
@@ -434,8 +437,8 @@ def test_p8a61_openapi_lists_43_endpoints_on_39_paths_under_eight_tags(
     }
 
     # Rule (contract API8-7): 43 endpoints on 39 paths under 8 tags.
-    assert len(paths) == 40  # + the detections endpoint (UI redesign D3)
-    assert len(operations_of(openapi_document)) == 44
+    assert len(paths) == 44  # + detections (UI redesign D3) + the four journey paths
+    assert len(operations_of(openapi_document)) == 48
     assert tags == {
         "health",
         "auth",
@@ -444,6 +447,7 @@ def test_p8a61_openapi_lists_43_endpoints_on_39_paths_under_eight_tags(
         "observations",
         "predictions",
         "planner",
+        "journey",
         "analytics",
     }
 

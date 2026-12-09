@@ -11,8 +11,13 @@
 // data: an example.com e-mail, a password made at run time (never printed,
 // logged or written to a file) and a waiting time nobody measured. The
 // stored row lives in the test database only. In a test-mode run the levels
-// and forecasts on Home are worked out with a forecaster trained on made-up
-// data: pipeline values, not traffic conditions.
+// and forecasts on Home and on "All checkpoints" are worked out with a
+// forecaster trained on made-up data: pipeline values, not traffic
+// conditions.
+//
+// Since the UI simplification of 9 December 2026 the four checkpoint cards
+// (home.card.*, home.dir.*) are on the page "All checkpoints", one tap from
+// Home. The 'home' markers and the 'home' screenshot are taken there.
 //
 // The Alerts screen is never opened (no Android permission dialog).
 
@@ -35,12 +40,15 @@ void main() {
     p10Guard();
     await p10CleanStart();
 
-    // Guest -> onboarding (skipped) -> Home.
+    // Guest -> onboarding (skipped) -> Home -> "All checkpoints".
     await p10TapKey(tester, 'welcome.guest');
     await p10TapKey(tester, 'onboarding.skip');
+    final home = find.byKey(const Key(p10HomeKey));
+    await p10WaitFor(tester, home);
+    await p10OpenOverview(tester);
     final woodlands = find.byKey(const Key('home.card.WOODLANDS'));
     await p10WaitFor(tester, woodlands);
-    // Step 12: wait (at most 90 s) until Home shows a forecast.
+    // Step 12: wait (at most 90 s) until the page shows a forecast.
     await p10WaitFor(
       tester,
       find.descendant(
@@ -64,7 +72,12 @@ void main() {
     // on the card). The picture is taken when the measured reading of the
     // first direction is on screen (the detail screen is a lazy list: the
     // sections further down are built only after scrolling); then Back.
-    await tester.tap(find.byKey(const Key('home.dir.WOODLANDS.SG_TO_MY')));
+    // Tapped only when a tap reaches the section: a refresh of the page
+    // during the 6 s of the picture can move it.
+    await p10TapWhenHittable(
+      tester,
+      find.byKey(const Key('home.dir.WOODLANDS.SG_TO_MY')),
+    );
     await p10WaitFor(
       tester,
       find.byKey(const Key('detail.dir.SG_TO_MY')),
@@ -75,6 +88,8 @@ void main() {
     await p10WaitFor(tester, woodlands);
 
     // The server must say it is the test-mode API before anything is typed.
+    // The account button is on Home, not on the pushed page.
+    await p10BackToHome(tester);
     await p10ExpectTestServer(tester);
     await p10Shot(tester, 'settings');
 
@@ -92,7 +107,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 250));
     await p10ScrollAndTap(tester, find.byKey(const Key('register.submit')));
     // A former guest goes straight to Home.
-    await p10WaitFor(tester, woodlands, seconds: 60);
+    await p10WaitFor(tester, home, seconds: 60);
 
     // Step 13: the report screen.
     await p10TapKey(tester, 'nav.settings');

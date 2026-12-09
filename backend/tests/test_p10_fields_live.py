@@ -77,9 +77,12 @@ def test_t10f_20_the_numbers_are_the_pinned_numbers(
     """T10F-20 (FC10-6): what the check read equals pins.json, and nothing was unparsed."""
     _, result = live_run
     pins = json.loads(PINS_FILE.read_text(encoding="utf-8"))["PINS"]
-    # Rule (contract FC10-6): 45 model classes, 378 keys read, 20 written, 0 unparsed,
-    # 40 code lists, 26 call sites (set by the integration step; raised on
-    # 4 December 2026 for the detections models of the UI redesign).
+    # Rule (contract FC10-6): the six counts of what the check read (model classes, keys
+    # read, keys written, unparsed reads, code lists, call sites) equal the pinned numbers
+    # under "PINS" in scripts/p10_fields/pins.json. The numbers are not repeated here: they
+    # are raised in that file, with a look at what changed, whenever the app or the API
+    # gains models (4 December 2026: the detections models; 9 December 2026: the journey
+    # models of the UI simplification). Only unparsed_reads is fixed: it must be 0.
     assert set(pins) == {
         "model_classes",
         "keys_read",

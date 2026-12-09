@@ -8,7 +8,6 @@ import 'package:causeway_traffic/models/prediction_models.dart';
 import 'package:causeway_traffic/models/traffic_models.dart';
 import 'package:causeway_traffic/providers/api_providers.dart';
 import 'package:causeway_traffic/providers/core_providers.dart';
-import 'package:causeway_traffic/providers/session_provider.dart';
 import 'package:causeway_traffic/routing/routes.dart';
 import 'package:causeway_traffic/widgets/checkpoint_map.dart';
 import 'package:causeway_traffic/widgets/glass/glass.dart';
@@ -29,105 +28,6 @@ final _dashboardHistoryProvider = FutureProvider.autoDispose
       (ref, code) => ref.watch(trafficApiProvider).history(code),
     );
 
-/// "Good morning" etc. by the Singapore clock (UTC+8, no daylight saving).
-String greetingFor(DateTime utc) {
-  final hour = utc.add(const Duration(hours: 8)).hour;
-  if (hour < 5) return 'Good evening';
-  if (hour < 12) return 'Good morning';
-  if (hour < 18) return 'Good afternoon';
-  return 'Good evening';
-}
-
-/// The welcome block at the top of the dashboard.
-class DashboardHeader extends ConsumerWidget {
-  const DashboardHeader({super.key, this.updatedAt});
-
-  /// When the newest answer shown was received (null: nothing yet).
-  final DateTime? updatedAt;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final t = Theme.of(context).textTheme;
-    final p = AppPalette.of(context);
-    final now = ref.read(clockProvider).nowUtc();
-    final session = ref.watch(sessionProvider);
-    final name = session is SignedIn && !session.isGuest
-        ? session.user?.displayName?.trim()
-        : null;
-    final updated = updatedAt;
-    return Padding(
-      key: const Key('home.header'),
-      padding: const EdgeInsets.only(top: 4, bottom: AppSpace.md),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            name == null || name.isEmpty
-                ? '${greetingFor(now)}!'
-                : '${greetingFor(now)}, $name!',
-            style: t.headlineSmall,
-            softWrap: true,
-          ),
-          const SizedBox(height: 2),
-          Text(
-            'Your Causeway traffic overview',
-            style: t.bodyLarge?.copyWith(color: p.textMuted),
-            softWrap: true,
-          ),
-          const SizedBox(height: AppSpace.sm),
-          Row(
-            children: [
-              const _LiveDot(),
-              const SizedBox(width: 8),
-              Flexible(
-                child: Text(
-                  updated == null
-                      ? 'Waiting for the first update'
-                      : 'Updated ${formatSgClock(updated)} '
-                            '(${_ago(now, updated)})',
-                  style: t.bodySmall,
-                  softWrap: true,
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-
-  static String _ago(DateTime now, DateTime then) {
-    final minutes = now.difference(then).inMinutes;
-    if (minutes < 1) return 'just now';
-    if (minutes < 60) return '$minutes min ago';
-    final hours = minutes ~/ 60;
-    return '$hours h ago';
-  }
-}
-
-/// A small cyan dot that shows the dashboard refreshes by itself.
-class _LiveDot extends StatelessWidget {
-  const _LiveDot();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 8,
-      height: 8,
-      decoration: BoxDecoration(
-        color: AppAccents.cyan,
-        shape: BoxShape.circle,
-        boxShadow: [
-          BoxShadow(
-            color: AppAccents.cyan.withValues(alpha: 0.7),
-            blurRadius: 8,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 /// The map preview: the four checkpoints coloured by their current level.
 class DashboardMapCard extends ConsumerWidget {
   const DashboardMapCard({super.key, required this.traffic});
@@ -142,7 +42,7 @@ class DashboardMapCard extends ConsumerWidget {
         c.checkpointCode: worstLevel(c),
     };
     return GlassCard(
-      key: const Key('home.map'),
+      key: const Key('overview.map'),
       padding: const EdgeInsets.all(AppSpace.md),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -152,8 +52,9 @@ class DashboardMapCard extends ConsumerWidget {
             title: 'Checkpoint map',
             subtitle: 'Colour = highest measured level of both directions',
             trailing: TextButton(
-              key: const Key('home.openMap'),
-              onPressed: () => context.go(AppRoutes.map),
+              key: const Key('overview.openMap'),
+              // A push: this page stays below the pushed one.
+              onPressed: () => context.push(AppRoutes.map),
               child: const Text('Live map'),
             ),
           ),
@@ -265,13 +166,13 @@ class _AiOverviewCardState extends ConsumerState<AiOverviewCard> {
           children: [
             for (final c in options)
               ChoiceChip(
-                key: Key('home.ai.cp.${c.checkpointCode}'),
+                key: Key('overview.ai.cp.${c.checkpointCode}'),
                 label: Text(c.checkpointName),
                 selected: c.checkpointCode == cp.checkpointCode,
                 onSelected: (_) => setState(() => _code = c.checkpointCode),
               ),
             SegmentedButton<String>(
-              key: const Key('home.ai.direction'),
+              key: const Key('overview.ai.direction'),
               showSelectedIcon: false,
               segments: [
                 for (final d in Directions.all)
@@ -369,7 +270,7 @@ class _AiOverviewCardState extends ConsumerState<AiOverviewCard> {
       ];
     }
     return GlassCard(
-      key: const Key('home.ai'),
+      key: const Key('overview.ai'),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -377,8 +278,8 @@ class _AiOverviewCardState extends ConsumerState<AiOverviewCard> {
             icon: Icons.auto_awesome,
             title: 'AI prediction overview',
             trailing: TextButton(
-              key: const Key('home.openPredictions'),
-              onPressed: () => context.go(AppRoutes.predictions),
+              key: const Key('overview.openPredictions'),
+              onPressed: () => context.push(AppRoutes.predictions),
               child: const Text('More'),
             ),
           ),

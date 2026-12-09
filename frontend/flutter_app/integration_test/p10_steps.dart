@@ -72,8 +72,8 @@ Future<void> p10WaitFor(
 }) => reportWaitFor(tester, finder, seconds: seconds);
 
 /// Scrolls the first list of the screen from its top until `finder` is
-/// built and in view. Home and Settings are lazy lists: a row far down does
-/// not exist until the list is scrolled.
+/// built and in view. Home, "All checkpoints" and Profile are lazy lists: a
+/// row far down does not exist until the list is scrolled.
 Future<void> p10ScrollTo(WidgetTester tester, Finder finder) async {
   final scrollable = find.byType(Scrollable).first;
   tester.state<ScrollableState>(scrollable).position.jumpTo(0);
@@ -88,18 +88,46 @@ Future<void> p10ScrollTo(WidgetTester tester, Finder finder) async {
   await tester.pump(const Duration(milliseconds: 250));
 }
 
+/// Taps `finder` only in a frame in which a tap at its centre reaches it.
+///
+/// Before each try the widget is brought into view again and ONE frame is
+/// drawn. A fixed wait between the scroll and the tap is not enough: while
+/// answers arrive, the content above a button grows and the button moves,
+/// also below the end of its list, where a tap lands on the bottom bar
+/// (review finding R24 of 9 December 2026). At most `seconds`.
+Future<void> p10TapWhenHittable(
+  WidgetTester tester,
+  Finder finder, {
+  int seconds = 10,
+}) async {
+  for (var i = 0; i < seconds * 4; i++) {
+    if (finder.evaluate().isNotEmpty) {
+      await tester.ensureVisible(finder);
+      await tester.pump();
+      if (finder.hitTestable().evaluate().isNotEmpty) {
+        await tester.tap(finder);
+        return;
+      }
+    }
+    await tester.pump(const Duration(milliseconds: 250));
+  }
+  fail('Not built or not reachable by a tap within $seconds s: $finder');
+}
+
 Future<void> p10ScrollAndTap(WidgetTester tester, Finder finder) async {
   await p10ScrollTo(tester, finder);
-  await tester.tap(finder);
+  await p10TapWhenHittable(tester, finder);
   await tester.pump(const Duration(milliseconds: 250));
 }
 
 /// Waits for the widget with `key` and taps it (for widgets that are on
-/// screen without scrolling, such as the bottom bar).
+/// screen without scrolling, such as the bottom bar). It is tapped only
+/// when a tap reaches it (not, for example, during a page change that still
+/// covers it).
 Future<void> p10TapKey(WidgetTester tester, String key) async {
   final finder = find.byKey(Key(key));
   await p10WaitFor(tester, finder);
-  await tester.tap(finder);
+  await p10TapWhenHittable(tester, finder);
   await tester.pump(const Duration(milliseconds: 250));
 }
 
@@ -148,11 +176,88 @@ Future<void> p10Shot(WidgetTester tester, String name) async {
   }
 }
 
-/// Prints the texts of the four camera-pair sections of Home (WOODLANDS and
-/// TUAS, two directions each): one 'hometext' line per text, then one 'home'
-/// line with their number. The texts are printed exactly as they are on
-/// screen; nothing is judged here.
+/// The first key of the new Home (the journey panel or its placeholder).
+/// The tests wait for it to know that Home is on screen.
+const String p10HomeKey = 'home.selection';
+
+/// Lets a page change end (the route animation takes 300 ms).
+Future<void> _pageChange(WidgetTester tester) async {
+  for (var i = 0; i < 4; i++) {
+    await tester.pump(const Duration(milliseconds: 250));
+  }
+}
+
+/// How often p10OpenOverview scrolls to the button and taps it before it
+/// gives up, and how long it waits for the page after each tap.
+const int _openOverviewTries = 5;
+const int _openOverviewWaitSeconds = 3;
+
+/// Opens the page "All checkpoints" from Home (button `home.openOverview`)
+/// if it is not open, and waits until its four checkpoint cards are there.
+/// Since the UI simplification of 9 December 2026 the cards `home.card.*`
+/// and their sections `home.dir.*` are on that page, not on Home.
+///
+/// On a first run Home is still loading when this step starts, and its
+/// answers move the button (R24). So the button is tapped only when a tap
+/// reaches it, and when the page has not appeared 3 s after a tap the step
+/// scrolls and taps again. The page is pushed by the tap itself (no
+/// request), so a second tap is made only when the first one opened
+/// nothing.
+Future<void> p10OpenOverview(WidgetTester tester) async {
+  final page = find.byKey(const Key('overview.refresh'));
+  if (page.evaluate().isEmpty) {
+    await p10WaitFor(tester, find.byKey(const Key(p10HomeKey)));
+    final open = find.byKey(const Key('home.openOverview'));
+    for (var i = 0; i < _openOverviewTries && page.evaluate().isEmpty; i++) {
+      await p10ScrollAndTap(tester, open);
+      for (
+        var n = 0;
+        n < _openOverviewWaitSeconds * 4 && page.evaluate().isEmpty;
+        n++
+      ) {
+        await tester.pump(const Duration(milliseconds: 250));
+      }
+    }
+    if (page.evaluate().isEmpty) {
+      fail(
+        '"All checkpoints" did not open after $_openOverviewTries taps on '
+        'home.openOverview',
+      );
+    }
+    await _pageChange(tester);
+  }
+  await p10WaitFor(
+    tester,
+    find.byKey(const Key('home.card.WOODLANDS')),
+    seconds: 60,
+  );
+}
+
+/// Goes back, page by page, until Home is on screen again (from "All
+/// checkpoints" or from a page opened there). The tests call it before
+/// p10ExpectTestServer, which taps the account button of Home.
+Future<void> p10BackToHome(WidgetTester tester) async {
+  final home = find.byKey(const Key(p10HomeKey));
+  for (var i = 0; i < 4 && home.evaluate().isEmpty; i++) {
+    final back = find.byTooltip('Back');
+    await p10WaitFor(tester, back);
+    await p10TapWhenHittable(tester, back.first);
+    await _pageChange(tester);
+  }
+  await p10WaitFor(tester, home);
+}
+
+/// Prints the texts of the four camera-pair sections of the page "All
+/// checkpoints" (WOODLANDS and TUAS, two directions each): one 'hometext'
+/// line per text, then one 'home' line with their number. The texts are
+/// printed exactly as they are on screen; nothing is judged here. The marker
+/// names keep the word 'home': scripts\p10_run.ps1 reads them.
+///
+/// It opens "All checkpoints" if it is not open and does NOT go back: the
+/// caller scrolls to a section and taps it right after. Call p10BackToHome
+/// when Home is needed again.
 Future<void> p10PrintHomeMarkers(WidgetTester tester) async {
+  await p10OpenOverview(tester);
   for (final code in const ['WOODLANDS', 'TUAS']) {
     for (final direction in const ['SG_TO_MY', 'MY_TO_SG']) {
       final section = find.byKey(Key('home.dir.$code.$direction'));
@@ -176,8 +281,10 @@ Future<void> p10PrintHomeMarkers(WidgetTester tester) async {
 String _plainText(Text widget) =>
     widget.data ?? widget.textSpan?.toPlainText() ?? '';
 
-/// Opens Settings and FAILS unless the server says it is the test-mode API.
-/// Nothing is typed into any form before this check has passed.
+/// Opens Profile (the account button `nav.settings` of a tab screen) and
+/// FAILS unless the server says it is the test-mode API. Nothing is typed
+/// into any form before this check has passed. The pushed pages have no
+/// account button: call p10BackToHome first.
 Future<void> p10ExpectTestServer(WidgetTester tester) async {
   await p10TapKey(tester, 'nav.settings');
   await p10WaitFor(tester, find.byKey(const Key('settings.accountKind')));

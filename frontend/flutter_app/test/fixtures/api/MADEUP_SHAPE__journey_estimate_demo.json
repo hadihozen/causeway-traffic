@@ -1,0 +1,177 @@
+{
+  "label": "MADEUP_SHAPE",
+  "note": "MADE-UP shape written by hand from docs/ui_simplify_proposal.md section 3. It was not recorded from a running API and no value in it is a project result.",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/journey/estimate?crossing=CAUSEWAY&direction=SG_TO_MY&travel_mode=car",
+    "auth": "none",
+    "body": null
+  },
+  "status": 200,
+  "elapsed_ms_on_shared_cpu": null,
+  "headers": {
+    "content-type": "application/json"
+  },
+  "body": {
+    "retrieved_at": "2026-12-09T06:05:00Z",
+    "forecast_max_age_seconds": 900,
+    "measured_max_age_seconds": 900,
+    "data_source": "synthetic",
+    "crossing": "CAUSEWAY",
+    "direction": "SG_TO_MY",
+    "travel_mode": "car",
+    "modelled_travel_mode": "car",
+    "serving_model": {
+      "model_type": "random_forest",
+      "version": "demo-ownerwaits-v1-r20261208t130103",
+      "training_data_source": "synthetic",
+      "training_data_start": null,
+      "training_data_end": null
+    },
+    "legs": [
+      {
+        "position": 1,
+        "checkpoint_code": "WOODLANDS",
+        "checkpoint_name": "Woodlands Checkpoint",
+        "country_code": "SG",
+        "has_camera_coverage": true,
+        "is_paired_estimate": false,
+        "source_checkpoint": null,
+        "measured": {
+          "congestion_level": "HIGH",
+          "level_is_provisional": false,
+          "level_unavailable_reason": null,
+          "observed_at": "2026-12-09T06:02:10Z"
+        },
+        "forecast_status": "ok",
+        "forecast_generated_at": "2026-12-09T06:03:00Z",
+        "forecast_age_seconds": 120,
+        "horizons": [
+          {
+            "horizon_minutes": 0,
+            "target_time": "2026-12-09T05:55:00Z",
+            "congestion_level": "MODERATE",
+            "predicted_wait_minutes": 16.6,
+            "wait_lower_minutes": 8.7,
+            "wait_upper_minutes": 24.5,
+            "wait_unavailable_reason": null,
+            "confidence_level": "UNAVAILABLE"
+          },
+          {
+            "horizon_minutes": 30,
+            "target_time": "2026-12-09T06:25:00Z",
+            "congestion_level": "MODERATE",
+            "predicted_wait_minutes": 18.0,
+            "wait_lower_minutes": 9.5,
+            "wait_upper_minutes": 26.5,
+            "wait_unavailable_reason": null,
+            "confidence_level": "UNAVAILABLE"
+          },
+          {
+            "horizon_minutes": 60,
+            "target_time": "2026-12-09T06:55:00Z",
+            "congestion_level": "HIGH",
+            "predicted_wait_minutes": 22.4,
+            "wait_lower_minutes": 12.0,
+            "wait_upper_minutes": 32.8,
+            "wait_unavailable_reason": null,
+            "confidence_level": "UNAVAILABLE"
+          },
+          {
+            "horizon_minutes": 120,
+            "target_time": "2026-12-09T07:55:00Z",
+            "congestion_level": "HIGH",
+            "predicted_wait_minutes": 25.1,
+            "wait_lower_minutes": 13.9,
+            "wait_upper_minutes": 36.3,
+            "wait_unavailable_reason": null,
+            "confidence_level": "UNAVAILABLE"
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "checkpoint_code": "JB_CIQ",
+        "checkpoint_name": "Bangunan Sultan Iskandar (Johor Bahru CIQ)",
+        "country_code": "MY",
+        "has_camera_coverage": false,
+        "is_paired_estimate": true,
+        "source_checkpoint": "WOODLANDS",
+        "measured": {
+          "congestion_level": "HIGH",
+          "level_is_provisional": false,
+          "level_unavailable_reason": null,
+          "observed_at": "2026-12-09T06:02:10Z"
+        },
+        "forecast_status": "ok",
+        "forecast_generated_at": "2026-12-09T06:03:00Z",
+        "forecast_age_seconds": 120,
+        "horizons": [
+          {
+            "horizon_minutes": 0,
+            "target_time": "2026-12-09T05:55:00Z",
+            "congestion_level": "MODERATE",
+            "predicted_wait_minutes": null,
+            "wait_lower_minutes": null,
+            "wait_upper_minutes": null,
+            "wait_unavailable_reason": "paired_estimate",
+            "confidence_level": "UNAVAILABLE"
+          },
+          {
+            "horizon_minutes": 30,
+            "target_time": "2026-12-09T06:25:00Z",
+            "congestion_level": "MODERATE",
+            "predicted_wait_minutes": null,
+            "wait_lower_minutes": null,
+            "wait_upper_minutes": null,
+            "wait_unavailable_reason": "paired_estimate",
+            "confidence_level": "UNAVAILABLE"
+          },
+          {
+            "horizon_minutes": 60,
+            "target_time": "2026-12-09T06:55:00Z",
+            "congestion_level": "HIGH",
+            "predicted_wait_minutes": null,
+            "wait_lower_minutes": null,
+            "wait_upper_minutes": null,
+            "wait_unavailable_reason": "paired_estimate",
+            "confidence_level": "UNAVAILABLE"
+          },
+          {
+            "horizon_minutes": 120,
+            "target_time": "2026-12-09T07:55:00Z",
+            "congestion_level": "HIGH",
+            "predicted_wait_minutes": null,
+            "wait_lower_minutes": null,
+            "wait_upper_minutes": null,
+            "wait_unavailable_reason": "paired_estimate",
+            "confidence_level": "UNAVAILABLE"
+          }
+        ]
+      }
+    ],
+    "totals": [
+      {
+        "horizon_minutes": 0,
+        "total_wait_minutes": null,
+        "total_unavailable_reason": "malaysian_side_no_estimate"
+      },
+      {
+        "horizon_minutes": 30,
+        "total_wait_minutes": null,
+        "total_unavailable_reason": "malaysian_side_no_estimate"
+      },
+      {
+        "horizon_minutes": 60,
+        "total_wait_minutes": null,
+        "total_unavailable_reason": "malaysian_side_no_estimate"
+      },
+      {
+        "horizon_minutes": 120,
+        "total_wait_minutes": null,
+        "total_unavailable_reason": "malaysian_side_no_estimate"
+      }
+    ],
+    "notice": "Demonstration data - not real traffic"
+  }
+}

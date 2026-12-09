@@ -3,12 +3,29 @@
     python -m app.workers.demo_worker [--once] [--bundle-dir DIR]
 
 It runs ONLY in demonstration mode (DEMO_MODE=true), started by the launcher
-(scripts\\demo_launch.ps1), and writes ONLY into causeway_traffic_demo. It has
-one job, the feed: after each finished 5-minute bucket it writes the
+(scripts\\demo_launch.ps1), and writes ONLY into causeway_traffic_demo. Its
+first job is the feed: after each finished 5-minute bucket it writes the
 generator's traffic_records rows of that bucket for the four placeholder
 regions, marked data_source = 'synthetic'. No camera frame, detector,
-back-fill, retention, weather or holiday job runs here, no collection log row
-is written and no wait is added.
+back-fill, retention, weather or holiday job runs here and no collection log
+row is written.
+
+After each feed run that worked, the wait feed runs (run_wait_feed_once,
+docs/ui_simplify_proposal.md section 4): it adds the invented waiting times
+of app.demo.wait_feed for every finished 30-minute slot, for the four
+checkpoints, both directions, car and motorcycle, marked source = 'synthetic'
+with the note 'generated:demo_feed_v1'. These values are invented for the
+demonstration and are not measurements; the Malaysian-side rows are invented
+from Singapore-side synthetic traffic and are not a model of the Malaysian
+side. Each series continues after its own newest stored synthetic wait, so a
+feed row never lies on top of a loaded bundle row of that series. A series
+never starts earlier than 28 days before the day after the last day of the
+generated bundle, and a series without a stored row (the Malaysian side after
+a demonstration reset) starts there, so the 28-day window of the analytics is
+filled for all four checkpoints. At most 336 slots (7 days) per series are
+written in one run; a longer gap is filled over several runs, oldest first
+(the 28 days take five runs, so the newest days come last). A wait feed that
+fails is logged and changes nothing else: the forecast still runs.
 
 After each feed run that worked, the normal forecast cycle runs (Phase 7,
 app/workers/forecast_job.py, ml_plan 14) for the bucket the feed has just
@@ -25,7 +42,8 @@ writes nothing twice.
 
 Start (FEED-2): settings, logging, the mode, the database-mode guard, the
 worker's own process lock (an advisory lock on 40_060_001, so two
-demonstration workers cannot run on one database), the four regions, the seed.
+demonstration workers cannot run on one database), the four regions, the seed
+and the last day of the generated bundle.
 Stop: Ctrl+C, Ctrl+Break or SIGTERM ends the loop after the current run
 (exit 0); a second signal interrupts at once (exit 1).
 
@@ -37,7 +55,7 @@ import argparse
 import signal
 import threading
 from collections.abc import Callable, Mapping, Sequence
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any, Final
 
@@ -50,11 +68,13 @@ from app.core.config import PROJECT_ROOT, Settings, get_settings
 from app.core.errors import describe_exception
 from app.core.logging import configure_logging, get_logger
 from app.database.session import get_engine
-from app.demo import generator
+from app.demo import generator, wait_feed
 from app.demo.regions import DEMO_REGION_NAMES, region_by_name
 from app.ml import dataset_rules
 from app.repositories import camera_regions as camera_regions_repo
+from app.repositories import synthetic_wait_feed as synthetic_wait_feed_repo
 from app.repositories import traffic_records as traffic_records_repo
+from app.repositories.synthetic_wait_feed import FeedWait
 from app.repositories.traffic_records import SyntheticRecordValues
 from app.services.http_client import SessionFactory
 from app.workers.forecast_job import ForecastRuntime, forecast_job, prepare_forecast
@@ -74,6 +94,9 @@ logger = get_logger("app.workers.demo_worker")
 
 DEMO_WORKER_LOCK_KEY: Final[int] = 40_060_001
 FEED_MAX_BUCKETS: Final[int] = 288  # catch-up limit: one day
+# (P) the wait feed writes at most this many 30-minute slots (7 days) per
+# series in one run; a longer gap is filled over several runs.
+WAIT_FEED_MAX_SLOTS: Final[int] = 336
 FEED_WAKE_DELAY_SECONDS: Final[int] = 5  # wake 5 s after each bucket boundary
 # The main thread waits in steps of this length, so a stop signal is seen soon.
 STOP_POLL_SECONDS: Final[float] = 1.0
@@ -144,6 +167,68 @@ def run_feed_once(
             bucket += _BUCKET
 
         inserted = traffic_records_repo.insert_synthetic_records(session, rows)
+        session.commit()
+    return inserted
+
+
+# ---------------------------------------------------------------------
+# The wait feed (docs/ui_simplify_proposal.md, section 4.2)
+# ---------------------------------------------------------------------
+def run_wait_feed_once(
+    session_factory: SessionFactory,
+    *,
+    seed: int,
+    bundle_end_date: date,
+    now: datetime,
+    max_slots: int = WAIT_FEED_MAX_SLOTS,
+) -> int:
+    """Write the invented waits of every finished slot not stored yet; return rows inserted.
+
+    The rows are invented for the demonstration (app.demo.wait_feed), never
+    measurements. bundle_end_date is the last day of the generated bundle.
+    The start rule is per series (wait_feed.earliest_start, review fix R9):
+    each of the 16 series starts after the slot of its OWN newest stored
+    synthetic wait (one read; loaded bundle rows count too), but never
+    earlier than 28 days before 00:00 Singapore time of the day after
+    bundle_end_date; a series without a stored row starts at that earliest
+    moment. So no feed row lies on top of a loaded row of its series, and a
+    series the bundle does not hold is filled for the 28-day window of the
+    analytics. Every series stops at the last slot that ended at or before
+    now, so no row is in the future. At most max_slots slots per series; a
+    longer gap is filled over several runs, oldest first. One transaction,
+    one commit. A repeated run writes nothing twice: the next run starts
+    each series after the slot of its newest row, and a slot that gave no
+    row gives no row again when it is made again.
+    """
+    if now.tzinfo is None or now.utcoffset() is None:
+        raise ValueError("now must carry a time zone (use UTC)")
+    if max_slots < 1:
+        raise ValueError("max_slots must be at least 1")
+    earliest = wait_feed.earliest_start(bundle_end_date)
+
+    with session_factory() as session:
+        newest = synthetic_wait_feed_repo.newest_synthetic_observed_at(session)
+        rows: list[FeedWait] = []
+        bucket_totals: dict[tuple[int, datetime], int] = {}
+        for series in wait_feed.WAIT_SERIES:
+            slots = wait_feed.slots_to_write(
+                newest=newest.get(series.key), earliest=earliest, now=now, max_slots=max_slots
+            )
+            for slot in slots:
+                for wait in wait_feed.generate_slot(
+                    seed, series, slot, bucket_totals=bucket_totals
+                ):
+                    rows.append(
+                        FeedWait(
+                            location_code=wait.location_code,
+                            direction=wait.direction,
+                            travel_mode=wait.travel_mode,
+                            observed_at=wait.observed_at,
+                            wait_minutes=wait.wait_minutes,
+                        )
+                    )
+
+        inserted = synthetic_wait_feed_repo.insert_feed_waits(session, rows)
         session.commit()
     return inserted
 
@@ -234,6 +319,32 @@ def read_seed(bundle_dir: Path) -> int:
     return int(manifest["seed"])
 
 
+def read_bundle_end(bundle_dir: Path) -> date:
+    """The last day (end_date) of the generated bundle; StartupRefused without a usable one.
+
+    The start rule of the wait feed is counted from the day after it
+    (run_wait_feed_once).
+    """
+    try:
+        manifest = generator.read_manifest(bundle_dir)
+    except FileNotFoundError:
+        raise StartupRefused(
+            "the generator manifest was not found; run scripts\\demo_reset.ps1 first"
+        ) from None
+    except (OSError, ValueError) as error:
+        reason = type(error).__name__ if isinstance(error, OSError) else str(error)
+        raise StartupRefused(f"the generator manifest cannot be used: {reason}") from None
+    end_date = manifest.get("end_date")
+    if not isinstance(end_date, str):
+        raise StartupRefused("the generator manifest cannot be used: end_date must be a date")
+    try:
+        return date.fromisoformat(end_date)
+    except ValueError:
+        raise StartupRefused(
+            "the generator manifest cannot be used: end_date must be a date"
+        ) from None
+
+
 def _make_stop_handler(stop: threading.Event) -> Callable[[int, object], None]:
     """First signal: set the stop event. A further signal: interrupt at once."""
     received = 0
@@ -283,13 +394,17 @@ def _run_logged(
     *,
     seed: int,
     regions: Mapping[str, int],
+    bundle_end_date: date,
     forecast: ForecastRuntime | None = None,
 ) -> bool:
-    """One feed run with the real clock, then the forecast cycle; True when the feed worked.
+    """One feed run with the real clock, then the wait feed, then the forecast cycle.
 
-    The clock is read once. The forecast uses the bucket the feed has just
-    written as its anchor; forecast_job reads its own clock and never raises.
-    Never raises an Exception.
+    True when the traffic feed worked. The clock is read once. A failed
+    traffic feed ends the run (no wait feed, no forecast). A failed wait feed
+    is only logged: it does not change the return value and never skips the
+    forecast. The forecast uses the bucket the feed has just written as its
+    anchor; forecast_job reads its own clock and never raises. Never raises
+    an Exception.
     """
     now = datetime.now(UTC)
     try:
@@ -298,6 +413,15 @@ def _run_logged(
         logger.error("feed run failed: %s", describe_exception(exc))
         return False
     logger.info("feed run: %d synthetic traffic row(s) inserted", inserted)
+    # Its own try/except: the forecast must not stop because the wait feed failed.
+    try:
+        waits = run_wait_feed_once(
+            session_factory, seed=seed, bundle_end_date=bundle_end_date, now=now
+        )
+    except Exception as exc:
+        logger.error("wait feed run failed: %s", describe_exception(exc))
+    else:
+        logger.info("wait feed run: %d synthetic wait(s) inserted", waits)
     if forecast is not None:
         forecast_job(forecast, anchor=dataset_rules.bucket_start(now) - _BUCKET)
     return True
@@ -316,7 +440,10 @@ def build_parser() -> argparse.ArgumentParser:
     """The command-line options of the demonstration worker."""
     parser = argparse.ArgumentParser(
         prog="python -m app.workers.demo_worker",
-        description="Feed synthetic traffic rows into causeway_traffic_demo (DEMO_MODE=true only).",
+        description=(
+            "Feed synthetic traffic rows and invented waiting times into causeway_traffic_demo "
+            "(DEMO_MODE=true only)."
+        ),
     )
     parser.add_argument("--once", action="store_true", help="one feed run, then exit")
     parser.add_argument(
@@ -350,7 +477,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         lock_connection = acquire_demo_lock(engine)
         session_factory = build_session_factory(engine)
         regions = find_demo_regions(session_factory)
-        seed = read_seed((PROJECT_ROOT / args.bundle_dir).resolve())
+        bundle_dir = (PROJECT_ROOT / args.bundle_dir).resolve()
+        seed = read_seed(bundle_dir)
+        bundle_end_date = read_bundle_end(bundle_dir)
         # The forecast step (DEMO7-1): not gated by FORECAST_ENABLED (ml_plan 14).
         forecast = prepare_forecast(
             settings,
@@ -376,13 +505,25 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     try:
         if args.once:
-            worked = _run_logged(session_factory, seed=seed, regions=regions, forecast=forecast)
+            worked = _run_logged(
+                session_factory,
+                seed=seed,
+                regions=regions,
+                bundle_end_date=bundle_end_date,
+                forecast=forecast,
+            )
             return EXIT_OK if worked else EXIT_ERROR
 
         stop = threading.Event()
         previous = _install_signal_handlers(stop)
         try:
-            _run_logged(session_factory, seed=seed, regions=regions, forecast=forecast)
+            _run_logged(
+                session_factory,
+                seed=seed,
+                regions=regions,
+                bundle_end_date=bundle_end_date,
+                forecast=forecast,
+            )
             while not stop.is_set():
                 _wait_until(stop, next_wake_time(datetime.now(UTC)))
                 if stop.is_set():
@@ -390,7 +531,13 @@ def main(argv: Sequence[str] | None = None) -> int:
                 if not lock_is_alive(lock_connection):
                     logger.error("the lock connection was lost; stopping")
                     return EXIT_RUN_FAILED
-                _run_logged(session_factory, seed=seed, regions=regions, forecast=forecast)
+                _run_logged(
+                    session_factory,
+                    seed=seed,
+                    regions=regions,
+                    bundle_end_date=bundle_end_date,
+                    forecast=forecast,
+                )
         finally:
             _restore_signal_handlers(previous)
         logger.info("demo_worker stopped cleanly")

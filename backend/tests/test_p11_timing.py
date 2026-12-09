@@ -334,3 +334,20 @@ def test_the_dart_timing_test_accepts_only_the_demonstration_api_on_8001() -> No
     for forbidden in (":8000", ":8011", "pumpAndSettle("):
         assert forbidden not in code
     assert "P11TIMING kind=" in code
+
+
+def test_the_markdown_says_that_a_first_display_after_9_december_is_not_comparable() -> None:
+    """Changes after review (9 December 2026): since the UI simplification the first-display
+    interval passes through the new Home and the tap on "All checkpoints". timing.md says
+    next to the figure that it is not comparable with earlier Phase 11 figures."""
+    summary = timing_summary.summarise(
+        timing_summary.parse_log(madeup_log([700.0] * 20)), expected_refreshes=20
+    )
+    markdown = timing_summary._markdown(summary, log_name="madeup.log")
+    lines = markdown.splitlines()
+    figure_at = next(index for index, line in enumerate(lines) if line.startswith("First display"))
+    note = lines[figure_at + 1]
+    assert note == timing_summary.FIRST_DISPLAY_NOTE
+    assert "9 December 2026" in note
+    assert 'the new Home and the tap on "All checkpoints"' in note
+    assert "not comparable with the first-display figures of earlier Phase 11 runs" in note

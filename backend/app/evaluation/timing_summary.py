@@ -14,6 +14,15 @@ median, worst and p95 (numpy.percentile, default linear method); the failed
 repeats; the repeats flagged near a 60 s Home timer tick, and the figures
 both with and without the flagged repeats; and the first display.
 
+The first display after 9 December 2026. Since the UI simplification of that
+date the timed cards are on the page "All checkpoints", opened from the new
+Home. A "first" sample measured after that date runs from the tap on "Skip
+for now" THROUGH the new Home and the test's own tap on "All checkpoints" to
+the cards: a longer interval than the "first" figure of the earlier Phase 11
+runs. The two are not comparable and must not be mixed; timing.md says so
+next to the figure. (The refresh figure is measured on the same cards as
+before.)
+
 A failed repeat (ok=false: an error was shown, or the test gave up at its
 30 s limit) is counted and listed, never dropped. But its time is NOT a
 response time, so it never enters the median, p95 or worst (Fix step of
@@ -54,6 +63,12 @@ LINE: Final[re.Pattern[str]] = re.compile(
     r"P11TIMING kind=(first|refresh) i=(\d+) ms=(\d+(?:\.\d+)?) ok=(true|false) tick=(true|false)"
 )
 TARGET_MS: Final[float] = 5000.0
+# Written under the first-display figure of timing.md (see the module text).
+FIRST_DISPLAY_NOTE: Final[str] = (
+    "Note on the first display: in a run after 9 December 2026 this interval passes through "
+    'the new Home and the tap on "All checkpoints" (made by the test) before the cards are '
+    "shown. It is not comparable with the first-display figures of earlier Phase 11 runs."
+)
 EXPECTED_REFRESHES: Final[int] = 20
 DEFAULT_ROOT: Final[Path] = (
     PROJECT_ROOT / "ml" / "evaluation" / "results" / "phase11" / "e2e_timing"
@@ -201,6 +216,7 @@ def _markdown(summary: dict[str, Any], *, log_name: str) -> str:
         "First display (tap on Skip for now to both cards shown): "
         f"{_cell(summary['first_display']['ms'])} ms, "
         f"ok {summary['first_display']['ok']}.",
+        FIRST_DISPLAY_NOTE,
         "",
         f"Verdict against {summary['target_ms']:.0f} ms: {summary['verdict']}"
         + (f" ({'; '.join(summary['reasons'])})" if summary["reasons"] else "")

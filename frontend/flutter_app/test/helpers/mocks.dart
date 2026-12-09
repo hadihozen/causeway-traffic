@@ -1,5 +1,6 @@
-// mocktail mocks of the eight endpoint classes (contract 9.2, TST9-3; the
-// eighth, ObservationsApi, came with Phase 10).
+// mocktail mocks of the nine endpoint classes (contract 9.2, TST9-3; the
+// eighth, ObservationsApi, came with Phase 10 and the ninth, JourneyApi,
+// with the simple screens).
 
 import 'dart:async';
 
@@ -7,6 +8,8 @@ import 'package:causeway_traffic/core/fetched.dart';
 import 'package:causeway_traffic/models/analytics_models.dart';
 import 'package:causeway_traffic/models/auth_models.dart';
 import 'package:causeway_traffic/models/health_models.dart';
+import 'package:causeway_traffic/models/journey_analytics_models.dart';
+import 'package:causeway_traffic/models/journey_models.dart';
 import 'package:causeway_traffic/models/observation_models.dart';
 import 'package:causeway_traffic/models/planner_models.dart';
 import 'package:causeway_traffic/models/prediction_models.dart';
@@ -16,6 +19,7 @@ import 'package:causeway_traffic/providers/api_providers.dart';
 import 'package:causeway_traffic/services/analytics_api.dart';
 import 'package:causeway_traffic/services/auth_api.dart';
 import 'package:causeway_traffic/services/health_api.dart';
+import 'package:causeway_traffic/services/journey_api.dart';
 import 'package:causeway_traffic/services/observations_api.dart';
 import 'package:causeway_traffic/services/planner_api.dart';
 import 'package:causeway_traffic/services/predictions_api.dart';
@@ -42,11 +46,22 @@ class MockAnalyticsApi extends Mock implements AnalyticsApi {}
 
 class MockObservationsApi extends Mock implements ObservationsApi {}
 
+class MockJourneyApi extends Mock implements JourneyApi {}
+
 /// Fallback values for any() (call in setUpAll of every file that uses
 /// any() or creates a TestApis).
 void registerFallbacks() {
   registerFallbackValue(const PlanRequest(direction: 'SG_TO_MY'));
   registerFallbackValue(AnalyticsKind.daily);
+  // A MADE-UP request, used only as the fallback of any().
+  registerFallbackValue(
+    const JourneyPlanRequest(
+      crossing: 'CAUSEWAY',
+      direction: 'SG_TO_MY',
+      travelMode: 'car',
+      departureTime: null,
+    ),
+  );
   // A MADE-UP request, used only as the fallback of any().
   registerFallbackValue(
     WaitReportRequest(
@@ -79,7 +94,7 @@ void registerFallbacks() {
   );
 }
 
-/// The eight mocks and the overrides that put them into a ProviderScope.
+/// The nine mocks and the overrides that put them into a ProviderScope.
 ///
 /// The constructor calls stubAllPending() and then stubDefaults(). A test
 /// adds its own stubs AFTER creating the TestApis (a later `when` wins).
@@ -98,8 +113,9 @@ class TestApis {
   final MockPlannerApi planner = MockPlannerApi();
   final MockAnalyticsApi analytics = MockAnalyticsApi();
   final MockObservationsApi observations = MockObservationsApi();
+  final MockJourneyApi journey = MockJourneyApi();
 
-  /// Overrides of the eight endpoint providers with the mocks above.
+  /// Overrides of the nine endpoint providers with the mocks above.
   List<Override> get overrides => [
     authApiProvider.overrideWithValue(auth),
     usersApiProvider.overrideWithValue(users),
@@ -109,9 +125,10 @@ class TestApis {
     plannerApiProvider.overrideWithValue(planner),
     analyticsApiProvider.overrideWithValue(analytics),
     observationsApiProvider.overrideWithValue(observations),
+    journeyApiProvider.overrideWithValue(journey),
   ];
 
-  /// Stubs EVERY method of the eight mocks (any arguments) with a future
+  /// Stubs EVERY method of the nine mocks (any arguments) with a future
   /// that never completes, so a screen that calls an endpoint the test did
   /// not stub waits instead of throwing.
   void stubAllPending() {
@@ -190,6 +207,26 @@ class TestApis {
     // ObservationsApi
     when(() => observations.send(any()))
         .thenAnswer((_) => _pending<SentReport>());
+
+    // JourneyApi
+    when(
+      () => journey.estimate(
+        crossing: any(named: 'crossing'),
+        direction: any(named: 'direction'),
+        travelMode: any(named: 'travelMode'),
+      ),
+    ).thenAnswer((_) => _pending<Fetched<JourneyEstimate>>());
+    when(() => journey.context())
+        .thenAnswer((_) => _pending<Fetched<JourneyContext>>());
+    when(() => journey.plan(any()))
+        .thenAnswer((_) => _pending<Fetched<JourneyPlan>>());
+    when(
+      () => journey.analytics(
+        crossing: any(named: 'crossing'),
+        direction: any(named: 'direction'),
+        travelMode: any(named: 'travelMode'),
+      ),
+    ).thenAnswer((_) => _pending<Fetched<JourneyAnalytics>>());
   }
 
   /// Stubs health() with EMPTY_TEST_DB__health, and getPreferences() and

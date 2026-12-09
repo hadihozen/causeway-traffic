@@ -591,7 +591,7 @@ void main() {
       await _pumpAnswer(tester, mixed(), receivedAt: kTestNow);
 
       expect(_inside('plan.option.1', patternLabel), findsOneWidget);
-      expect(_inside('plan.option.1', 'Congestion: High'), findsOneWidget);
+      expect(_inside('plan.option.1', 'Congestion: Heavy'), findsOneWidget);
       expect(_inside('plan.option.0', patternLabel), findsNothing);
       expect(_inside('plan.recommendation', patternLabel), findsNothing);
       expect(

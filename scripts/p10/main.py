@@ -1057,7 +1057,7 @@ class E2ERun:
         self.finish(
             12,
             verdict12,
-            what="The app on the emulator; Home compared with the API",
+            what=f"The app on the emulator; {app_step.COMPARED_SCREEN} compared with the API",
             commands=[command],
         )
         verdict13 = steps.rule_step13_app(

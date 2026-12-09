@@ -14,8 +14,12 @@ The functions here are used by three callers:
   apply_review, is_slot_violation);
 - the dataset builder (label_rows, report_rows), which reads labels through
   the allow-list of sources it is given;
-- the demonstration loader (replace_synthetic_waits), the only writer of
-  synthetic waits, which checks the connected database itself first.
+- the demonstration loader (replace_synthetic_waits), which checks the
+  connected database itself first. It is the only writer of synthetic waits
+  IN THIS MODULE. The second and last writer of synthetic waits is the
+  demonstration wait feed, app/repositories/synthetic_wait_feed.py
+  (insert_feed_waits, called only by the demonstration worker), with the
+  same database check; replace_synthetic_waits deletes the feed's rows too.
 
 Like every repository: the session comes first, the other arguments are given
 by name, nothing is committed or rolled back here, no HTTP error is raised and

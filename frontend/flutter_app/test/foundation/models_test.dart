@@ -8,6 +8,8 @@ import 'package:causeway_traffic/core/labels.dart';
 import 'package:causeway_traffic/models/analytics_models.dart';
 import 'package:causeway_traffic/models/auth_models.dart';
 import 'package:causeway_traffic/models/health_models.dart';
+import 'package:causeway_traffic/models/journey_analytics_models.dart';
+import 'package:causeway_traffic/models/journey_models.dart';
 import 'package:causeway_traffic/models/observation_models.dart';
 import 'package:causeway_traffic/models/planner_models.dart';
 import 'package:causeway_traffic/models/prediction_models.dart';
@@ -69,6 +71,13 @@ final List<(List<String>, String, _Parser)> _parserTable = [
   (['planner_recommend_'], 'PlanAnswer', PlanAnswer.fromJson),
   (['planner_plan_by_id'], 'PlanAnswer', PlanAnswer.fromJson),
   (['planner_history'], 'PlanHistoryPage', PlanHistoryPage.fromJson),
+  // The MADEUP_SHAPE samples of the four /journey routes (written by hand
+  // in the shape of docs/ui_simplify_proposal.md, section 3; every value is
+  // made up). They stand BEFORE the row 'analytics_': the first row wins.
+  (['journey_estimate'], 'JourneyEstimate', JourneyEstimate.fromJson),
+  (['journey_context'], 'JourneyContext', JourneyContext.fromJson),
+  (['journey_plan'], 'JourneyPlan', JourneyPlan.fromJson),
+  (['journey_waits'], 'JourneyAnalytics', JourneyAnalytics.fromJson),
   (['analytics_'], 'AnalyticsAnswer', AnalyticsAnswer.fromJson),
   // Phase 10: the MADEUP_TEST_DB__observations_post_* answers (201 and 200).
   (['observations_post'], 'WaitReport', WaitReport.fromJson),
@@ -135,6 +144,22 @@ void main() {
             .where((n) => n.startsWith('MADEUP_TEST_DB__observations_'))
             .length,
         8,
+      );
+      // UI simplification (its contract 6.2): ten hand-written samples of
+      // the /journey routes under their own prefix, so the pins above stay.
+      final journey = files
+          .where((n) => n.startsWith('MADEUP_SHAPE__journey_'))
+          .toList();
+      expect(journey, hasLength(10));
+      // Every one of them has a parser row of its own model.
+      expect(
+        {for (final n in journey) _parserFor(n)?.$1},
+        {
+          'JourneyEstimate',
+          'JourneyContext',
+          'JourneyPlan',
+          'JourneyAnalytics',
+        },
       );
     });
 

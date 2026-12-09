@@ -7,7 +7,6 @@ import 'package:causeway_traffic/features/traffic/camera_images_view.dart';
 import 'package:causeway_traffic/models/api_codes.dart';
 import 'package:causeway_traffic/models/traffic_models.dart';
 import 'package:causeway_traffic/providers/api_providers.dart';
-import 'package:causeway_traffic/routing/app_shell.dart';
 import 'package:causeway_traffic/routing/routes.dart';
 import 'package:causeway_traffic/widgets/attribution_footer.dart';
 import 'package:causeway_traffic/widgets/banners.dart';
@@ -84,10 +83,19 @@ class _MapScreenState extends ConsumerState<MapScreen> {
           : _layout(context, fetched, traffic);
     }
     final shown = traffic.value;
+    final canPop = context.canPop();
     return Scaffold(
+      // A pushed page: its only top-bar control is the back arrow. Opened
+      // directly (nothing below), the arrow goes to Home.
       appBar: AppBar(
         title: const Text('Live traffic'),
-        actions: const [AppTopActions()],
+        leading: canPop
+            ? null
+            : IconButton(
+                icon: const Icon(Icons.arrow_back),
+                tooltip: 'Back',
+                onPressed: () => context.go(AppRoutes.home),
+              ),
       ),
       body: PinnedDemoNotice(
         show: shown != null && isSyntheticSource(shown.data.dataSource),

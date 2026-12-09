@@ -1,8 +1,10 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Plain (not encrypted) key-value storage on the phone (contract CA9-2).
-/// It holds only the last-good-answer cache of public answers: never a
-/// token, a password or personal data.
+/// It holds the last-good-answer cache of public answers and display
+/// choices that are not personal data (the theme, the journey selection of
+/// vehicle, direction and crossing): never a token, a password or personal
+/// data.
 abstract interface class KeyValueStore {
   Future<String?> getString(String key);
   Future<void> setString(String key, String value);

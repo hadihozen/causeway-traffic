@@ -387,8 +387,8 @@ def test_openapi_lists_forty_three_endpoints_on_thirty_nine_paths_under_eight_ta
         for tag in operation.get("tags", [])
     }
 
-    assert len(paths) == 40  # + the detections endpoint (UI redesign D3)
-    assert len(endpoints) == 44
+    assert len(paths) == 44  # + detections (UI redesign D3) + the four journey paths
+    assert len(endpoints) == 48
     assert all(path.startswith("/api/v1/") for path in paths)
     assert tags == {
         "health",
@@ -398,5 +398,6 @@ def test_openapi_lists_forty_three_endpoints_on_thirty_nine_paths_under_eight_ta
         "observations",
         "predictions",
         "planner",
+        "journey",
         "analytics",
     }

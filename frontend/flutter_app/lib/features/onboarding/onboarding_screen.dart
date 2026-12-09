@@ -1,7 +1,9 @@
 import 'package:causeway_traffic/core/app_error.dart';
 import 'package:causeway_traffic/core/labels.dart';
+import 'package:causeway_traffic/core/texts.dart';
 import 'package:causeway_traffic/models/api_codes.dart';
 import 'package:causeway_traffic/models/user_models.dart';
+import 'package:causeway_traffic/providers/journey_selection_provider.dart';
 import 'package:causeway_traffic/providers/session_provider.dart';
 import 'package:causeway_traffic/providers/user_settings_providers.dart';
 import 'package:causeway_traffic/routing/routes.dart';
@@ -17,6 +19,16 @@ import 'package:go_router/go_router.dart';
 // Skip button; saving or skipping lets the router open Home.
 // Edit mode (/settings/preferences): "Travel preferences", saved and closed.
 // Every answer may stay empty (null = not answered).
+//
+// What the answers do (the intro of the first mode says the same):
+// - The save of the FIRST mode also stores the shared journey selection of
+//   Home, Analytics and Planner from the usual direction and the preferred
+//   checkpoint, but only when no selection is stored on the phone yet (no
+//   request). The vehicle is not asked, so it stays the default.
+//   The save of the edit mode never touches the journey: that page shows
+//   no intro, so nothing on it would say that the other tabs change.
+// - They are the defaults of the old form "Compare both crossings" and are
+//   read by the alert check.
 
 const List<String> _commuterTypes = [
   'daily_commuter',
@@ -32,6 +44,10 @@ const List<String> _travelPeriods = [
   'evening',
   'varies',
 ];
+
+/// How long a save waits for the phone's store before it goes on without
+/// the first journey.
+const Duration _seedWait = Duration(seconds: 2);
 
 class OnboardingScreen extends ConsumerStatefulWidget {
   const OnboardingScreen({super.key, this.editMode = false});
@@ -88,12 +104,27 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       return;
     }
     if (!mounted) return;
-    setState(() => _saving = false);
     if (!widget.editMode) {
+      // First mode only (its intro says so): the saved answers become the
+      // first journey, unless the phone already holds one. This reads and
+      // writes the phone's own store only. A store that does not answer
+      // never keeps the user on this screen.
+      await ref
+          .read(journeySelectionProvider.notifier)
+          .seedFromAnswers(
+            usualDirection: value.usualDirection,
+            preferredCheckpointCode: value.preferredCheckpointCode,
+          )
+          .timeout(_seedWait, onTimeout: () => false);
+      if (!mounted) return;
+      setState(() => _saving = false);
       // The redirect then opens Home.
       ref.read(sessionProvider.notifier).markOnboardingDone();
       return;
     }
+    // Edit mode (Profile > Travel preferences): the journey of Home,
+    // Analytics and Planner is left as it is.
+    setState(() => _saving = false);
     ScaffoldMessenger.of(context)
         .showSnackBar(const SnackBar(content: Text('Preferences saved.')));
     if (context.canPop()) {
@@ -146,8 +177,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           children: [
             if (!widget.editMode) ...[
               const Text(
-                'These answers set the defaults of the planner and of your '
-                'alerts. You can change them later in Settings.',
+                AppTexts.onboardingIntro,
+                key: Key('onboarding.intro'),
                 softWrap: true,
               ),
               const SizedBox(height: 16),
@@ -156,7 +187,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             if (!widget.editMode) ...[
               const SizedBox(height: 16),
               const Text(
-                'Local alerts can be turned on later in Settings > Alerts.',
+                AppTexts.onboardingAlertsHint,
+                key: Key('onboarding.alertsHint'),
                 softWrap: true,
               ),
             ],

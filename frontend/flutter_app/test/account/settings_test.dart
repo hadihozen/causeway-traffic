@@ -4,6 +4,7 @@
 
 import 'dart:async';
 
+import 'package:causeway_traffic/features/analytics/analytics_screen.dart';
 import 'package:causeway_traffic/features/authentication/welcome_screen.dart';
 import 'package:causeway_traffic/features/settings/settings_screen.dart';
 import 'package:causeway_traffic/models/auth_models.dart';
@@ -111,13 +112,15 @@ void main() {
       // Rule (contract ST9-1): the account part of a guest.
       await _pumpSettings(tester, apis);
 
+      // Rule (UI simplification 2.5, FA-13): the screen is the Profile tab.
       expect(
         find.descendant(
           of: find.byType(AppBar),
-          matching: find.text('Settings'),
+          matching: find.text('Profile'),
         ),
         findsOneWidget,
       );
+      expect(find.text('Settings'), findsNothing);
       expect(
         tester.widget<Text>(find.byKey(const Key('settings.accountKind'))).data,
         'Guest account',
@@ -478,7 +481,8 @@ void main() {
         .dy;
     expect(reportY, greaterThan(alertsY));
     expect(aboutY, greaterThan(reportY));
-    // Nothing between them: the three rows follow each other.
+    // The report row follows Alerts directly. The UI simplification (2.5)
+    // places one new row, Advanced analytics, after the report row.
     final tiles = tester
         .widgetList<ListTile>(find.byType(ListTile))
         .map((t) => (t.key! as ValueKey<String>).value)
@@ -486,6 +490,7 @@ void main() {
     expect(tiles.sublist(tiles.indexOf('settings.alerts')), [
       'settings.alerts',
       'settings.report',
+      'settings.advancedAnalytics',
       'settings.about',
     ]);
 
@@ -493,6 +498,96 @@ void main() {
     await tester.tap(report);
     await _frames(tester, 5);
     expect(find.text('route: /settings/report'), findsOneWidget);
+  });
+
+  testWidgets('FA-13 Profile: the tile Advanced analytics stands after the '
+      'report row and opens /settings/advanced-analytics', (tester) async {
+    final apis = TestApis();
+    await _pumpSettings(tester, apis);
+    await _scrollTo(tester, find.byKey(const Key('settings.about')));
+
+    // Rule (UI simplification 2.5): title, subtitle, place.
+    final advanced = find.byKey(const Key('settings.advancedAnalytics'));
+    final tile = tester.widget<ListTile>(advanced);
+    expect((tile.title! as Text).data, 'Advanced analytics');
+    expect(
+      (tile.subtitle! as Text).data,
+      'Detailed camera statistics, including the congestion score',
+    );
+    expect((tile.trailing! as Icon).icon, Icons.chevron_right);
+    expect(
+      tester.getTopLeft(advanced).dy,
+      greaterThan(
+        tester.getTopLeft(find.byKey(const Key('settings.report'))).dy,
+      ),
+    );
+    // The other blocks of the screen are still there (nothing moved).
+    for (final key in const [
+      'settings.displayName',
+      'settings.saveName',
+      'settings.preferences',
+      'settings.alerts',
+      'settings.report',
+      'settings.about',
+      'settings.server',
+      'settings.theme',
+      'settings.logout',
+    ]) {
+      expect(
+        find.byKey(Key(key), skipOffstage: false),
+        findsOneWidget,
+        reason: key,
+      );
+    }
+
+    await tester.tap(advanced);
+    await _frames(tester, 5);
+    expect(find.text('route: /settings/advanced-analytics'), findsOneWidget);
+  });
+
+  testWidgets('FA-13 Profile in the app: the tile opens the old analytics '
+      'screen with the title Advanced analytics, a back arrow and the header '
+      'actions', (tester) async {
+    setPhoneSize(tester);
+    final apis = TestApis();
+    await pumpApp(tester, apis: apis, initialLocation: AppRoutes.settings);
+    await _frames(tester, 3);
+    expect(find.byType(SettingsScreen), findsOneWidget);
+    await _scrollTo(tester, find.byKey(const Key('settings.about')));
+    await tester.tap(find.byKey(const Key('settings.advancedAnalytics')));
+    await _frames(tester, 5);
+
+    // Rule (UI simplification 2.5): the existing AnalyticsScreen, new title.
+    expect(find.byType(AnalyticsScreen), findsOneWidget);
+    final bar = find.ancestor(
+      of: find.text('Advanced analytics'),
+      matching: find.byType(AppBar),
+    );
+    expect(bar, findsOneWidget);
+    expect(
+      find.descendant(of: bar, matching: find.byType(BackButton)),
+      findsOneWidget,
+    );
+    // A child page of a tab keeps the bell and the avatar (5.5).
+    expect(
+      find.descendant(of: bar, matching: find.byKey(const Key('nav.alerts'))),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: bar, matching: find.byKey(const Key('nav.settings'))),
+      findsOneWidget,
+    );
+    // The Profile tab is the selected tab.
+    expect(
+      tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+      3,
+    );
+
+    // Back returns to Profile.
+    await tester.pageBack();
+    await _frames(tester, 5);
+    expect(find.byType(AnalyticsScreen), findsNothing);
+    expect(find.byType(SettingsScreen), findsOneWidget);
   });
 
   testWidgets('ST9-3: Travel preferences opens /settings/preferences', (

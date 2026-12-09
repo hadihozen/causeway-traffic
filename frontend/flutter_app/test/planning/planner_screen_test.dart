@@ -53,7 +53,7 @@ Future<void> _pumpPlanner(WidgetTester tester, TestApis apis) async {
   await pumpScreen(
     tester,
     screen: const PlannerScreen(),
-    location: AppRoutes.planner,
+    location: AppRoutes.plannerCompare,
     apis: apis,
     clock: FakeClock(kTestNow),
   );
@@ -175,8 +175,8 @@ void main() {
       expect(_direction(tester), {'MY_TO_SG'});
       expect(_preferredLabels(tester), [
         'No preference',
-        'Johor Bahru CIQ (Malaysia)',
-        'Second Link CIQ (Malaysia)',
+        'Johor Bahru CIQ (BSI)',
+        'Sultan Abu Bakar Complex (KSAB)',
       ]);
       expect(_preferred(tester).value, 'SECOND_LINK');
     });
@@ -622,7 +622,7 @@ void main() {
       await pumpScreen(
         tester,
         screen: const PlannerScreen(),
-        location: AppRoutes.planner,
+        location: AppRoutes.plannerCompare,
         apis: apis,
         clock: clock,
       );
@@ -697,7 +697,7 @@ void main() {
       await pumpScreen(
         tester,
         screen: const PlannerScreen(),
-        location: AppRoutes.planner,
+        location: AppRoutes.plannerCompare,
         apis: apis,
         clock: clock,
       );
@@ -745,7 +745,7 @@ void main() {
       await pumpScreen(
         tester,
         screen: const PlannerScreen(),
-        location: AppRoutes.planner,
+        location: AppRoutes.plannerCompare,
         apis: apis,
         clock: FakeClock(kTestNow),
       );
@@ -801,7 +801,7 @@ void main() {
       await pumpScreen(
         tester,
         screen: const PlannerScreen(),
-        location: AppRoutes.planner,
+        location: AppRoutes.plannerCompare,
         apis: apis,
         clock: clock,
       );

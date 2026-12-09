@@ -1,14 +1,22 @@
 // UI redesign of 4 December 2026 (docs/ui_redesign_proposal.md): the glass
 // theme, the new Predictions screen, the dashboard at three widths, the
-// detection viewer and the light/dark toggle.
+// detection viewer and the light/dark setting.
+//
+// Changed by the UI simplification of 9 December 2026
+// (docs/ui_simplify_proposal.md, 6.1): the old dashboard is the page "All
+// checkpoints" (OverviewScreen); the new Home is checked at the same three
+// widths; the theme is changed in Profile only (settings.theme).
 //
 // Inputs: SYNTHETIC_DEMO = answers of the demonstration API (synthetic
-// data, labelled); MADE-UP = hand-written values. None is a project result.
+// data, labelled); MADEUP_SHAPE and MADE-UP = hand-written values. None is
+// a project result.
 import 'dart:math' as math;
 
 import 'package:causeway_traffic/core/theme.dart';
 import 'package:causeway_traffic/features/home/home_screen.dart';
+import 'package:causeway_traffic/features/overview/overview_screen.dart';
 import 'package:causeway_traffic/features/predictions/predictions_screen.dart';
+import 'package:causeway_traffic/features/settings/settings_screen.dart';
 import 'package:causeway_traffic/features/traffic/frame_viewer_screen.dart';
 import 'package:causeway_traffic/models/detection_models.dart';
 import 'package:causeway_traffic/models/prediction_models.dart';
@@ -64,6 +72,25 @@ void _answerSynthetic(TestApis apis) {
           ),
         ),
       );
+}
+
+/// The new Home gets the two MADEUP_SHAPE demonstration answers of the
+/// default journey (car, Singapore to Malaysia, Woodlands and BSI).
+void _answerJourneyDemo(TestApis apis) {
+  when(
+    () => apis.journey.estimate(
+      crossing: any(named: 'crossing'),
+      direction: any(named: 'direction'),
+      travelMode: any(named: 'travelMode'),
+    ),
+  ).thenAnswer(
+    (_) async =>
+        live(journeyEstimateSample(kJourneyEstimateDemo), at: kJourneyNow),
+  );
+  when(() => apis.journey.context()).thenAnswer(
+    (_) async =>
+        live(journeyContextSample(kJourneyContextDemo), at: kJourneyNow),
+  );
 }
 
 void main() {
@@ -179,10 +206,13 @@ void main() {
         addTearDown(tester.view.reset);
         final apis = TestApis();
         _answerSynthetic(apis);
+        // The old dashboard is the page "All checkpoints" now. Its cards
+        // keep their keys; the forecast panel is overview.ai; the greeting
+        // header (home.header) is gone.
         await pumpScreen(
           tester,
-          screen: const HomeScreen(),
-          location: AppRoutes.home,
+          screen: const OverviewScreen(),
+          location: AppRoutes.overview,
           apis: apis,
         );
         await tester.pump();
@@ -190,15 +220,60 @@ void main() {
         await tester.pump(const Duration(milliseconds: 300));
 
         expect(tester.takeException(), isNull);
-        expect(find.byKey(const Key('home.header')), findsOneWidget);
+        expect(find.byKey(const Key('home.header')), findsNothing);
         expect(find.byKey(const Key('home.card.WOODLANDS')), findsOneWidget);
         await tester.scrollUntilVisible(
-          find.byKey(const Key('home.ai')),
+          find.byKey(const Key('overview.ai')),
           400,
           scrollable: find.byType(Scrollable).first,
         );
         expect(tester.takeException(), isNull);
       });
+
+      testWidgets(
+        'the new Home: no overflow at ${size.width.toInt()} px wide',
+        (tester) async {
+          tester.view.physicalSize = size;
+          tester.view.devicePixelRatio = 1.0;
+          addTearDown(tester.view.reset);
+          final apis = TestApis();
+          _answerSynthetic(apis);
+          _answerJourneyDemo(apis);
+          await pumpScreen(
+            tester,
+            screen: const HomeScreen(),
+            location: AppRoutes.home,
+            apis: apis,
+            clock: FakeClock(kJourneyNow),
+          );
+          await tester.pump();
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 300));
+
+          expect(tester.takeException(), isNull);
+          // The journey panel, one card per checkpoint in travel order and
+          // the total card; none of the old dashboard cards.
+          expect(find.byKey(const Key('home.selection')), findsOneWidget);
+          expect(find.byKey(const Key('home.leg.WOODLANDS')), findsOneWidget);
+          expect(find.byKey(const Key('home.leg.JB_CIQ')), findsOneWidget);
+          expect(find.byKey(const Key('home.card.WOODLANDS')), findsNothing);
+          expect(find.byKey(const Key('banner.demo')), findsOneWidget);
+          for (final key in const ['home.total', 'home.openOverview']) {
+            await tester.scrollUntilVisible(
+              find.byKey(Key(key)),
+              300,
+              scrollable: find.byType(Scrollable).first,
+            );
+            expect(tester.takeException(), isNull, reason: key);
+          }
+          await tester.scrollUntilVisible(
+            find.byKey(const Key('home.about')),
+            300,
+            scrollable: find.byType(Scrollable).first,
+          );
+          expect(tester.takeException(), isNull);
+        },
+      );
     }
   });
 
@@ -343,12 +418,12 @@ void main() {
   });
 
   group('RD-5 light and dark', () {
-    testWidgets('the top-bar toggle switches the theme and saves the choice', (
-      tester,
-    ) async {
+    testWidgets('FA-08 the header has no theme button; settings.theme in '
+        'Profile switches the theme and saves the choice', (tester) async {
       setPhoneSize(tester);
       final apis = TestApis();
       _answerSynthetic(apis);
+      _answerJourneyDemo(apis);
       final store = MemoryKeyValueStore();
       await pumpApp(tester, apis: apis, keyValues: store);
       await tester.pump();
@@ -358,14 +433,38 @@ void main() {
         Theme.of(tester.element(find.byType(HomeScreen))).brightness,
         Brightness.dark,
       );
-      await tester.tap(find.byKey(const Key('nav.theme')));
+      // Rule (UI simplification 2.0): the theme button left the header.
+      expect(find.byKey(const Key('nav.theme')), findsNothing);
+      expect(find.byTooltip('Switch to light mode'), findsNothing);
+
+      // The avatar opens Profile; the theme is changed there.
+      await tester.tap(find.byKey(const Key('nav.settings')));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.byType(SettingsScreen), findsOneWidget);
+      final light = find.descendant(
+        of: find.byKey(const Key('settings.theme')),
+        matching: find.text('Light'),
+      );
+      await tester.ensureVisible(light);
+      await tester.pump();
+      await tester.tap(light);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(
+        Theme.of(tester.element(find.byType(SettingsScreen))).brightness,
+        Brightness.light,
+      );
+      expect(store.values[kThemeModeKey], 'light');
+
+      // Back on Home the whole app is light.
+      await tester.tap(find.byKey(const Key('nav.home')));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
       expect(
         Theme.of(tester.element(find.byType(HomeScreen))).brightness,
         Brightness.light,
       );
-      expect(store.values[kThemeModeKey], 'light');
     });
   });
 }

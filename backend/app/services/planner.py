@@ -35,6 +35,7 @@ locations table. Nothing is logged.
 """
 
 from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Any, Final
 
@@ -348,6 +349,119 @@ def _build_options(
     return options, version_row
 
 
+@dataclass(frozen=True, slots=True)
+class OptionEstimates:
+    """What ONE read of the stored estimates gave (estimate_options).
+
+    recommend can store a plan from these options instead of reading the
+    estimates again (its "estimates" argument), so a caller's table and the
+    stored plan rest on the same rows (review fix R8). The fields after
+    "options" say what the read was made for; recommend refuses estimates
+    made for another request.
+    """
+
+    # Per checkpoint (the given order), then per departure; plain records.
+    options: tuple[planner_rules.Option, ...]
+    departures: tuple[datetime, ...]
+    direction: str
+    now: datetime
+    max_age_seconds: int
+    data_source: str
+    database_mode: str
+    # The pattern version row of statement 1 (None when no pattern option was
+    # read). A model row: recommend uses it before its commit only.
+    pattern_version: ModelVersion | None
+
+
+def estimate_options(
+    session: Session,
+    *,
+    locations: Sequence[tuple[Location, Location | None]],
+    departures: Sequence[datetime],
+    direction: str,
+    now: datetime,
+    max_age_seconds: int,
+    data_source: str,
+    database_mode: str,
+) -> OptionEstimates:
+    """The options of the given checkpoints at the given times, read-only (design contract 3.4).
+
+    Used by the journey service (app/services/journey.py) for the two ends of
+    ONE crossing, which recommend refuses to compare. locations: each
+    checkpoint with its paired checkpoint, in the order the options are
+    wanted. departures: the candidate times in time order, the requested one
+    first. The other arguments are those of recommend.
+
+    The options come per checkpoint (the given order), then per departure, as
+    plain records. Nothing is written and nothing is committed. The answer
+    can be handed to recommend (its "estimates" argument), which then stores
+    the plan from these options without a second read.
+    """
+    now = _utc(now)
+    checkpoints = [_checkpoint(location, pair) for location, pair in locations]
+    options, version_row = _build_options(
+        session,
+        checkpoints=checkpoints,
+        departures=departures,
+        direction=direction,
+        now=now,
+        max_age_seconds=max_age_seconds,
+        data_source=data_source,
+        database_mode=database_mode,
+    )
+    return OptionEstimates(
+        options=tuple(options),
+        departures=tuple(departures),
+        direction=direction,
+        now=now,
+        max_age_seconds=max_age_seconds,
+        data_source=data_source,
+        database_mode=database_mode,
+        pattern_version=version_row,
+    )
+
+
+def _options_from_estimates(
+    estimates: OptionEstimates,
+    *,
+    checkpoints: Sequence[planner_rules.Checkpoint],
+    departures: Sequence[datetime],
+    direction: str,
+    now: datetime,
+    max_age_seconds: int,
+    data_source: str,
+    database_mode: str,
+) -> tuple[list[planner_rules.Option], ModelVersion | None]:
+    """The options of these checkpoints taken from an earlier read, in _build_options order.
+
+    The estimates must have been read for the same direction, request time,
+    staleness limit, data source, database mode and departures, and must hold
+    one option for every compared checkpoint at every departure. Anything
+    else is a programming mistake (ValueError): a plan is never stored from
+    estimates of another request.
+    """
+    made_for = (
+        estimates.direction,
+        estimates.now,
+        estimates.max_age_seconds,
+        estimates.data_source,
+        estimates.database_mode,
+        estimates.departures,
+    )
+    asked = (direction, now, max_age_seconds, data_source, database_mode, tuple(departures))
+    if made_for != asked:
+        raise ValueError("the given estimates were read for another request")
+    by_place = {(option.checkpoint, option.departure_at): option for option in estimates.options}
+    options: list[planner_rules.Option] = []
+    for checkpoint in checkpoints:
+        for departure in departures:
+            option = by_place.get((checkpoint, departure))
+            if option is None:
+                raise ValueError("the given estimates do not hold every compared option")
+            options.append(option)
+    return options, estimates.pattern_version
+
+
 # ---------------------------------------------------------------------
 # The answer built from a stored row (PL-8)
 # ---------------------------------------------------------------------
@@ -478,12 +592,20 @@ def recommend(
     max_age_seconds: int,
     data_source: str,
     database_mode: str,
+    estimates: OptionEstimates | None = None,
 ) -> PlanResponse:
     """Compare the options of a request, store the plan and answer it (PL-1 to PL-12).
 
     now: the request time (the host clock). max_age_seconds: the staleness
     limit of a stored forecast. data_source: the stamp every forecast read
     filters on. database_mode: decides which pattern version may be used.
+
+    estimates (review fix R8): the answer of estimate_options for this same
+    request. When given, the options of the compared checkpoints are taken
+    from it and the stored estimates are NOT read again, so the plan rests
+    on exactly the options the caller holds. Every check, the ranking, the
+    daily limit and the storing are the same. POST /planner/recommend passes
+    none and reads as before.
 
     Raises ValidationFailedError (422) for a departure out of range, two ends
     of one crossing or a preferred checkpoint that is not compared, and
@@ -516,16 +638,28 @@ def recommend(
     departures = planner_rules.candidate_departures(
         departure, later_hours=request.compare_later_hours
     )
-    options, version_row = _build_options(
-        session,
-        checkpoints=checkpoints,
-        departures=departures,
-        direction=request.direction,
-        now=now,
-        max_age_seconds=max_age_seconds,
-        data_source=data_source,
-        database_mode=database_mode,
-    )
+    if estimates is None:
+        options, version_row = _build_options(
+            session,
+            checkpoints=checkpoints,
+            departures=departures,
+            direction=request.direction,
+            now=now,
+            max_age_seconds=max_age_seconds,
+            data_source=data_source,
+            database_mode=database_mode,
+        )
+    else:
+        options, version_row = _options_from_estimates(
+            estimates,
+            checkpoints=checkpoints,
+            departures=departures,
+            direction=request.direction,
+            now=now,
+            max_age_seconds=max_age_seconds,
+            data_source=data_source,
+            database_mode=database_mode,
+        )
 
     # PL-5: ranking, saving and the elements.
     ranking = planner_rules.rank_options(options, preferred_location_id=preferred_location_id)

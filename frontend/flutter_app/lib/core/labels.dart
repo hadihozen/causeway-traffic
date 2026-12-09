@@ -17,7 +17,9 @@ String levelLabel(String? level) {
     case 'MODERATE':
       return 'Moderate';
     case 'HIGH':
-      return 'High';
+      // The level HIGH is shown as "Heavy" in the whole app. The confidence
+      // HIGH below stays "High".
+      return 'Heavy';
     case 'SEVERE':
       return 'Severe';
     default:
@@ -58,11 +60,100 @@ String checkpointLabel(String code) {
     case 'TUAS':
       return 'Tuas (Singapore)';
     case 'JB_CIQ':
-      return 'Johor Bahru CIQ (Malaysia)';
+      return 'Johor Bahru CIQ (BSI)';
     case 'SECOND_LINK':
-      return 'Second Link CIQ (Malaysia)';
+      return 'Sultan Abu Bakar Complex (KSAB)';
     default:
       return code;
+  }
+}
+
+/// The short checkpoint name of dropdowns, chart legends and table columns.
+String checkpointShortLabel(String code) {
+  switch (code) {
+    case 'WOODLANDS':
+      return 'Woodlands';
+    case 'TUAS':
+      return 'Tuas';
+    case 'JB_CIQ':
+      return 'BSI';
+    case 'SECOND_LINK':
+      return 'KSAB';
+    default:
+      return code;
+  }
+}
+
+/// A day-part band of the journey analytics, in the owner's 12-hour
+/// wording: '16_21' -> '4PM-9PM' (hours of the Singapore day). The five
+/// codes of the API are named here; this is a label of a code, not a
+/// calculation. A code the app does not know is shown as it is, with '-'
+/// for '_'.
+String bandLabel(String bandCode) {
+  switch (bandCode) {
+    case '00_05':
+      return '12AM-5AM';
+    case '05_10':
+      return '5AM-10AM';
+    case '10_16':
+      return '10AM-4PM';
+    case '16_21':
+      return '4PM-9PM';
+    case '21_24':
+      return '9PM-12AM';
+    default:
+      return bandCode.replaceAll('_', '-');
+  }
+}
+
+/// The place name of a weather area of the journey context (JourneyWeather,
+/// area_code).
+String weatherPlaceLabel(String areaCode) {
+  switch (areaCode) {
+    case 'SG':
+      return 'Singapore';
+    case 'JB':
+      return 'Johor Bahru';
+    default:
+      return areaCode;
+  }
+}
+
+/// Whose holiday calendar an entry of the journey context is
+/// (JourneyHoliday, country_code). Every stored Malaysian row is Johor's
+/// calendar, so the word is "Johor", never "Malaysia".
+String holidayPlaceLabel(String countryCode) {
+  switch (countryCode) {
+    case 'SG':
+      return 'Singapore';
+    case 'MY':
+      return 'Johor';
+    default:
+      return countryCode;
+  }
+}
+
+/// The weather word of the journey context (JourneyWeather, condition).
+String weatherConditionLabel(String condition) {
+  switch (condition) {
+    case 'clear':
+      return 'clear';
+    case 'partly_cloudy':
+      return 'partly cloudy';
+    case 'cloudy':
+      return 'cloudy';
+    case 'fog':
+      return 'fog';
+    case 'drizzle':
+      return 'drizzle';
+    case 'rain':
+      return 'rain';
+    case 'thunderstorm':
+      return 'thunderstorm';
+    case 'other':
+      return 'other weather';
+    default:
+      return condition;
   }
 }
 

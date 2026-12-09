@@ -187,7 +187,7 @@ void main() {
     final tiles = {
       'alerts.highCongestion': (
         'High congestion alert',
-        'When the 30- or 60-minute forecast for your checkpoint is High or '
+        'When the 30- or 60-minute forecast for your checkpoint is Heavy or '
             'Severe.',
       ),
       'alerts.waitThreshold': (

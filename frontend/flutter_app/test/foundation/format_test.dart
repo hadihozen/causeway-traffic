@@ -65,7 +65,7 @@ void main() {
       // Rule (contract TF9-6): known, null and unknown values.
       expect(levelLabel('LOW'), 'Low');
       expect(levelLabel('MODERATE'), 'Moderate');
-      expect(levelLabel('HIGH'), 'High');
+      expect(levelLabel('HIGH'), 'Heavy');
       expect(levelLabel('SEVERE'), 'Severe');
       expect(levelLabel(null), 'no level');
       expect(levelLabel('MADEUP_LEVEL'), 'MADEUP_LEVEL');
@@ -87,8 +87,8 @@ void main() {
       expect(directionLabel('MADEUP_DIR'), 'MADEUP_DIR');
       expect(checkpointLabel('WOODLANDS'), 'Woodlands (Singapore)');
       expect(checkpointLabel('TUAS'), 'Tuas (Singapore)');
-      expect(checkpointLabel('JB_CIQ'), 'Johor Bahru CIQ (Malaysia)');
-      expect(checkpointLabel('SECOND_LINK'), 'Second Link CIQ (Malaysia)');
+      expect(checkpointLabel('JB_CIQ'), 'Johor Bahru CIQ (BSI)');
+      expect(checkpointLabel('SECOND_LINK'), 'Sultan Abu Bakar Complex (KSAB)');
       expect(checkpointLabel('MADEUP'), 'MADEUP');
     });
 

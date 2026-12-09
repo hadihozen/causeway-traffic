@@ -1,0 +1,657 @@
+{
+  "label": "MADEUP_SHAPE",
+  "note": "MADE-UP shape written by hand from docs/ui_simplify_proposal.md section 3. It was not recorded from a running API and no value in it is a project result.",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/journey/analytics?crossing=CAUSEWAY&direction=SG_TO_MY&travel_mode=car",
+    "auth": "none",
+    "body": null
+  },
+  "status": 200,
+  "elapsed_ms_on_shared_cpu": null,
+  "headers": {
+    "content-type": "application/json"
+  },
+  "body": {
+    "retrieved_at": "2026-12-09T06:05:00Z",
+    "data_source": "real",
+    "timezone": "Asia/Singapore",
+    "crossing": "CAUSEWAY",
+    "direction": "SG_TO_MY",
+    "travel_mode": "car",
+    "display_basis": "level_fallback",
+    "observation_sources": [
+      "field_timing",
+      "user_report"
+    ],
+    "min_observations": 30,
+    "daily_start_date": "2026-12-03",
+    "daily_end_date": "2026-12-09",
+    "pattern_start_date": "2026-11-12",
+    "pattern_end_date": "2026-12-09",
+    "latest_observed_at": null,
+    "legs": [
+      {
+        "position": 1,
+        "checkpoint_code": "WOODLANDS",
+        "checkpoint_name": "Woodlands Checkpoint",
+        "country_code": "SG",
+        "has_camera_coverage": true
+      },
+      {
+        "position": 2,
+        "checkpoint_code": "JB_CIQ",
+        "checkpoint_name": "Bangunan Sultan Iskandar (Johor Bahru CIQ)",
+        "country_code": "MY",
+        "has_camera_coverage": false
+      }
+    ],
+    "today": {
+      "group_key": "today",
+      "start_hour": null,
+      "end_hour": null,
+      "legs": [
+        {
+          "checkpoint_code": "WOODLANDS",
+          "mean_wait_minutes": null,
+          "min_wait_minutes": null,
+          "max_wait_minutes": null,
+          "observation_count": 0,
+          "low_sample": true
+        },
+        {
+          "checkpoint_code": "JB_CIQ",
+          "mean_wait_minutes": null,
+          "min_wait_minutes": null,
+          "max_wait_minutes": null,
+          "observation_count": 0,
+          "low_sample": true
+        }
+      ],
+      "combined_mean_wait_minutes": null,
+      "combined_unavailable_reason": "no_observations",
+      "min_wait_minutes": null,
+      "max_wait_minutes": null,
+      "observation_count": 0,
+      "low_sample": true
+    },
+    "week": {
+      "group_key": "week",
+      "start_hour": null,
+      "end_hour": null,
+      "legs": [
+        {
+          "checkpoint_code": "WOODLANDS",
+          "mean_wait_minutes": null,
+          "min_wait_minutes": null,
+          "max_wait_minutes": null,
+          "observation_count": 0,
+          "low_sample": true
+        },
+        {
+          "checkpoint_code": "JB_CIQ",
+          "mean_wait_minutes": null,
+          "min_wait_minutes": null,
+          "max_wait_minutes": null,
+          "observation_count": 0,
+          "low_sample": true
+        }
+      ],
+      "combined_mean_wait_minutes": null,
+      "combined_unavailable_reason": "no_observations",
+      "min_wait_minutes": null,
+      "max_wait_minutes": null,
+      "observation_count": 0,
+      "low_sample": true
+    },
+    "daily": [
+      {
+        "group_key": "2026-12-03",
+        "start_hour": null,
+        "end_hour": null,
+        "legs": [
+          {
+            "checkpoint_code": "WOODLANDS",
+            "mean_wait_minutes": null,
+            "min_wait_minutes": null,
+            "max_wait_minutes": null,
+            "observation_count": 0,
+            "low_sample": true
+          },
+          {
+            "checkpoint_code": "JB_CIQ",
+            "mean_wait_minutes": null,
+            "min_wait_minutes": null,
+            "max_wait_minutes": null,
+            "observation_count": 0,
+            "low_sample": true
+          }
+        ],
+        "combined_mean_wait_minutes": null,
+        "combined_unavailable_reason": "no_observations",
+        "min_wait_minutes": null,
+        "max_wait_minutes": null,
+        "observation_count": 0,
+        "low_sample": true
+      },
+      {
+        "group_key": "2026-12-04",
+        "start_hour": null,
+        "end_hour": null,
+        "legs": [
+          {
+            "checkpoint_code": "WOODLANDS",
+            "mean_wait_minutes": null,
+            "min_wait_minutes": null,
+            "max_wait_minutes": null,
+            "observation_count": 0,
+            "low_sample": true
+          },
+          {
+            "checkpoint_code": "JB_CIQ",
+            "mean_wait_minutes": null,
+            "min_wait_minutes": null,
+            "max_wait_minutes": null,
+            "observation_count": 0,
+            "low_sample": true
+          }
+        ],
+        "combined_mean_wait_minutes": null,
+        "combined_unavailable_reason": "no_observations",
+        "min_wait_minutes": null,
+        "max_wait_minutes": null,
+        "observation_count": 0,
+        "low_sample": true
+      },
+      {
+        "group_key": "2026-12-05",
+        "start_hour": null,
+        "end_hour": null,
+        "legs": [
+          {
+            "checkpoint_code": "WOODLANDS",
+            "mean_wait_minutes": null,
+            "min_wait_minutes": null,
+            "max_wait_minutes": null,
+            "observation_count": 0,
+            "low_sample": true
+          },
+          {
+            "checkpoint_code": "JB_CIQ",
+            "mean_wait_minutes": null,
+            "min_wait_minutes": null,
+            "max_wait_minutes": null,
+            "observation_count": 0,
+            "low_sample": true
+          }
+        ],
+        "combined_mean_wait_minutes": null,
+        "combined_unavailable_reason": "no_observations",
+        "min_wait_minutes": null,
+        "max_wait_minutes": null,
+        "observation_count": 0,
+        "low_sample": true
+      },
+      {
+        "group_key": "2026-12-06",
+        "start_hour": null,
+        "end_hour": null,
+        "legs": [
+          {
+            "checkpoint_code": "WOODLANDS",
+            "mean_wait_minutes": null,
+            "min_wait_minutes": null,
+            "max_wait_minutes": null,
+            "observation_count": 0,
+            "low_sample": true
+          },
+          {
+            "checkpoint_code": "JB_CIQ",
+            "mean_wait_minutes": null,
+            "min_wait_minutes": null,
+            "max_wait_minutes": null,
+            "observation_count": 0,
+            "low_sample": true
+          }
+        ],
+        "combined_mean_wait_minutes": null,
+        "combined_unavailable_reason": "no_observations",
+        "min_wait_minutes": null,
+        "max_wait_minutes": null,
+        "observation_count": 0,
+        "low_sample": true
+      },
+      {
+        "group_key": "2026-12-07",
+        "start_hour": null,
+        "end_hour": null,
+        "legs": [
+          {
+            "checkpoint_code": "WOODLANDS",
+            "mean_wait_minutes": null,
+            "min_wait_minutes": null,
+            "max_wait_minutes": null,
+            "observation_count": 0,
+            "low_sample": true
+          },
+          {
+            "checkpoint_code": "JB_CIQ",
+            "mean_wait_minutes": null,
+            "min_wait_minutes": null,
+            "max_wait_minutes": null,
+            "observation_count": 0,
+            "low_sample": true
+          }
+        ],
+        "combined_mean_wait_minutes": null,
+        "combined_unavailable_reason": "no_observations",
+        "min_wait_minutes": null,
+        "max_wait_minutes": null,
+        "observation_count": 0,
+        "low_sample": true
+      },
+      {
+        "group_key": "2026-12-08",
+        "start_hour": null,
+        "end_hour": null,
+        "legs": [
+          {
+            "checkpoint_code": "WOODLANDS",
+            "mean_wait_minutes": null,
+            "min_wait_minutes": null,
+            "max_wait_minutes": null,
+            "observation_count": 0,
+            "low_sample": true
+          },
+          {
+            "checkpoint_code": "JB_CIQ",
+            "mean_wait_minutes": null,
+            "min_wait_minutes": null,
+            "max_wait_minutes": null,
+            "observation_count": 0,
+            "low_sample": true
+          }
+        ],
+        "combined_mean_wait_minutes": null,
+        "combined_unavailable_reason": "no_observations",
+        "min_wait_minutes": null,
+        "max_wait_minutes": null,
+        "observation_count": 0,
+        "low_sample": true
+      },
+      {
+        "group_key": "2026-12-09",
+        "start_hour": null,
+        "end_hour": null,
+        "legs": [
+          {
+            "checkpoint_code": "WOODLANDS",
+            "mean_wait_minutes": null,
+            "min_wait_minutes": null,
+            "max_wait_minutes": null,
+            "observation_count": 0,
+            "low_sample": true
+          },
+          {
+            "checkpoint_code": "JB_CIQ",
+            "mean_wait_minutes": null,
+            "min_wait_minutes": null,
+            "max_wait_minutes": null,
+            "observation_count": 0,
+            "low_sample": true
+          }
+        ],
+        "combined_mean_wait_minutes": null,
+        "combined_unavailable_reason": "no_observations",
+        "min_wait_minutes": null,
+        "max_wait_minutes": null,
+        "observation_count": 0,
+        "low_sample": true
+      }
+    ],
+    "day_parts": [
+      {
+        "group_key": "00_05",
+        "start_hour": 0,
+        "end_hour": 5,
+        "legs": [
+          {
+            "checkpoint_code": "WOODLANDS",
+            "mean_wait_minutes": null,
+            "min_wait_minutes": null,
+            "max_wait_minutes": null,
+            "observation_count": 0,
+            "low_sample": true
+          },
+          {
+            "checkpoint_code": "JB_CIQ",
+            "mean_wait_minutes": null,
+            "min_wait_minutes": null,
+            "max_wait_minutes": null,
+            "observation_count": 0,
+            "low_sample": true
+          }
+        ],
+        "combined_mean_wait_minutes": null,
+        "combined_unavailable_reason": "no_observations",
+        "min_wait_minutes": null,
+        "max_wait_minutes": null,
+        "observation_count": 0,
+        "low_sample": true
+      },
+      {
+        "group_key": "05_10",
+        "start_hour": 5,
+        "end_hour": 10,
+        "legs": [
+          {
+            "checkpoint_code": "WOODLANDS",
+            "mean_wait_minutes": null,
+            "min_wait_minutes": null,
+            "max_wait_minutes": null,
+            "observation_count": 0,
+            "low_sample": true
+          },
+          {
+            "checkpoint_code": "JB_CIQ",
+            "mean_wait_minutes": null,
+            "min_wait_minutes": null,
+            "max_wait_minutes": null,
+            "observation_count": 0,
+            "low_sample": true
+          }
+        ],
+        "combined_mean_wait_minutes": null,
+        "combined_unavailable_reason": "no_observations",
+        "min_wait_minutes": null,
+        "max_wait_minutes": null,
+        "observation_count": 0,
+        "low_sample": true
+      },
+      {
+        "group_key": "10_16",
+        "start_hour": 10,
+        "end_hour": 16,
+        "legs": [
+          {
+            "checkpoint_code": "WOODLANDS",
+            "mean_wait_minutes": null,
+            "min_wait_minutes": null,
+            "max_wait_minutes": null,
+            "observation_count": 0,
+            "low_sample": true
+          },
+          {
+            "checkpoint_code": "JB_CIQ",
+            "mean_wait_minutes": null,
+            "min_wait_minutes": null,
+            "max_wait_minutes": null,
+            "observation_count": 0,
+            "low_sample": true
+          }
+        ],
+        "combined_mean_wait_minutes": null,
+        "combined_unavailable_reason": "no_observations",
+        "min_wait_minutes": null,
+        "max_wait_minutes": null,
+        "observation_count": 0,
+        "low_sample": true
+      },
+      {
+        "group_key": "16_21",
+        "start_hour": 16,
+        "end_hour": 21,
+        "legs": [
+          {
+            "checkpoint_code": "WOODLANDS",
+            "mean_wait_minutes": null,
+            "min_wait_minutes": null,
+            "max_wait_minutes": null,
+            "observation_count": 0,
+            "low_sample": true
+          },
+          {
+            "checkpoint_code": "JB_CIQ",
+            "mean_wait_minutes": null,
+            "min_wait_minutes": null,
+            "max_wait_minutes": null,
+            "observation_count": 0,
+            "low_sample": true
+          }
+        ],
+        "combined_mean_wait_minutes": null,
+        "combined_unavailable_reason": "no_observations",
+        "min_wait_minutes": null,
+        "max_wait_minutes": null,
+        "observation_count": 0,
+        "low_sample": true
+      },
+      {
+        "group_key": "21_24",
+        "start_hour": 21,
+        "end_hour": 24,
+        "legs": [
+          {
+            "checkpoint_code": "WOODLANDS",
+            "mean_wait_minutes": null,
+            "min_wait_minutes": null,
+            "max_wait_minutes": null,
+            "observation_count": 0,
+            "low_sample": true
+          },
+          {
+            "checkpoint_code": "JB_CIQ",
+            "mean_wait_minutes": null,
+            "min_wait_minutes": null,
+            "max_wait_minutes": null,
+            "observation_count": 0,
+            "low_sample": true
+          }
+        ],
+        "combined_mean_wait_minutes": null,
+        "combined_unavailable_reason": "no_observations",
+        "min_wait_minutes": null,
+        "max_wait_minutes": null,
+        "observation_count": 0,
+        "low_sample": true
+      }
+    ],
+    "busiest_period": {
+      "band_code": null,
+      "combined_mean_wait_minutes": null,
+      "unavailable_reason": "not_enough_observations"
+    },
+    "checkpoint_comparison": [
+      {
+        "checkpoint_code": "WOODLANDS",
+        "checkpoint_name": "Woodlands Checkpoint",
+        "country_code": "SG",
+        "mean_wait_minutes": null,
+        "min_wait_minutes": null,
+        "max_wait_minutes": null,
+        "observation_count": 0,
+        "low_sample": true
+      },
+      {
+        "checkpoint_code": "TUAS",
+        "checkpoint_name": "Tuas Checkpoint",
+        "country_code": "SG",
+        "mean_wait_minutes": null,
+        "min_wait_minutes": null,
+        "max_wait_minutes": null,
+        "observation_count": 0,
+        "low_sample": true
+      },
+      {
+        "checkpoint_code": "JB_CIQ",
+        "checkpoint_name": "Bangunan Sultan Iskandar (Johor Bahru CIQ)",
+        "country_code": "MY",
+        "mean_wait_minutes": null,
+        "min_wait_minutes": null,
+        "max_wait_minutes": null,
+        "observation_count": 0,
+        "low_sample": true
+      },
+      {
+        "checkpoint_code": "SECOND_LINK",
+        "checkpoint_name": "Kompleks Sultan Abu Bakar (Second Link CIQ)",
+        "country_code": "MY",
+        "mean_wait_minutes": null,
+        "min_wait_minutes": null,
+        "max_wait_minutes": null,
+        "observation_count": 0,
+        "low_sample": true
+      }
+    ],
+    "level_fallback": {
+      "source_checkpoint": "WOODLANDS",
+      "min_buckets": 30,
+      "level_rule": {
+        "rule": "serving_forecaster",
+        "serving_model_version": "random_forest/sept-nov-v1-r20261124t145947",
+        "training_data_source": "real",
+        "note": "Levels are worked out when the rows are read, from a score recomputed with the references and class thresholds of the serving forecaster random_forest/sept-nov-v1-r20261124t145947; the stored score is not used."
+      },
+      "latest_bucket_at": "2026-12-09T06:00:00Z",
+      "today": {
+        "group_key": "today",
+        "start_hour": null,
+        "end_hour": null,
+        "high_or_severe_share": 0.25,
+        "level_buckets": 160,
+        "window_buckets": 169
+      },
+      "week": {
+        "group_key": "week",
+        "start_hour": null,
+        "end_hour": null,
+        "high_or_severe_share": 0.31,
+        "level_buckets": 1500,
+        "window_buckets": 1897
+      },
+      "daily": [
+        {
+          "group_key": "2026-12-03",
+          "start_hour": null,
+          "end_hour": null,
+          "high_or_severe_share": 0.3,
+          "level_buckets": 280,
+          "window_buckets": 288
+        },
+        {
+          "group_key": "2026-12-04",
+          "start_hour": null,
+          "end_hour": null,
+          "high_or_severe_share": null,
+          "level_buckets": 12,
+          "window_buckets": 288
+        },
+        {
+          "group_key": "2026-12-05",
+          "start_hour": null,
+          "end_hour": null,
+          "high_or_severe_share": 0.4201,
+          "level_buckets": 288,
+          "window_buckets": 288
+        },
+        {
+          "group_key": "2026-12-06",
+          "start_hour": null,
+          "end_hour": null,
+          "high_or_severe_share": 0.28,
+          "level_buckets": 250,
+          "window_buckets": 288
+        },
+        {
+          "group_key": "2026-12-07",
+          "start_hour": null,
+          "end_hour": null,
+          "high_or_severe_share": 0.3125,
+          "level_buckets": 240,
+          "window_buckets": 288
+        },
+        {
+          "group_key": "2026-12-08",
+          "start_hour": null,
+          "end_hour": null,
+          "high_or_severe_share": 0.2778,
+          "level_buckets": 270,
+          "window_buckets": 288
+        },
+        {
+          "group_key": "2026-12-09",
+          "start_hour": null,
+          "end_hour": null,
+          "high_or_severe_share": 0.25,
+          "level_buckets": 160,
+          "window_buckets": 169
+        }
+      ],
+      "day_parts": [
+        {
+          "group_key": "00_05",
+          "start_hour": 0,
+          "end_hour": 5,
+          "high_or_severe_share": 0.02,
+          "level_buckets": 1100,
+          "window_buckets": 1680
+        },
+        {
+          "group_key": "05_10",
+          "start_hour": 5,
+          "end_hour": 10,
+          "high_or_severe_share": 0.35,
+          "level_buckets": 1150,
+          "window_buckets": 1680
+        },
+        {
+          "group_key": "10_16",
+          "start_hour": 10,
+          "end_hour": 16,
+          "high_or_severe_share": 0.28,
+          "level_buckets": 1400,
+          "window_buckets": 1993
+        },
+        {
+          "group_key": "16_21",
+          "start_hour": 16,
+          "end_hour": 21,
+          "high_or_severe_share": 0.62,
+          "level_buckets": 1200,
+          "window_buckets": 1620
+        },
+        {
+          "group_key": "21_24",
+          "start_hour": 21,
+          "end_hour": 24,
+          "high_or_severe_share": 0.11,
+          "level_buckets": 700,
+          "window_buckets": 972
+        }
+      ],
+      "busiest_period": {
+        "band_code": "16_21",
+        "high_or_severe_share": 0.62,
+        "unavailable_reason": null
+      },
+      "checkpoint_comparison": [
+        {
+          "checkpoint_code": "WOODLANDS",
+          "checkpoint_name": "Woodlands Checkpoint",
+          "high_or_severe_share": 0.31,
+          "level_buckets": 1500,
+          "window_buckets": 1897
+        },
+        {
+          "checkpoint_code": "TUAS",
+          "checkpoint_name": "Tuas Checkpoint",
+          "high_or_severe_share": 0.12,
+          "level_buckets": 1480,
+          "window_buckets": 1897
+        }
+      ],
+      "note": "Analytics show congestion from camera counts only; no waiting time is shown (not enough measured data yet)."
+    },
+    "notice": null
+  }
+}

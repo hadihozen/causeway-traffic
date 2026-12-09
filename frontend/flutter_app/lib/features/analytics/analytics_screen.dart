@@ -1,4 +1,7 @@
-// The analytics screen (contract AN9-1 to AN9-7).
+// The analytics screen (contract AN9-1 to AN9-7). Since the UI
+// simplification of 9 December 2026 it is the page "Advanced analytics",
+// opened from Profile (/settings/advanced-analytics). The Analytics tab is
+// waiting_analytics_screen.dart.
 //
 // Analytics are counts of camera rows over the API's default date ranges.
 // They carry no confidence level, so each figure says how many rows and
@@ -176,7 +179,7 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
         (answer.notice != null || isSyntheticSource(answer.dataSource));
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Analytics'),
+        title: const Text(AppTexts.advancedAnalyticsTitle),
         actions: const [AppTopActions()],
       ),
       // The demonstration notice is fixed above the list, so it stays on

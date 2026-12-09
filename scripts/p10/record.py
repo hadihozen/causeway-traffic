@@ -618,9 +618,11 @@ def redact(value: Any) -> Any:
 
 
 def save_home_snapshot(run_dir: Path, index: int, traffic: Any, predictions: Any) -> list[str]:
-    """Save the two API answers the Home texts of step 12 were compared with.
+    """Save the two API answers the texts of step 12 were compared with.
 
-    They are read by the helper at the moment the app shows Home (GET
+    Since 9 December 2026 these are the texts of the page "All checkpoints"
+    (opened from Home); the function, the folder and the file names keep the
+    word "home". They are read by the helper at the moment the app shows that page (GET
     /traffic/current and /predictions/current of the test-mode API, no token,
     no account). The files go to RUN/samples_home, apart from the fixed sample
     names of rule SA10, with the same note on top.
@@ -633,7 +635,7 @@ def save_home_snapshot(run_dir: Path, index: int, traffic: Any, predictions: Any
         content = {
             "label": SAMPLE_LABEL,
             "note": SAMPLE_NOTE,
-            "read": "by the helper when the app showed Home (step 12)",
+            "read": "by the helper when the app showed the page All checkpoints (step 12)",
             "body": redact(body),
         }
         target.write_text(json.dumps(content, indent=2, ensure_ascii=True) + "\n", encoding="ascii")

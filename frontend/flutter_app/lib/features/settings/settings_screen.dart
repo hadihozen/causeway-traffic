@@ -19,6 +19,10 @@ import 'package:go_router/go_router.dart';
 // Settings (contract ST9-1 to ST9-4): the account, the display name, links
 // to the travel preferences, the alerts, the waiting-time report (Phase 10,
 // RP10-1) and the about page, the server the app talks to, and log out.
+//
+// Since the UI simplification of 9 December 2026 this screen is the Profile
+// tab (title "Profile"). It also links to "Advanced analytics", the old
+// analytics screen with the camera statistics.
 
 class SettingsScreen extends ConsumerStatefulWidget {
   const SettingsScreen({super.key});
@@ -137,7 +141,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final serverMode = _serverModeText(health);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Settings'),
+        title: const Text(AppTexts.navProfile),
         actions: const [AppTopActions()],
       ),
       body: ListView(
@@ -195,6 +199,16 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             title: const Text('Report a waiting time'),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => context.push(AppRoutes.settingsReport),
+          ),
+          // The old analytics screen: the only place where the mean
+          // congestion score can still be read.
+          ListTile(
+            key: const Key('settings.advancedAnalytics'),
+            leading: const Icon(Icons.query_stats_outlined),
+            title: const Text(AppTexts.advancedAnalyticsTitle),
+            subtitle: const Text(AppTexts.advancedAnalyticsSubtitle),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push(AppRoutes.settingsAdvancedAnalytics),
           ),
           ListTile(
             key: const Key('settings.about'),

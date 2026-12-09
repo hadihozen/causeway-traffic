@@ -70,6 +70,76 @@ abstract final class TravelModes {
   static const List<String> all = [car, motorcycle, bus, other];
 }
 
+/// The two crossings (Crossing of the /journey routes). A crossing names a
+/// pair of checkpoints: one on the Singapore side, one on the Malaysian side.
+abstract final class Crossings {
+  static const String causeway = 'CAUSEWAY';
+  static const String secondLink = 'SECOND_LINK';
+  static const List<String> all = [causeway, secondLink];
+}
+
+/// The vehicles the journey screens offer (JourneyTravelMode of the
+/// /journey routes). 'other' is not offered there.
+const List<String> kJourneyTravelModes = [
+  TravelModes.car,
+  TravelModes.motorcycle,
+  TravelModes.bus,
+];
+
+/// Why a leg of a journey answer has no waiting minutes
+/// (JourneyWaitUnavailableReason).
+abstract final class JourneyWaitReasons {
+  static const String notEnoughMeasuredData = 'not_enough_measured_data';
+  static const String pairedEstimate = 'paired_estimate';
+  static const String noUsableForecast = 'no_usable_forecast';
+  static const String travelModeNotModelled = 'travel_mode_not_modelled';
+}
+
+/// Why a journey answer has no total (JourneyTotalUnavailableReason).
+abstract final class JourneyTotalReasons {
+  static const String legUnavailable = 'leg_unavailable';
+  static const String travelModeNotModelled = 'travel_mode_not_modelled';
+  static const String malaysianSideNoEstimate = 'malaysian_side_no_estimate';
+  static const String notEnoughMeasuredData = 'not_enough_measured_data';
+}
+
+/// Why a journey plan marks no departure
+/// (JourneyRecommendationUnavailableReason).
+abstract final class JourneyRecommendationReasons {
+  static const String noEstimate = 'no_estimate';
+  static const String rankedByCarWait = 'ranked_by_car_wait';
+}
+
+/// What the marked departure of a plan rests on (RankedBy).
+abstract final class RankedByValues {
+  static const String waitingTime = 'waiting_time';
+  static const String congestionLevel = 'congestion_level';
+}
+
+/// Which form the journey analytics take (JourneyAnalyticsResponse,
+/// display_basis).
+abstract final class DisplayBases {
+  static const String observedWaits = 'observed_waits';
+  static const String levelFallback = 'level_fallback';
+}
+
+/// The state of one weather entry (JourneyWeather, status).
+abstract final class WeatherStatuses {
+  static const String ok = 'ok';
+  static const String stale = 'stale';
+  static const String unavailable = 'unavailable';
+}
+
+/// Why the level block names no busiest band (JourneyLevelBusiest,
+/// unavailable_reason).
+abstract final class LevelBusiestReasons {
+  static const String notEnoughData = 'not_enough_data';
+  static const String noLevelRule = 'no_level_rule';
+
+  /// Bands were measured, and none has a Heavy or Severe share above 0.
+  static const String noHighOrSeverePeriods = 'no_high_or_severe_periods';
+}
+
 /// The check status of a stored report (ObservationResponse,
 /// quality_status). A new report is never 'rejected': only a person can
 /// reject one, later.

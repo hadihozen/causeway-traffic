@@ -1,0 +1,232 @@
+{
+  "label": "MADEUP_SHAPE",
+  "note": "MADE-UP shape written by hand from docs/ui_simplify_proposal.md section 3. It was not recorded from a running API and no value in it is a project result.",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/journey/plan",
+    "auth": "guest bearer",
+    "body": {
+      "crossing": "CAUSEWAY",
+      "direction": "SG_TO_MY",
+      "travel_mode": "car",
+      "departure_time": "2026-12-09T18:05:00+08:00"
+    }
+  },
+  "status": 200,
+  "elapsed_ms_on_shared_cpu": null,
+  "headers": {
+    "content-type": "application/json"
+  },
+  "body": {
+    "retrieved_at": "2026-12-09T06:05:00Z",
+    "data_source": "synthetic",
+    "crossing": "CAUSEWAY",
+    "direction": "SG_TO_MY",
+    "travel_mode": "car",
+    "modelled_travel_mode": "car",
+    "plan_status": "ok",
+    "plan_id": 44,
+    "requested_departure_at": "2026-12-09T10:05:00Z",
+    "recommended_departure_at": "2026-12-09T13:05:00Z",
+    "ranked_by": "waiting_time",
+    "recommendation_unavailable_reason": null,
+    "plan_checkpoint_code": "WOODLANDS",
+    "departures": [
+      {
+        "departure_at": "2026-12-09T10:05:00Z",
+        "is_requested_time": true,
+        "estimate_basis": "historical_pattern",
+        "legs": [
+          {
+            "position": 1,
+            "checkpoint_code": "WOODLANDS",
+            "checkpoint_name": "Woodlands Checkpoint",
+            "country_code": "SG",
+            "is_paired_estimate": false,
+            "source_checkpoint": null,
+            "congestion_level": "HIGH",
+            "predicted_wait_minutes": 31.5,
+            "wait_unavailable_reason": null,
+            "confidence_level": "UNAVAILABLE",
+            "unavailable_reason": null,
+            "forecast_generated_at": null,
+            "sample_count": 96,
+            "distinct_dates": 8,
+            "is_fallback": false,
+            "wait_sample_count": 12,
+            "wait_is_fallback": false
+          },
+          {
+            "position": 2,
+            "checkpoint_code": "JB_CIQ",
+            "checkpoint_name": "Bangunan Sultan Iskandar (Johor Bahru CIQ)",
+            "country_code": "MY",
+            "is_paired_estimate": true,
+            "source_checkpoint": "WOODLANDS",
+            "congestion_level": "HIGH",
+            "predicted_wait_minutes": null,
+            "wait_unavailable_reason": "paired_estimate",
+            "confidence_level": "UNAVAILABLE",
+            "unavailable_reason": null,
+            "forecast_generated_at": null,
+            "sample_count": 96,
+            "distinct_dates": 8,
+            "is_fallback": false,
+            "wait_sample_count": null,
+            "wait_is_fallback": null
+          }
+        ],
+        "total_wait_minutes": null,
+        "total_unavailable_reason": "malaysian_side_no_estimate",
+        "is_recommended": false
+      },
+      {
+        "departure_at": "2026-12-09T11:05:00Z",
+        "is_requested_time": false,
+        "estimate_basis": "historical_pattern",
+        "legs": [
+          {
+            "position": 1,
+            "checkpoint_code": "WOODLANDS",
+            "checkpoint_name": "Woodlands Checkpoint",
+            "country_code": "SG",
+            "is_paired_estimate": false,
+            "source_checkpoint": null,
+            "congestion_level": "HIGH",
+            "predicted_wait_minutes": 27.0,
+            "wait_unavailable_reason": null,
+            "confidence_level": "UNAVAILABLE",
+            "unavailable_reason": null,
+            "forecast_generated_at": null,
+            "sample_count": 96,
+            "distinct_dates": 8,
+            "is_fallback": false,
+            "wait_sample_count": 11,
+            "wait_is_fallback": false
+          },
+          {
+            "position": 2,
+            "checkpoint_code": "JB_CIQ",
+            "checkpoint_name": "Bangunan Sultan Iskandar (Johor Bahru CIQ)",
+            "country_code": "MY",
+            "is_paired_estimate": true,
+            "source_checkpoint": "WOODLANDS",
+            "congestion_level": "HIGH",
+            "predicted_wait_minutes": null,
+            "wait_unavailable_reason": "paired_estimate",
+            "confidence_level": "UNAVAILABLE",
+            "unavailable_reason": null,
+            "forecast_generated_at": null,
+            "sample_count": 96,
+            "distinct_dates": 8,
+            "is_fallback": false,
+            "wait_sample_count": null,
+            "wait_is_fallback": null
+          }
+        ],
+        "total_wait_minutes": null,
+        "total_unavailable_reason": "malaysian_side_no_estimate",
+        "is_recommended": false
+      },
+      {
+        "departure_at": "2026-12-09T12:05:00Z",
+        "is_requested_time": false,
+        "estimate_basis": "historical_pattern",
+        "legs": [
+          {
+            "position": 1,
+            "checkpoint_code": "WOODLANDS",
+            "checkpoint_name": "Woodlands Checkpoint",
+            "country_code": "SG",
+            "is_paired_estimate": false,
+            "source_checkpoint": null,
+            "congestion_level": "MODERATE",
+            "predicted_wait_minutes": 18.5,
+            "wait_unavailable_reason": null,
+            "confidence_level": "UNAVAILABLE",
+            "unavailable_reason": null,
+            "forecast_generated_at": null,
+            "sample_count": 84,
+            "distinct_dates": 7,
+            "is_fallback": false,
+            "wait_sample_count": 9,
+            "wait_is_fallback": false
+          },
+          {
+            "position": 2,
+            "checkpoint_code": "JB_CIQ",
+            "checkpoint_name": "Bangunan Sultan Iskandar (Johor Bahru CIQ)",
+            "country_code": "MY",
+            "is_paired_estimate": true,
+            "source_checkpoint": "WOODLANDS",
+            "congestion_level": "MODERATE",
+            "predicted_wait_minutes": null,
+            "wait_unavailable_reason": "paired_estimate",
+            "confidence_level": "UNAVAILABLE",
+            "unavailable_reason": null,
+            "forecast_generated_at": null,
+            "sample_count": 84,
+            "distinct_dates": 7,
+            "is_fallback": false,
+            "wait_sample_count": null,
+            "wait_is_fallback": null
+          }
+        ],
+        "total_wait_minutes": null,
+        "total_unavailable_reason": "malaysian_side_no_estimate",
+        "is_recommended": false
+      },
+      {
+        "departure_at": "2026-12-09T13:05:00Z",
+        "is_requested_time": false,
+        "estimate_basis": "historical_pattern",
+        "legs": [
+          {
+            "position": 1,
+            "checkpoint_code": "WOODLANDS",
+            "checkpoint_name": "Woodlands Checkpoint",
+            "country_code": "SG",
+            "is_paired_estimate": false,
+            "source_checkpoint": null,
+            "congestion_level": "LOW",
+            "predicted_wait_minutes": 9.0,
+            "wait_unavailable_reason": null,
+            "confidence_level": "UNAVAILABLE",
+            "unavailable_reason": null,
+            "forecast_generated_at": null,
+            "sample_count": 288,
+            "distinct_dates": 24,
+            "is_fallback": true,
+            "wait_sample_count": 38,
+            "wait_is_fallback": true
+          },
+          {
+            "position": 2,
+            "checkpoint_code": "JB_CIQ",
+            "checkpoint_name": "Bangunan Sultan Iskandar (Johor Bahru CIQ)",
+            "country_code": "MY",
+            "is_paired_estimate": true,
+            "source_checkpoint": "WOODLANDS",
+            "congestion_level": "LOW",
+            "predicted_wait_minutes": null,
+            "wait_unavailable_reason": "paired_estimate",
+            "confidence_level": "UNAVAILABLE",
+            "unavailable_reason": null,
+            "forecast_generated_at": null,
+            "sample_count": 288,
+            "distinct_dates": 24,
+            "is_fallback": true,
+            "wait_sample_count": null,
+            "wait_is_fallback": null
+          }
+        ],
+        "total_wait_minutes": null,
+        "total_unavailable_reason": "malaysian_side_no_estimate",
+        "is_recommended": true
+      }
+    ],
+    "journey_time_note": "Waiting times are car waiting times at each checkpoint. The Malaysian checkpoint has no cameras: its level is copied from the Singapore side. The drive to and between the checkpoints and the total journey time are not estimated.",
+    "pattern_note": "A pattern-based estimate from past traffic at this hour and day type: it does not react to today's traffic, weather or school holidays. It uses one-hour slots and four day types, and a public-holiday estimate often rests on few past dates.",
+    "notice": "Demonstration data - not real traffic"
+  }
+}

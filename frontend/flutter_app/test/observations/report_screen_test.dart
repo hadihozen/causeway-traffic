@@ -310,8 +310,8 @@ void main() {
       const chips = {
         'report.checkpoint.WOODLANDS': 'Woodlands (Singapore)',
         'report.checkpoint.TUAS': 'Tuas (Singapore)',
-        'report.checkpoint.JB_CIQ': 'Johor Bahru CIQ (Malaysia)',
-        'report.checkpoint.SECOND_LINK': 'Second Link CIQ (Malaysia)',
+        'report.checkpoint.JB_CIQ': 'Johor Bahru CIQ (BSI)',
+        'report.checkpoint.SECOND_LINK': 'Sultan Abu Bakar Complex (KSAB)',
         'report.direction.SG_TO_MY': 'Singapore to Malaysia',
         'report.direction.MY_TO_SG': 'Malaysia to Singapore',
         'report.mode.car': 'Car',
@@ -1616,7 +1616,7 @@ void main() {
 
     // Rule (contract RP10-9): another tab is opened; the report screen
     // stays alive under it (indexed stack) and receives the answer.
-    await tester.tap(find.byKey(const Key('nav.map')));
+    await tester.tap(find.byKey(const Key('nav.home')));
     await _frames(tester, 5);
     expect(find.byType(ReportScreen), findsNothing);
     pending.complete(_stored(_registeredSample, created: true));
@@ -1658,9 +1658,9 @@ void main() {
 
     // Another tab, that tab again, back to Settings and Settings again:
     // the report screen is still there.
-    await tester.tap(find.byKey(const Key('nav.map')));
+    await tester.tap(find.byKey(const Key('nav.home')));
     await _frames(tester, 5);
-    await tester.tap(find.byKey(const Key('nav.map')));
+    await tester.tap(find.byKey(const Key('nav.home')));
     await _frames(tester, 5);
     await tester.tap(find.byKey(const Key('nav.settings')));
     await _frames(tester, 5);

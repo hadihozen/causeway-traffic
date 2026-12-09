@@ -2,6 +2,7 @@ import 'package:causeway_traffic/providers/core_providers.dart';
 import 'package:causeway_traffic/services/analytics_api.dart';
 import 'package:causeway_traffic/services/auth_api.dart';
 import 'package:causeway_traffic/services/health_api.dart';
+import 'package:causeway_traffic/services/journey_api.dart';
 import 'package:causeway_traffic/services/observations_api.dart';
 import 'package:causeway_traffic/services/planner_api.dart';
 import 'package:causeway_traffic/services/predictions_api.dart';
@@ -42,4 +43,8 @@ final analyticsApiProvider = Provider<AnalyticsApi>(
 
 final observationsApiProvider = Provider<ObservationsApi>(
   (ref) => ObservationsApi(ref.watch(apiClientProvider)),
+);
+
+final journeyApiProvider = Provider<JourneyApi>(
+  (ref) => JourneyApi(ref.watch(apiClientProvider)),
 );

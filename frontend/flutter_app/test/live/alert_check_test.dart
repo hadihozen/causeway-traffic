@@ -90,7 +90,7 @@ void main() {
       expect(m.title, 'High congestion: Woodlands Checkpoint');
       expect(
         m.body,
-        'Singapore to Malaysia: High for 22 Nov 2026, 00:50 SGT. '
+        'Singapore to Malaysia: Heavy for 22 Nov 2026, 00:50 SGT. '
         'Confidence: Unavailable. Forecast made 22 Nov 2026, 00:28 SGT. '
         'Demonstration data - not real traffic.',
       );

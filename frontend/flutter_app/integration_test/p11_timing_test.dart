@@ -8,9 +8,22 @@
 // The test refuses every other API_BASE_URL before any request. It never
 // talks to the real API or to the test-mode API.
 //
+// Since the UI simplification of 9 December 2026 the screen that is timed
+// (the four checkpoint cards, fed by GET /traffic/current and GET
+// /predictions/current) is the page "All checkpoints", opened from Home
+// with the button home.openOverview. The test opens that page and stays on
+// it for the 20 refresh repeats.
+//
 // What is timed:
 // - first display (1 sample): from the tap on "Skip for now" until the
-//   WOODLANDS and TUAS cards are shown and no loading state is on screen;
+//   WOODLANDS and TUAS cards are shown and no loading state is on screen.
+//   NOTE: since 9 December 2026 the way to the cards goes through the new
+//   Home: the sample includes the time until Home is shown and its page
+//   change has ended, and the tap on "All checkpoints" (made by this test
+//   as soon as that is possible). It is therefore a longer interval than
+//   the "first" figure recorded before that date and must not be compared
+//   with it or mixed into it. The P11DETAIL line of the sample gives, as
+//   overview_ms, the part from the tap on "All checkpoints" to the cards;
 // - refresh (20 repeats, the main figure), named "pull released to refresh
 //   indicator gone". Each repeat is started with RefreshIndicatorState.show(),
 //   which runs the same path as a released pull: the snap animation, then
@@ -32,7 +45,7 @@
 //   P11DETAIL kind=refresh i=<n> stopped=.. finished=.. indicator=..
 //     woodlands=.. tuas_in_list=.. loading=.. error=..
 //
-// The Home timer refreshes every 60 s and a refresh joins a load that is
+// The page's timer refreshes every 60 s and a refresh joins a load that is
 // already running, which would give a shorter time. Each repeat whose start
 // is within 2 s of an estimated 60 s tick (counted from the first display)
 // is flagged tick=true; the summary gives the figures with and without them.
@@ -65,6 +78,10 @@ const int _repeats = 20;
 const Duration _step = Duration(milliseconds: 16);
 const Duration _limit = Duration(seconds: 30);
 const Duration _pause = Duration(seconds: 3);
+
+/// When "All checkpoints" is not on screen this long after the tap on its
+/// button, the tap is taken as missed and made again.
+const Duration _reopenAfter = Duration(seconds: 2);
 const int _tickMs = 60000;
 const int _tickMarginMs = 2000;
 
@@ -80,29 +97,46 @@ bool _homeShown() =>
     _shown('home.card.TUAS') &&
     find.byType(LoadingState).evaluate().isEmpty;
 
-/// An error line or the full error state is on screen.
+/// An error line or the full error state is on screen (the page "All
+/// checkpoints": its two error lines were renamed from home.* to
+/// overview.*).
 bool _errorShown() =>
-    _shown('home.trafficError') ||
-    _shown('home.forecastError') ||
+    _shown('overview.trafficError') ||
+    _shown('overview.forecastError') ||
     find.byType(ErrorState).evaluate().isNotEmpty;
+
+/// The new Home is on screen, its button "All checkpoints" is built and the
+/// page change that brought Home has ended (a tap during it could miss).
+bool _homeReady() {
+  if (!_shown('home.selection') || !_shown('home.openOverview')) {
+    return false;
+  }
+  // The route of the shell (the bottom bar or the side rail is part of it).
+  final bar = find.byKey(const Key('nav.home')).evaluate();
+  if (bar.isEmpty) {
+    return false;
+  }
+  return ModalRoute.of(bar.first)?.animation?.isCompleted ?? true;
+}
 
 bool _indicatorShown() =>
     find.byType(RefreshProgressIndicator).evaluate().isNotEmpty;
 
-/// The scroll position of the Home list (inside the RefreshIndicator).
+/// The scroll position of the list of "All checkpoints" (inside its
+/// RefreshIndicator).
 ScrollPosition _homeList(WidgetTester tester) => tester
     .state<ScrollableState>(
       find
           .descendant(
-            of: find.byKey(const Key('home.refresh')),
+            of: find.byKey(const Key('overview.refresh')),
             matching: find.byType(Scrollable),
           )
           .first,
     )
     .position;
 
-/// Not timed: moves the Home list down until the TUAS card is built, then
-/// back to the top. jumpTo sends no drag, so it never starts a new pull.
+/// Not timed: moves the list down until the TUAS card is built, then back
+/// to the top. jumpTo sends no drag, so it never starts a new pull.
 Future<bool> _tuasInList(WidgetTester tester) async {
   final position = _homeList(tester);
   var found = _cardShown('TUAS');
@@ -128,7 +162,8 @@ void _mark(String kind, int index, String ms, bool ok, bool tick) {
 }
 
 /// True when a repeat that starts at `sinceFirstMs` (milliseconds after the
-/// first display) is within 2 s of an estimated 60 s Home timer tick.
+/// first display) is within 2 s of an estimated 60 s tick of the page's
+/// timer.
 bool _nearTick(int sinceFirstMs) {
   final rest = sinceFirstMs % _tickMs;
   final distance = rest < _tickMs - rest ? rest : _tickMs - rest;
@@ -187,28 +222,66 @@ void main() {
     await tester.tap(find.byKey(const Key('welcome.guest')));
     await _waitFor(tester, find.byKey(const Key('onboarding.skip')));
 
-    // First display: from the tap on "Skip for now".
+    // First display: from the tap on "Skip for now". The way to the cards
+    // goes through the new Home: as soon as Home is shown and its page
+    // change has ended, its button "All checkpoints" is tapped.
     final first = Stopwatch();
+    final overview = Stopwatch();
     await tester.tap(find.byKey(const Key('onboarding.skip')));
     first.start();
+    var opened = false;
     var firstOk = false;
     while (first.elapsed < _limit) {
       await tester.pump(_step);
+      if (!opened) {
+        if (_homeReady()) {
+          final open = find.byKey(const Key('home.openOverview'));
+          await tester.ensureVisible(open);
+          await tester.pump(_step);
+          // The answers of Home can move the button between the scroll and
+          // this frame, also below the end of the list (review finding R24
+          // of 9 December 2026). It is tapped only in a frame in which a
+          // tap reaches it; otherwise the next round scrolls to it again.
+          // The test does not wait for Home to settle: that would change
+          // the interval that is measured.
+          if (open.hitTestable().evaluate().isNotEmpty) {
+            await tester.tap(open);
+            overview
+              ..reset()
+              ..start();
+            opened = true;
+          }
+        }
+        continue;
+      }
+      if (!_shown('overview.refresh') && overview.elapsed > _reopenAfter) {
+        // The tap opened nothing (the page is pushed by the tap itself, so
+        // it would be there by now): scroll and tap again.
+        overview.stop();
+        opened = false;
+        continue;
+      }
       if (_homeShown()) {
         firstOk = !_errorShown();
         break;
       }
     }
     first.stop();
+    overview.stop();
     _mark('first', 0, _ms(first), firstOk, false);
     print(
       'P11DETAIL kind=first i=0 woodlands=${_cardShown('WOODLANDS')} '
       'tuas=${_cardShown('TUAS')} loading=${_loading()} '
       'forecast_text=${find.textContaining('minute forecast').evaluate().isNotEmpty} '
-      'error=${_errorShown()}',
+      'error=${_errorShown()} overview_opened=$opened '
+      'overview_ms=${opened ? _ms(overview) : 'none'}',
     );
     final sinceFirst = Stopwatch()..start();
-    expect(firstOk, isTrue, reason: 'Home was not shown without an error');
+    expect(
+      firstOk,
+      isTrue,
+      reason: '"All checkpoints" was not shown without an error',
+    );
 
     // Let a refresh that is still running end before the first repeat.
     await _idle(tester, _pause);
@@ -220,7 +293,7 @@ void main() {
       }
       final tick = _nearTick(sinceFirst.elapsedMilliseconds);
       final state = tester.state<RefreshIndicatorState>(
-        find.byKey(const Key('home.refresh')),
+        find.byKey(const Key('overview.refresh')),
       );
       var finished = false;
       final watch = Stopwatch()..start();

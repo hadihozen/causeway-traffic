@@ -20,6 +20,8 @@ import 'dart:io';
 import 'package:causeway_traffic/models/analytics_models.dart';
 import 'package:causeway_traffic/models/auth_models.dart';
 import 'package:causeway_traffic/models/health_models.dart';
+import 'package:causeway_traffic/models/journey_analytics_models.dart';
+import 'package:causeway_traffic/models/journey_models.dart';
 import 'package:causeway_traffic/models/observation_models.dart';
 import 'package:causeway_traffic/models/planner_models.dart';
 import 'package:causeway_traffic/models/prediction_models.dart';
@@ -81,6 +83,12 @@ final List<(List<String>, Parser)> _parserTable = [
   (['planner_recommend_'], PlanAnswer.fromJson),
   (['planner_plan_by_id'], PlanAnswer.fromJson),
   (['planner_history'], PlanHistoryPage.fromJson),
+  // The MADEUP_SHAPE samples of the four /journey routes (written by hand
+  // in the shape of docs/ui_simplify_proposal.md, section 3).
+  (['journey_estimate'], JourneyEstimate.fromJson),
+  (['journey_context'], JourneyContext.fromJson),
+  (['journey_plan'], JourneyPlan.fromJson),
+  (['journey_waits'], JourneyAnalytics.fromJson),
   (['analytics_'], AnalyticsAnswer.fromJson),
 ];
 

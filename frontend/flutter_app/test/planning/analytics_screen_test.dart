@@ -85,7 +85,7 @@ Future<void> _pumpAnalytics(WidgetTester tester, TestApis apis) async {
   await pumpScreen(
     tester,
     screen: const AnalyticsScreen(),
-    location: AppRoutes.analytics,
+    location: AppRoutes.settingsAdvancedAnalytics,
     apis: apis,
     clock: FakeClock(kTestNow),
   );
@@ -210,6 +210,32 @@ void main() {
   late TestApis apis;
   setUp(() => apis = TestApis());
 
+  testWidgets('UI simplification 2.5: the screen is the page Advanced '
+      'analytics at /settings/advanced-analytics; it keeps its selectors', (
+    tester,
+  ) async {
+    expect(AppRoutes.settingsAdvancedAnalytics, '/settings/advanced-analytics');
+    await _pumpAnalytics(tester, apis);
+
+    // Rule (2.5): the title only changes. "Analytics" alone is the title of
+    // the new waiting-time tab.
+    expect(
+      find.descendant(
+        of: find.byType(AppBar),
+        matching: find.text('Advanced analytics'),
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('Analytics'), findsNothing);
+    for (final key in const [
+      'analytics.kind',
+      'analytics.checkpoint',
+      'analytics.direction',
+    ]) {
+      expect(find.byKey(Key(key)), findsOneWidget, reason: key);
+    }
+  });
+
   group('requests', () {
     testWidgets('T9P-14: on open one daily request with no checkpoint and no '
         'direction; selectors disabled and a pull starts nothing while it '
@@ -309,8 +335,8 @@ void main() {
           'All camera checkpoints',
           'Woodlands (Singapore)',
           'Tuas (Singapore)',
-          'Johor Bahru CIQ (Malaysia)',
-          'Second Link CIQ (Malaysia)',
+          'Johor Bahru CIQ (BSI)',
+          'Sultan Abu Bakar Complex (KSAB)',
         ],
       );
       final direction = tester.widget<DropdownButton<String?>>(
@@ -341,11 +367,7 @@ void main() {
             live(_answer('SYNTHETIC_DEMO__analytics_checkpoint_comparison')),
       );
       await _pumpAnalytics(tester, apis);
-      await _choose(
-        tester,
-        'analytics.checkpoint',
-        'Johor Bahru CIQ (Malaysia)',
-      );
+      await _choose(tester, 'analytics.checkpoint', 'Johor Bahru CIQ (BSI)');
       verify(
         () => apis.analytics.fetch(
           AnalyticsKind.daily,
@@ -521,11 +543,7 @@ void main() {
             live(_answer('SYNTHETIC_DEMO__analytics_daily_JB_CIQ_SG_TO_MY')),
       );
       await _pumpAnalytics(tester, apis);
-      await _choose(
-        tester,
-        'analytics.checkpoint',
-        'Johor Bahru CIQ (Malaysia)',
-      );
+      await _choose(tester, 'analytics.checkpoint', 'Johor Bahru CIQ (BSI)');
       // Rule (contract AN9-4, hard rule 6): a paired pair is labelled.
       await _choose(tester, 'analytics.direction', 'Singapore to Malaysia');
 

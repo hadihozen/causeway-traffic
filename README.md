@@ -115,7 +115,9 @@ seven analytics endpoints, and the congestion level that `/traffic` and
 analytics work out at read time with the serving forecaster's references and
 thresholds) was built, reviewed and run on 21 November 2026, **on the empty
 test database and on synthetic data in the demonstration database only**. The
-API now has 43 endpoints on 39 paths. **On real data the planner answers "no
+API now has 43 endpoints on 39 paths. (Update, 10 December 2026: 48
+endpoints on 44 paths; see the update of 10 December 2026 below.) **On real
+data the planner answers "no
 estimate available" and stores nothing until the owner's Phase 7 run**
 (no forecaster serves and no historical pattern exists there), real analytics
 give row counts without a congestion level, and no waiting time or time saving
@@ -208,6 +210,37 @@ the demonstration API (24 new pictures in `docs/images/demo_waits/`, named
 `demo_synthetic_pinned_...`). The record and the open points are in
 `DEVELOPMENT_STATUS.md`, section 2, "Demonstration notice pinned (done,
 25 November 2026)", and section 6, DW-17 to DW-27.
+
+**Update, 10 December 2026: the simplified journey UI.** At the owner's
+request of 9 December 2026 the app was rebuilt around one journey: one
+crossing, one direction, one vehicle. **The app now has four tabs: Home,
+Analytics, Planner and Profile.** The screens of the glass redesign of
+4 December 2026 (Live traffic, Predictions, the dashboard, the earlier
+planner form and the earlier analytics) are still in the app, as pages with
+a back arrow. The backend has four new endpoints under `/api/v1/journey`;
+**the API now has 48 endpoints on 44 paths under nine tags.** The
+demonstration worker now also writes SYNTHETIC waiting times, into the
+demonstration database only, so that the new Analytics tab has something to
+show in a demonstration. What the data cannot give is said in words: the
+Malaysian side has no waiting-time estimate of its own (its level is copied
+from the Singapore side and labelled "Estimate"), so the total reads "Not
+available"; on Home and in the Planner motorcycles and buses get levels,
+not minutes (the forecast waiting times are car waiting times); and the
+Analytics tab falls back to congestion-level shares while no checkpoint of
+the journey has 30 waiting times of the chosen vehicle in the past 7 days
+(the real database still holds none). Final checks of
+9 and 10 December 2026: 7,583 backend tests pass (1 skipped, 8 deselected),
+1,468 Flutter tests pass, the field check has 0 findings, and the four tabs
+were looked at on the emulator **against the demonstration API (synthetic
+data) only**; Bus, the pushed pages after the fixes and the large-font
+cases were not looked at there (widget tests only). **Not run: the four
+emulator
+integration tests (analysed and format-checked only), the app against the
+real API on port 8000, and real recorded samples of the new answers.**
+Nothing of this work is committed. The section "The simplified journey UI
+(9 December 2026)" below has the screens, the endpoints, the checks and the
+table "Owner's request and how it was met"; the design contract is
+[docs/ui_simplify_proposal.md](docs/ui_simplify_proposal.md).
 
 The project owner accepted the recommended option of every decision in
 `docs/architecture.md` (section 8, rows 1 to 19) on 12 November 2026. The
@@ -632,6 +665,13 @@ frames), which makes 18; they are listed in "The collector (Phase 4)" below.
 No endpoint of a later phase exists yet (no live traffic figures, no
 predictions, no planner). The app talks to this API only; the API process
 never calls an external service, in Phase 3 and after it.
+
+(Update, 10 December 2026: the two paragraphs above describe Phases 3 and 4.
+The API now has 48 endpoints on 44 paths under nine tags: health, auth,
+users, traffic, observations, predictions, planner, journey and analytics.
+The endpoints of the later phases are listed in the sections of their
+phases below; the newest are the four journey endpoints in "The simplified
+journey UI (9 December 2026)".)
 
 ### Running the API
 
@@ -1176,6 +1216,19 @@ three lines are in [docs/phase7_ml_guide.md](docs/phase7_ml_guide.md),
 section 15, Step 10 (the note of 25 November 2026). The reset refuses while
 the demonstration API or worker runs: stop them first.
 
+**Update, 10 December 2026 (SYNTHETIC).** One pass of the demonstration
+worker now has three steps: the feed of synthetic traffic rows, then the
+**wait feed**, then the forecast cycle. The wait feed adds invented waiting
+times for all four checkpoints, both directions, car and motorcycle, with
+`source` `synthetic` and the note `generated:demo_feed_v1`, into
+`causeway_traffic_demo` only. They are what the new Analytics tab shows in a
+demonstration; none is a measurement, and the Malaysian-side values are
+invented from Singapore-side synthetic traffic. A reset deletes them. After
+a reset the worker fills the Malaysian-side series for 28 days again, over
+five passes; until the fill is done the Analytics tab can show days with one
+side only. The rules are in "The simplified journey UI (9 December 2026)",
+"The demonstration wait feed".
+
 ### Phase 6 tests
 
 Phase 6 adds 747 tests (26 new files with 741 tests, and 6 new cases in
@@ -1356,7 +1409,10 @@ What was built:
   per finished 5-minute bucket: 4 horizons x 4 camera pairs, plus the same
   number of paired estimates for `JB_CIQ` and `SECOND_LINK` (class copied from
   `WOODLANDS` or `TUAS`, no waiting time, LOW confidence at most). The
-  demonstration worker runs the same cycle after each feed run.
+  demonstration worker runs the same cycle after each feed run. (Update,
+  10 December 2026: between the feed run and the forecast cycle the
+  demonstration worker now also runs the wait feed, see "The simplified
+  journey UI (9 December 2026)".)
 - **The benchmark** `ml\inference\benchmark_forecaster.py` against the 1-second
   target of ml_plan section 13.
 
@@ -1542,7 +1598,8 @@ database) and the demonstration API (synthetic data) only**.
 the exact honesty texts, the alert rule, the common errors, the exit checklist
 and the owner's steps (the real API, a phone on the same Wi-Fi).
 
-What it does:
+What it does (as built in Phase 9; the tabs and Home changed on 9 December
+2026, see the update of 10 December 2026 at the end of this section):
 
 - **Home** reads `GET /traffic/current` and `GET /predictions/current` (never
   the planner, decision O8-1) and refreshes every 60 seconds while it is open.
@@ -1610,6 +1667,22 @@ APK under `build` now points at the TEST API on port 8011 (built last by the
 Phase 10 helper), so build again before a demonstration
 ([docs/phase9_flutter_guide.md](docs/phase9_flutter_guide.md), section 19).
 
+Update, 10 December 2026: the list "What it does" above describes the app of
+Phase 9. Since the simplified journey UI the app has four tabs: **Home**
+(`/home`), **Analytics** (`/analytics`), **Planner** (`/planner`) and
+**Profile** (`/settings`, the former Settings). Home now reads
+`GET /journey/estimate` and `GET /journey/context` for one chosen journey; it
+still reads `GET /predictions/current`, which is not displayed and only
+feeds the alert check. The earlier Home with its four checkpoint cards is
+the page "All checkpoints" (`/overview`); it still reads
+`GET /traffic/current` and `GET /predictions/current`. The map (Live
+traffic, `/map`) and the Predictions page (`/predictions`) are opened from
+Home, the earlier planner form is "Compare both crossings"
+(`/planner/compare`), and the earlier Analytics screen is "Advanced
+analytics" in Profile (`/settings/advanced-analytics`). The commands above
+did not change. The screens, the routes and the data rules are in "The
+simplified journey UI (9 December 2026)" below.
+
 ### Phase 9 tests
 
 `flutter test` runs 645 widget and unit tests (34 test files with mocktail and
@@ -1628,6 +1701,12 @@ in 39 test files with 152 saved API answers.
 Update, 25 November 2026, evening: after the work "Demonstration notice
 pinned" `flutter test` runs 856 tests in 40 test files (`01:18 +856: All
 tests passed!`, 19:42 SGT). `flutter analyze`: `No issues found!`.
+Update, 10 December 2026: after the simplified journey UI `flutter test`
+runs 1,468 tests, all passing, and `flutter analyze` finds no issues. The
+integration test `integration_test/app_flow_test.dart` and the three other
+emulator tests were changed for the new navigation and were **only analysed
+and format-checked, not run on the emulator** since; the owner must run
+them.
 
 ## The glass UI redesign (4 December 2026)
 
@@ -1635,6 +1714,16 @@ The app was given a new look on 4 December 2026 at the owner's request
 (proposal and decisions: [docs/ui_redesign_proposal.md](docs/ui_redesign_proposal.md)).
 The data layer, the API calls and the honesty rules did not change; the
 screens were rebuilt on a new design system.
+
+Update, 10 December 2026: the list below describes the app as it was built
+on 4 December 2026. The design system is still as described, and the pages
+are still in the app. The navigation changed: since the simplified journey
+UI (next section) the app has four tabs, Home, Analytics, Planner and
+Profile. Dashboard is now the page "All checkpoints" (without the
+greeting), Live traffic and Predictions are pages opened from Home, the
+Analytics tab of that date is "Advanced analytics" in Profile, and the
+light/dark toggle is no longer in the top bar (the theme is set in
+Profile).
 
 - **Design system** (`lib/core/theme/`, `lib/widgets/glass/`): dark navy by
   default with a light mode (System / Dark / Light in Settings, and a toggle
@@ -1644,8 +1733,9 @@ screens were rebuilt on a new design system.
   reaches WCAG AA (checked by a test). Font: Inter 4.1, bundled in
   `assets/fonts/inter` (SIL Open Font License, `OFL.txt` beside it); the phone
   never fetches fonts.
-- **Navigation**: five tabs, Dashboard, Live traffic, Predictions, Planner,
-  Analytics. Phones get a floating bottom bar; from 600 px wide a side rail,
+- **Navigation** (4 December 2026; replaced by four tabs on 9 December 2026,
+  see the update above): five tabs, Dashboard, Live traffic, Predictions,
+  Planner, Analytics. Phones get a floating bottom bar; from 600 px wide a side rail,
   from 1024 px a full side bar. The top bar has Alerts, the light/dark toggle
   and the account button (Profile and settings).
 - **Dashboard**: greeting and update time, one glass card per checkpoint
@@ -1675,7 +1765,9 @@ public and read-only. It returns the boxes the worker already stored in
 `traffic_records.detections` for one frame, per camera region, as fractions
 of the frame, with the vehicle type and the detector's score. An unknown id
 or a frame that may not be shown is the same 404 as the image file endpoint.
-The API now has **44 endpoints on 40 paths**.
+The API now has **44 endpoints on 40 paths**. (Update, 10 December 2026:
+48 endpoints on 44 paths since the four journey endpoints of the next
+section.)
 
 **Checked on 4 December 2026:** 900 Flutter tests pass (886 earlier ones,
 some updated for the new navigation, and 14 new in
@@ -1688,6 +1780,353 @@ welcome, onboarding, dashboard, Live traffic, Predictions and light mode were
 looked at on screen. **Not yet checked:** a physical phone, the real API, a
 tablet or desktop device (only widget tests at those widths), and iPhone
 (needs a Mac).
+
+## The simplified journey UI (9 December 2026)
+
+On 9 December 2026 the owner asked for a simpler app, built around one
+question: how long is the wait on my journey? The design contract, with the
+owner's decisions D1 to D4, the review log and the changes after review, is
+[docs/ui_simplify_proposal.md](docs/ui_simplify_proposal.md). The work was
+built, reviewed and fixed on 9 and 10 December 2026. No screen was removed:
+the screens of the glass redesign are still in the app, as pages with a back
+arrow. The design system of the section above and the honesty rules did not
+change. Nothing of this work is committed yet.
+
+A **journey** is one crossing (Woodlands with BSI, or Tuas with KSAB), one
+direction and one vehicle (Car, Motorcycle or Bus). The choice is shared by
+Home, Analytics and Planner and is saved on the phone. On screen `JB_CIQ` is
+"Johor Bahru CIQ (BSI)" and `SECOND_LINK` is "Sultan Abu Bakar Complex
+(KSAB)"; the congestion level `HIGH` is shown as "Heavy".
+
+### The four tabs
+
+| Tab | Route | What it shows |
+|---|---|---|
+| **Home** | `/home` | The heading "Where are you heading?". The journey panel: Vehicle, Direction, Singapore side, Malaysian side and the button "Check Waiting Time"; after the first check it folds to one line with "Change". Two checkpoint cards in travel order (the checkpoint of the country you leave first stands first). The card "Total Estimated Waiting Time", which reads "Not available" with its reason as long as the Malaysian side has no minutes (with today's data always). A forecast chart with the points Now, +30, +60 and +120. One line with the weather in Singapore and Johor Bahru and today's public and school holidays. Three links: "Live cameras", "Forecast details", "All checkpoints". Home refreshes every 60 seconds while it is on screen |
+| **Analytics** | `/analytics` | For the chosen journey: three summary cards (today, 7 days, busiest period), a chart of the past 7 days, a card for today, the chart "Peak Hours" with five bands of the day (12AM-5AM, 5AM-10AM, 10AM-4PM, 4PM-9PM, 9PM-12AM; Singapore time, past 28 days) and "Checkpoint Comparison" (past 7 days). "Change" opens the journey panel in a sheet with "Apply" |
+| **Planner** | `/planner` | The journey panel, "Leave now" or a picked time (the time you reach the first checkpoint) and the button "Calculate Journey". The answer: both checkpoints at that time, the total ("Not available" as on Home), and the table "Later departures" with four times (the chosen one and 1, 2 and 3 hours later) and the mark "Best time". The history icon opens "My plans" |
+| **Profile** | `/settings` | The former Settings screen under a new title: display name, appearance (System / Dark / Light), the rows Travel preferences, Alerts, Report a waiting time, the new "Advanced analytics" and About and data sources, the server and log out |
+
+The top bar of the four tabs has Alerts and the account button, which opens
+Profile. The light/dark toggle is no longer in the top bar; the theme is set
+in Profile. Home, Analytics and Planner each have the button "About these
+figures", which opens a sheet with the longer honesty statements
+(levels, the Malaysian side, minutes, forecasts, the total, reports, the
+demonstration, weather and holidays).
+
+### Where the older pages went
+
+| Page | Route | Opened from |
+|---|---|---|
+| Live traffic (map and camera frames) | `/map` | Home, "Live cameras" |
+| Forecast details (the Predictions page) | `/predictions` | Home, "Forecast details" |
+| All checkpoints (the dashboard of 4 December) | `/overview` | Home, "All checkpoints" |
+| Compare both crossings (the earlier planner form) | `/planner/compare` | Planner, "Compare both crossings" |
+| My plans, and one stored plan | `/planner/history`, `/planner/plan/:planId` | Planner: the history icon, "Full details" |
+| Advanced analytics (the earlier Analytics screen with its seven kinds) | `/settings/advanced-analytics` | Profile, "Advanced analytics" |
+| Checkpoint details | `/checkpoint/:code` | A checkpoint card on Home |
+
+The first three pages stand above the tabs: their only top-bar control is
+the back arrow. "Advanced analytics" is the only place where the mean
+congestion score can still be read; it is kept for the camera statistics.
+
+### The data rules the screens follow
+
+- **A missing value is words**, never 0 and never a dash: "Not available",
+  "No estimate yet", "No data".
+- **A congestion level is never turned into minutes**, and the congestion
+  score is not on the three new screens. A title with "Waiting Time" stands
+  only above minutes: the Home chart is "Waiting Time Forecast" in minutes
+  and "Congestion Forecast" on a level axis.
+- **The Malaysian side has no waiting-time estimate of its own.** Its
+  checkpoints have no cameras. The card shows the level copied from the
+  paired Singapore checkpoint, with the badge "Estimate", and "No estimate
+  yet" for the minutes. The word "Measured" is used only for a level the
+  cameras gave at a Singapore checkpoint.
+- **Forecast waiting times are car waiting times.** For Motorcycle or Bus
+  Home and Planner show no minutes: the Singapore card shows the level and
+  "Wait: estimated for cars only", and the Malaysian card keeps "No estimate
+  yet". A car value is never shown for another vehicle. Analytics shows only
+  waiting times recorded for the chosen vehicle; the demonstration holds
+  generated values for car and motorcycle and none for a bus.
+- **The total is the server's sum of the two checkpoints' minutes** and
+  exists only when both have minutes. It is never called a journey time: the
+  drive between the checkpoints is not estimated. The app adds nothing and
+  averages nothing itself.
+- **Observed and forecast values are named apart.** On the Home level chart
+  only the "Now" point of the Singapore checkpoint, drawn from the measured
+  level, is a filled dot ("Measured"); every other point is hollow
+  ("Forecast"). Minutes are always model estimates. A Planner card says
+  "Forecast" or "Usual pattern", never "Measured". Analytics shows waiting
+  times that were reported or timed and then accepted, not forecasts.
+- **Every Analytics figure shows what it rests on**: the number of reports,
+  and "few reports" below 30. "Both sides" is the sum of the two checkpoint
+  averages, because each report is one vehicle at one checkpoint. Shortest
+  and longest are single reports at one checkpoint.
+- **Synthetic data is labelled.** An answer with `data_source` `synthetic`
+  brings the pinned notice "Demonstration data - not real traffic", and in
+  Analytics the counts then read "generated values", never "reports".
+- **Weather and holidays are facts of the day.** No text says that they
+  change the traffic or the waiting time. The weather is the Open-Meteo
+  model value with the time it is valid for; a value older than 2,700
+  seconds is marked old and a value older than 6 hours is not shown.
+- **An old value never reads as current.** A time that is not on today's
+  Singapore date carries its day. After the journey was changed, the figures
+  of the other journey are not shown: Home reads "Press Check Waiting Time to
+  see this journey." until the button is pressed.
+
+### The four new endpoints
+
+All under `/api/v1/journey`, with the new tag `journey`. No model runs on a
+request: every figure is read from stored rows. No table, column, migration
+or setting was added. `crossing` is `CAUSEWAY` or `SECOND_LINK`, `direction`
+is `SG_TO_MY` or `MY_TO_SG`, `travel_mode` is `car`, `motorcycle` or `bus`.
+
+| Endpoint | Token | Answer |
+|---|---|---|
+| `GET /api/v1/journey/estimate` | none | Query `crossing`, `direction`, `travel_mode` (all required). `legs`: the two checkpoints in travel order, each with a `measured` block (the level the cameras gave; for the Malaysian checkpoint the level of `source_checkpoint`, copied, with `is_paired_estimate` true) and its newest stored forecast at 0, 30, 60 and 120 minutes (`forecast_status` `ok`, `stale` or `no_forecast_yet`). `totals`: per horizon the sum of both legs' minutes, or null with `total_unavailable_reason` |
+| `GET /api/v1/journey/context` | none | `weather`: the newest values for `SG` and `JB` with `status` (`ok`, `stale` or `unavailable`) and `valid_at`. `holidays`: today's public and school holidays for `SG` and `MY` (Johor's calendar); a flag is null when the year is not loaded. Facts only: nothing about any effect on a forecast |
+| `POST /api/v1/journey/plan` | yes (guests too) | Body `crossing`, `direction`, `travel_mode` and, optionally, `departure_time`. `departures`: both checkpoints at that time and 1, 2 and 3 hours later; a time at most 120 minutes ahead is read from the stored forecasts, a later one from the historical pattern. One plan is stored for the camera checkpoint of the crossing (`plan_checkpoint_code`) and appears in `GET /planner/history`; `plan_status` `no_estimate` stores nothing. 429 above 200 stored plans per account and Singapore day |
+| `GET /api/v1/journey/analytics` | none | The same query. Observed waiting times of the chosen vehicle in the groups `today`, `week`, `daily` (7 dates), `day_parts` (five bands over 28 dates) and `checkpoint_comparison` (all four checkpoints), each with `observation_count` and `low_sample`. Always also `level_fallback`: the share of the measured 5-minute camera periods at HIGH or SEVERE, with `level_buckets` and `window_buckets`. `display_basis` is `observed_waits` when one checkpoint has at least 30 waits in the 7 dates, otherwise `level_fallback` |
+
+Where minutes are missing the answer says why: `wait_unavailable_reason` is
+`not_enough_measured_data`, `paired_estimate`, `no_usable_forecast` or
+`travel_mode_not_modelled`; `total_unavailable_reason` is `leg_unavailable`,
+`travel_mode_not_modelled`, `malaysian_side_no_estimate` or
+`not_enough_measured_data`. For a motorcycle or a bus the planner recommends
+no time when the stored order rests on car waiting times
+(`recommendation_unavailable_reason` `ranked_by_car_wait`).
+
+The API now has **48 endpoints on 44 paths under nine tags** (health, auth,
+users, traffic, observations, predictions, planner, journey, analytics);
+`backend/tests/test_api_app.py` pins the list.
+
+### The demonstration wait feed
+
+(Demonstration only; everything in it is SYNTHETIC and never a result.) The
+Analytics tab needs observed waiting times, and the real database holds
+none. So that a demonstration has something to show, the demonstration
+worker now also writes invented waiting times.
+
+- **What it is.** `backend/app/demo/wait_feed.py` makes the values for 16
+  series: four checkpoints, two directions, car and motorcycle (no bus), in
+  30-minute slots around the clock. The rows of a slot depend only on the
+  seed, the series and the slot, so making a slot twice gives the same rows.
+  Every formula and constant in it is invented for the demonstration.
+- **The Malaysian-side rows** are invented from the Singapore-side synthetic
+  traffic of the same crossing. They are not a model of the Malaysian side
+  and say nothing about a real Malaysian checkpoint.
+- **Where it writes.** Into `causeway_traffic_demo` only. The insert starts
+  with the database check that allows synthetic rows only in the
+  demonstration database (and in the test database, for the tests). A test
+  forbids the API process to load the feed's repository, so no request can
+  start the feed.
+- **The marker.** Every row has `source` `synthetic` and the note
+  `generated:demo_feed_v1`, which tells feed rows from the rows a reset
+  loads.
+- **How the worker runs it.** One pass of `app.workers.demo_worker` now has
+  three steps: the traffic feed, then the wait feed, then the forecast
+  cycle. A wait feed that fails is logged and the forecast still runs. Each
+  series goes on after its own newest synthetic row, but never earlier than
+  28 days before the day after the last day of the generated bundle. At most
+  336 slots (7 days) per series are written in one pass, oldest first, and
+  never a row in the future.
+- **After a reset.** The loaded bundle holds waits of the Singapore
+  checkpoints only. The Malaysian series are then filled for the 28 days
+  over five worker passes, the newest days last. Until the fill is done
+  Analytics can show days with one side only.
+
+The generated waits of this feed and the forecast minutes of the
+demonstration model are two separate synthetic sources and can differ in
+size. The forecast still gives no minutes for `JB_CIQ` and `SECOND_LINK`.
+
+### How to see it
+
+In demonstration mode (synthetic data). The commands are the ones of "The
+demonstration database" and "Running the Flutter app (Phase 9)" above. The
+demonstration database must exist first (`scripts\demo_reset.ps1`); after a
+reset its models must be registered and activated again, as "The
+demonstration database" says.
+
+```powershell
+# From the project root: the demonstration API on port 8001 and its worker.
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\demo_launch.ps1 -Action start
+# The emulator, then the app (app folder frontend\flutter_app).
+& "$env:LOCALAPPDATA\Android\Sdk\emulator\emulator.exe" -avd causeway_api35 -no-snapshot-save -no-boot-anim
+flutter run -d emulator-5554 --dart-define=API_BASE_URL=http://10.0.2.2:8001   # the demonstration API
+# Afterwards, from the project root.
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\demo_launch.ps1 -Action stop
+```
+
+Every figure is then invented and stands under the purple notice. The
+address is fixed when the app is built: run `flutter run -d emulator-5554`
+again (no option) to get the app for your real API on port 8000. On real
+data the new screens were not looked at. By the rules above they are
+expected to show levels with "Wait: no estimate yet", a total of "Not
+available" and the level figures in Analytics, because the real database
+holds no waiting time.
+
+### How it was checked
+
+The final numbers, after the last code change (9 and 10 December 2026):
+
+- **Backend:** `ruff check` and `ruff format --check` clean. The full suite
+  (`.venv\Scripts\python.exe -m pytest backend\tests -q -p no:cacheprovider`):
+  7,583 passed, 1 skipped (a file-link test this PC cannot run), 8
+  deselected; the last full run took 19 min 41 s.
+- **Field check** (`.venv\Scripts\python.exe scripts\p10_field_check.py`):
+  0 findings. 97 schemas (69 with a Dart model), 67 model classes, 585 keys,
+  30 call sites (36 operations), 162 saved samples (161 fit, 1 skipped on
+  purpose).
+- **Flutter:** `flutter analyze --no-pub` with no issues; the format check
+  on 182 files changed none; `flutter test --no-pub`: 1,468 passed (900 on
+  4 December 2026).
+- **Review.** Three reviews of the design contract gave 47 findings: 44
+  accepted, 3 accepted in part. After the build an independent review
+  confirmed 31 findings (about 20 distinct) and the lead's look at the
+  emulator gave 8 more points. The defects among them were fixed, every fix
+  was verified independently, and a closing round found and fixed 4 more
+  defects. Not changed: the order behind "Best time" (checked and kept as
+  the existing planner rule) and the small leftovers named at the end of
+  this sub-section. The contract's last section, "Changes after review
+  (9 December 2026)", lists what changed.
+
+**Seen on the emulator** `causeway_api35` (Android API 35) on 10 December
+2026 from 00:46 SGT, by the lead, **against the demonstration API on port
+8001 only (every figure synthetic, not a result)**:
+
+- **Home, motorcycle** (Malaysia to Singapore, KSAB and Tuas): the KSAB card
+  first, with its level, the badge "Estimate" and "No estimate yet"; the
+  Tuas card with its level, "Measured" and "Wait: estimated for cars only";
+  the total "Not available" with "Waiting times are estimated for cars
+  only."; the chart "Congestion Forecast" on a level axis. No minutes
+  anywhere.
+- **A changed choice.** "Change" opened the panel. Choosing "Car" without
+  pressing the button removed the two cards, the total and the chart and
+  showed "Press Check Waiting Time to see this journey.".
+- **The dropdowns.** A tap anywhere on the field opened the list; the list
+  had the dark glass look.
+- **Home, car** (Tuas and KSAB towards Singapore, then Woodlands and BSI
+  towards Malaysia): minutes on the Singapore card with "Congestion: Low"
+  and "Model estimate, confidence: Unavailable" (on the Woodlands card also
+  "Level measured" with its time); the Malaysian card with a level only (on
+  the BSI card "Estimate", "No estimate yet" and "From Woodlands" with the
+  time); the total "Not available" with "No waiting-time estimate for the
+  Malaysian side yet."; the chart "Waiting Time Forecast" in minutes for
+  the Singapore checkpoint, its top axis mark above the highest point, with
+  "BSI: no estimate" for the Malaysian side.
+- **Weather and holidays:** "Singapore weather: not available" and "Johor
+  Bahru weather: not available"; "No public holiday today"; "School
+  holidays: Singapore, Johor".
+- **Analytics** (car, Malaysia to Singapore, Second Link) followed the
+  journey chosen on Home. Basis line "Generated demonstration waiting
+  times, past 7 days". Three cards: today for both sides, marked "few
+  values" with the count of each checkpoint; 7 days for both sides, marked
+  as the sum of 2 averages with the number of "generated values"; the
+  busiest period, a band in Singapore time over the past 28 days. The
+  counts read "generated values" and "few values", never "reports". The
+  line chart "Average Waiting Time - Past 7 Days" with today's point hollow
+  ("few values"); the card "Today's Waiting Time" with both sides; the bar
+  chart "Peak Hours" with the five bands, the busiest band marked;
+  "Checkpoint Comparison" with all four checkpoints, each with its number
+  of generated values, past 7 days; a footer with "Latest generated value"
+  and "Received" and their times.
+- **Planner**, "Leave now" and "Calculate Journey": the answer headed "For"
+  with the time and "today"; the KSAB card with "Forecast, estimate" and
+  "No estimate yet. Copied from Tuas"; the Tuas card with minutes and
+  "Forecast"; the total "Not available"; the table "Later departures" with
+  three "Forecast" rows and one "Usual pattern" row (level only); "Best
+  time" on the first row, with the caption "Best time: lowest congestion
+  level at Tuas"; the notes folded under "About this estimate"; the footer
+  "Received" with its day and time.
+- **Profile:** Appearance (System / Dark / Light) and the rows Travel
+  preferences, Alerts, Report a waiting time, Advanced analytics, About and
+  data sources. The theme was put back to Light afterwards.
+- **Not looked at in this check:** Bus, the motorcycle case on the Causeway,
+  the pushed pages (seen in the earlier check, before the fixes), the
+  large-font cases, a page left open across midnight, network loss and an
+  empty database. These are covered by widget tests only.
+
+Five pictures of this check are in `docs/screenshots/`:
+`simple_ui_home_2026-12-10.png` (car, Woodlands and BSI towards Malaysia,
+light), `simple_ui_home_pending_2026-12-10.png` (the hint after a changed
+choice), `simple_ui_home_dark_2026-12-10.png` (car, Second Link towards
+Singapore, dark), `simple_ui_analytics_2026-12-10.png` and
+`simple_ui_planner_2026-12-10.png`. All show the demonstration notice;
+every figure in them is synthetic.
+
+**Not run, not verified:**
+
+- The four emulator integration tests (`integration_test/app_flow_test.dart`,
+  `p10_e2e_test.dart`, `p10_closed_test.dart`, `p11_timing_test.dart`) were
+  changed for the new navigation and were only analysed and format-checked.
+  They were not run after this work. The owner must run them.
+- The app was never pointed at the real API on port 8000 in this work.
+  Everything live was seen against the demonstration API.
+- No answer of the four new endpoints was recorded from a running API:
+  neither from the test API on the empty test database
+  (`EMPTY_TEST_DB__journey_*`) nor from the demonstration API
+  (`SYNTHETIC_DEMO__journey_*`). The ten journey fixtures of the Flutter
+  tests are `MADEUP_SHAPE__journey_*.json`: made-up values, their shape
+  checked against the schema.
+
+Decisions the lead took for the owner, all cheap to change:
+
+- The Home total card reads "Not available" with its reason whenever the
+  Malaysian side has no minutes (a consequence of decision D1). With today's
+  data that is always.
+- The journey panel folds to one line with "Change" after the first check.
+- A motorcycle or bus plan is stored as a car plan for the camera
+  checkpoint, with no "Best time" from car minutes.
+- "Best time" follows the existing planner rule
+  (`backend/app/ml/planner_rules.py`, `rank_options`, unchanged): by waiting
+  time only when every usable option has a wait, otherwise by congestion
+  level; ties go to the earlier departure. So one departure without minutes
+  makes the whole table rank by level, as in the check above ("Best time:
+  lowest congestion level at Tuas").
+- The limits: 30 waiting times in 7 days for the waiting-time charts, 28
+  days for the five bands, and the weather limits (old after 2,700 seconds,
+  not shown after 6 hours).
+- The band labels 12AM-5AM, 5AM-10AM, 10AM-4PM, 4PM-9PM and 9PM-12AM, and
+  the chart title "Peak Hours".
+- In the level figures the busiest period reads "No Heavy or Severe periods"
+  when no band has a share above 0 (reason `no_high_or_severe_periods`).
+  This is also shown when only some bands have enough periods.
+- The start rule of the demonstration wait feed: each series after its own
+  newest synthetic row, never earlier than 28 days before the day after the
+  bundle's last day, so the fill after a reset takes five worker passes.
+- Travel preferences in Profile no longer set the journey (only the
+  first-run questions do, when no journey is saved yet).
+- With a large phone font the chart axis words and the card words follow the
+  font size up to 1.3, dropdown texts shrink on one line, and axis marks
+  shrink with their label at very large sizes.
+
+Known small leftovers: the app name in the Home title bar is cut at 320 dp
+with a font scale of 1.3 or more; the Live traffic page still shows the
+API's checkpoint names ("Bangunan Sultan Iskandar (Johor Bahru CIQ)");
+`ThemeModeSetting.toggle` is unused; about 319 untouched tracked files are
+CRLF on disk while the git index holds LF (`core.autocrlf` is false in the
+repository; a `.gitattributes` rule would settle it, none was added). On
+the demonstration API the weather line reads "Singapore weather: not
+available", because the demonstration database holds no weather row of the
+last 6 hours; the holidays are shown.
+
+### Owner's request and how it was met
+
+Only the points where the result differs from the request.
+
+| Asked for | What the app shows | Why |
+|---|---|---|
+| Waiting minutes on each checkpoint card | The Singapore card shows minutes when the API gives them (today: the demonstration only). Otherwise the level is the large figure, with "Wait: no estimate yet" | A waiting time is shown only when measured data backs it. The real database holds no measured waiting time (decision D2) |
+| Waiting minutes for the Malaysian checkpoint | The level copied from the paired Singapore checkpoint, with the badge "Estimate", and "No estimate yet" | No cameras there and no model of that side in this work. No invented numbers (decision D1) |
+| Total waiting time of the journey | "Not available" with its reason until both sides have minutes. With today's data that is always | The total needs minutes on both sides, and the Malaysian side has none (decision D1) |
+| Minutes for a motorcycle or a bus | On Home and Planner: levels, "Wait: estimated for cars only", no total and no "Best time" from car minutes. Analytics shows only waiting times reported for the chosen vehicle | The forecast waiting times are car waiting times. A car value is never shown for another vehicle |
+| A waiting-time forecast chart | "Waiting Time Forecast" in minutes only when minutes exist; otherwise "Congestion Forecast" with the level forecast | A level is never turned into minutes (decision D2) |
+| Waiting-time analytics: past 7 days, today, peak hours, comparison | Minutes when one checkpoint has at least 30 waiting times in the 7 days. Otherwise the share of the measured camera periods at Heavy or Severe, with the number of periods | Real waiting times do not exist yet. The share is a level figure, not a waiting time, and never the mean congestion score (decision D3) |
+| Minimum and maximum of today | "Shortest single report" and "Longest single report", marked "at one checkpoint" | Each report is one vehicle at one checkpoint. They are not totals of a journey |
+| Waiting-time analytics for a bus | The level figures (by the rule above; Bus was not looked at on the emulator) | No bus waiting time exists; the demonstration feed makes car and motorcycle values only |
+| Four dropdowns always in view on Home | The panel folds to one line with "Change" after the first check | The open panel leaves no room for the two cards and the total on the first screen at 360 x 740 (lead decision, open to the owner) |
+| Weather and holidays on Home | The facts of the day, each weather value with its time. In the demonstration the weather reads "not available" | Nothing claims an effect on the waiting time. The demonstration database holds no weather row of the last 6 hours |
 
 ## Running the end-to-end check (Phase 10)
 
@@ -1751,6 +2190,19 @@ every step, the report screen with its texts, the exit checklist and the
 owner's steps; [docs/phase10_e2e_record.md](docs/phase10_e2e_record.md) is the
 filled-in 14-step record.
 
+Update, 10 December 2026: **no end-to-end run (the 14 steps, with the app
+steps on the emulator) has been made since the simplified journey UI.** The
+new screens were looked at by hand on the emulator, against the
+demonstration API only; see "The simplified journey UI (9 December 2026)",
+"How it was checked". The app steps of the run were changed for the new
+navigation and were only analysed and format-checked; the owner must run
+them. In step 12 the helper now compares the page "All checkpoints" (opened
+from Home) with the API, and its record says so. The new Home screen (the
+journey cards, the total and the chart) is not compared with the API in
+that step. `docs/phase10_e2e_record.md` records the earlier runs, when the
+checkpoint cards were on Home, and is not changed. The field check was run
+again after that work: 0 findings.
+
 ### Phase 10 tests
 
 The helper and the field check have 389 backend tests in 11 files
@@ -1764,6 +2216,10 @@ the helper on the emulator; they refuse any server that is not the test API
 on port 8011.
 (Update, 25 November 2026, evening: the Flutter tests are now 856, not 771;
 the report screen's tests did not change.)
+(Update, 10 December 2026: after the simplified journey UI the whole backend
+suite is 7,583 passed, 1 skipped, 8 deselected, and the Flutter tests are
+1,468. The two integration tests named above were not run on the emulator
+after that work.)
 
 ## Testing and evaluation (Phase 11)
 
@@ -1796,6 +2252,20 @@ emulator with SYNTHETIC demonstration data (worst 2502.0 ms); YOLO within
 300 ms failed (p95 1863.0 and 2326.2 ms); LSTM within 1 s passed (p95
 2.86 ms). 0 real waiting-time labels. User acceptance testing was not run
 (decision 9).
+
+Update, 10 December 2026: the end-to-end time above was measured on
+25 November 2026, when the timed checkpoint cards were on Home. Since the
+simplified journey UI those cards are on the page "All checkpoints", opened
+from Home, and `integration_test/p11_timing_test.dart` was changed for that.
+It was only analysed and format-checked, **not run on the emulator** since;
+the owner must run it. A first-display time measured after 9 December 2026
+passes through the new Home and the test's tap on "All checkpoints", so it
+is not comparable with the earlier first-display figure; the summary tool
+`backend/app/evaluation/timing_summary.py` now writes that note under the
+figure. The refresh time is measured on the same cards as before. The new
+Home screen (the journey cards) is not timed by this test. The suites now
+stand at 7,583 passed, 1 skipped, 8 deselected (backend) and 1,468
+(Flutter).
 
 ## Deployment preparation (Phase 12)
 
@@ -1936,6 +2406,7 @@ is disposable. It is rebuilt by its reset script and is never backed up.
 | [docs/phase11_evaluation_record.md](docs/phase11_evaluation_record.md) | Phase 11 results (26 November 2026): the test summary, the model comparison of the final run, the live scoring of stored forecasts, the performance table with hardware, power and CPU sharing, 0 waiting-time labels, the known limitations, the user acceptance record (not run; procedure), what to copy into the report |
 | [docs/phase11_testing_guide.md](docs/phase11_testing_guide.md) | Phase 11 guide: the new evaluation tools, every suite and measurement with its exact command, what each output means, common errors, the exit checklist with its evidence, the owner's steps |
 | [docs/phase12_deployment_runbook.md](docs/phase12_deployment_runbook.md) | Phase 12 runbook (26 November 2026, preparation only, nothing deployed): what was prepared and how it was checked (Dockerfiles written, not built; Compose file validated with compose config only; backup rehearsed on the test database; release APK and AAB compiled with a throwaway key and a placeholder URL), your steps R-0 to R-14 with how to verify each, the exit checklist row by row, open decisions and sources |
+| [docs/ui_simplify_proposal.md](docs/ui_simplify_proposal.md) | Design contract of the simplified journey UI (9 December 2026): the owner's decisions D1 to D4 and what the data can show, the four tabs and the pushed pages with their texts, the four journey endpoints, the demonstration wait feed and its guards, the tests, the review log and the changes after review |
 | [docs/deployment_guide.md](docs/deployment_guide.md) | Hosting comparison and the deployment plan |
 | [docs/research_notes.md](docs/research_notes.md) | Verified facts with their sources |
 | `DEVELOPMENT_STATUS.md` | What has been done, what is in progress, what is next |

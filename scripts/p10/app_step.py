@@ -9,13 +9,22 @@ BOOTED Android emulator against the test-mode API. This file holds:
   and the reading of the marker lines the test prints (rule MK10);
 - the screenshots: on each "P10-MARK shot <name>" line one picture is taken
   with "adb exec-out screencap -p";
-- rule HM10: the lines the Home screen showed are compared with what the API
-  returned: the measured level, the vehicle count and its time, the detector
+- rule HM10: the lines the page "All checkpoints" showed are compared with
+  what the API returned: the measured level, the vehicle count and its time, the detector
   line, the forecast step, its class, its confidence, its "For" time and the
   time the forecast was made. The app must show the API's values and nothing
   else: a line with a figure that the API did not give fails, and in a
   test-mode run a waiting time on screen fails (the forecaster is trained on
   a MADE-UP dataset without labels).
+
+Since the UI simplification of 9 December 2026 the four checkpoint cards are on
+the page "All checkpoints", one tap from Home. The integration test prints its
+markers and takes its first picture there. The marker names ("home",
+"hometext"), the picture name (01_home), the folder RUN/samples_home and the
+function names in this file keep the word "home", because the integration
+test, the tests of this helper and earlier records use them; the WORDS this
+file writes into the record name the page that was really compared. The new Home
+(the journey cards, the total and the chart) is not compared in step 12.
 
 The helper never starts or stops the emulator and never taps anything: the
 integration test drives the app. Everything it types is MADE-UP test data.
@@ -38,6 +47,15 @@ E2E_TEST: Final[str] = "integration_test/p10_e2e_test.dart"
 CLOSED_TEST: Final[str] = "integration_test/p10_closed_test.dart"
 ALL_PASSED: Final[str] = "All tests passed!"
 
+# The screen step 12 compares with the API and shows in its first picture.
+COMPARED_PAGE: Final[str] = "All checkpoints"
+COMPARED_SCREEN: Final[str] = f"the page {COMPARED_PAGE} (opened from Home)"
+# Said in the record next to the first picture, whose file name keeps "home".
+HOME_SHOT_NOTE: Final[str] = (
+    f"the picture 01_home shows the page {COMPARED_PAGE}, one tap from Home; the new Home "
+    "screen (the journey cards, the total and the chart) is not compared in this step"
+)
+
 # The fixed shot names and their numbers in the file name (rule MK10).
 SHOT_NUMBERS: Final[dict[str, int]] = {
     "home": 1,
@@ -47,7 +65,8 @@ SHOT_NUMBERS: Final[dict[str, int]] = {
     "madeup_report_stored": 5,
     "madeup_report_refused_entry_closed": 6,
     # Added by the integration step: the checkpoint detail screen of
-    # WOODLANDS, taken in step 12 after the Home picture. It has the last
+    # WOODLANDS, taken in step 12 after the picture "home" (the page "All
+    # checkpoints"). It has the last
     # number so that the six names above keep theirs.
     "checkpoint_detail": 7,
 }
@@ -95,7 +114,8 @@ NULL_WAIT_START: Final[str] = "Waiting time: not enough measured data yet"
 _MONTHS: Final[tuple[str, ...]] = (
     "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
 )  # fmt: skip
-# The lines of a Home section that are compared with the API, by their
+# The lines of a section of "All checkpoints" (marker name: home) that are
+# compared with the API, by their
 # beginning. Together they are every line that carries a value of the API.
 _COMPARED_STARTS: Final[tuple[str, ...]] = (
     "Congestion: ",
@@ -113,7 +133,7 @@ COUNTS_CONFIDENCE: Final[str] = "Confidence: not rated for camera counts."
 _LEVEL_LABELS: Final[dict[str, str]] = {
     "LOW": "Low",
     "MODERATE": "Moderate",
-    "HIGH": "High",
+    "HIGH": "Heavy",
     "SEVERE": "Severe",
 }
 _CONFIDENCE_LABELS: Final[dict[str, str]] = {
@@ -147,7 +167,8 @@ class Markers:
 def parse_markers(output: str) -> Markers:
     """Read the P10-MARK lines among all other output of "flutter test".
 
-    A hometext line carries ONE text of a Home section as a JSON string; the
+    A hometext line carries ONE text of a section of the page "All
+    checkpoints" (the marker names keep "home") as a JSON string; the
     closing home line carries how many were printed. A home line whose number
     differs from the lines received is a broken marker.
     """
@@ -197,7 +218,7 @@ def parse_markers(output: str) -> Markers:
 
 
 # ---------------------------------------------------------------------
-# Rule HM10: Home equals the API
+# Rule HM10: the page "All checkpoints" equals the API
 # ---------------------------------------------------------------------
 def format_sg(utc_text: str | None) -> str | None:
     """A UTC time as the app's formatSg writes it: "25 Nov 2026, 00:20 SGT"."""
@@ -225,7 +246,7 @@ def horizon_label(minutes: Any) -> str:
 
 
 def shown_horizon(horizons: Any) -> dict[str, Any] | None:
-    """The ONE step the Home card shows: 30 minutes, else the first forecast, else the first."""
+    """The ONE step the card shows: 30 minutes, else the first forecast, else the first."""
     steps_given = [item for item in (horizons or []) if isinstance(item, dict)]
     for item in steps_given:
         if item.get("horizon_minutes") == 30:
@@ -239,8 +260,9 @@ def shown_horizon(horizons: Any) -> dict[str, Any] | None:
 def expected_home_lines(traffic: Any, predictions: Any) -> dict[tuple[str, str], list[str]]:
     """The value lines the app must show for the four camera pairs, IN ORDER, from ONE snapshot.
 
-    This mirrors the Home card (lib/features/home/checkpoint_summary_card.dart)
-    for a checkpoint with cameras: "Measured now" (level, vehicles, time, the
+    This mirrors the checkpoint card of the page "All checkpoints"
+    (lib/features/home/checkpoint_summary_card.dart; before 9 December 2026 it
+    was on Home) for a checkpoint with cameras: "Measured now" (level, vehicles, time, the
     fixed sentence about confidence, the detector line), then "Forecast" (the
     name of the step, its class, its confidence, its "For" time, the time the
     forecast was made). A value the API did not give has no line here.
@@ -302,7 +324,10 @@ def _is_value_line(text: str, step_labels: set[str]) -> bool:
 def home_problem(
     printed: Mapping[tuple[str, str], Sequence[str]], traffic: Any, predictions: Any
 ) -> str | None:
-    """Compare the printed Home texts with ONE snapshot. None when all four rules hold."""
+    """Compare the printed texts with ONE snapshot. None when all four rules hold.
+
+    The texts are those of the page "All checkpoints" (the "hometext" markers).
+    """
     expected = expected_home_lines(traffic, predictions)
     # 1. Something to compare.
     has_vehicles = any(
@@ -355,7 +380,8 @@ def compare_home(
         problem = home_problem(printed, traffic, predictions)
         if problem is None:
             return True, (
-                f"Home equals the API (snapshot {index} of {len(snapshots)}): per direction the "
+                f"The page {COMPARED_PAGE} (opened from Home) equals the API "
+                f"(snapshot {index} of {len(snapshots)}): per direction the "
                 "measured level, the vehicle count, its time, the detector line, the forecast "
                 "step, its class, its confidence, its For time and the time the forecast was "
                 "made are the API's values, in the same order; no other line holds a figure; "
@@ -542,7 +568,7 @@ def run_integration_test(
     The output goes to a file in RUN/logs and is read again every second.
     On each "shot" marker a screenshot is taken (the test keeps that screen
     for 6 s). Right after the four "home" markers on_home() is called once: it
-    reads the two API answers the Home texts are compared with (HM10).
+    reads the two API answers the texts of "All checkpoints" are compared with (HM10).
     One retry, only when the test body never started (no marker was printed).
     """
     result = AppRun()
@@ -664,13 +690,13 @@ def rule_step12(
             if text != COUNTS_CONFIDENCE
             and (text.startswith(_COMPARED_STARTS) or text.endswith(" forecast"))
         ]
-        evidence.append(f"Home {pair[0]} {pair[1]}: " + " / ".join(shown))
+        evidence.append(f"{COMPARED_PAGE} {pair[0]} {pair[1]}: " + " / ".join(shown))
     snapshots = [*extra_snapshots, *app_run.snapshots]
     same, reason = compare_home(markers.home, snapshots)
     evidence.append(
         f"compared with {len(snapshots)} snapshot(s) of /traffic/current and "
         "/predictions/current: the answers of step 11 (RUN/samples) and the answers read when "
-        "the app showed Home (RUN/samples_home)"
+        f"the app showed {COMPARED_SCREEN} (RUN/samples_home)"
     )
     if not same:
         return steps.Verdict(steps.FAIL, reason, evidence)
@@ -682,5 +708,8 @@ def rule_step12(
         if problem is not None:
             return steps.Verdict(steps.FAIL, f"screenshot {name}: {problem}", evidence)
         evidence.append(f"screenshot: {app_run.shots[name].name}")
+        if name == "home":
+            # The file name keeps "home"; the record says what the picture shows.
+            evidence.append(HOME_SHOT_NOTE)
     evidence.append(steps.SHOTS_SENTENCE)
     return steps.Verdict(steps.PASS, levels_note, evidence)

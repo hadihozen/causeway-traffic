@@ -52,8 +52,8 @@ void main() {
       // Rule (contract UI9-1): a level is text plus colour, never colour
       // alone.
       await _show(tester, const LevelChip(level: 'HIGH'));
-      _expectWholeText(tester, 'Congestion: High');
-      expect(find.bySemanticsLabel('Congestion: High'), findsWidgets);
+      _expectWholeText(tester, 'Congestion: Heavy');
+      expect(find.bySemanticsLabel('Congestion: Heavy'), findsWidgets);
       semantics.dispose();
     });
 

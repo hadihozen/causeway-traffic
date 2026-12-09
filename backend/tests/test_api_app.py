@@ -3,10 +3,11 @@
 What is checked here:
 
 - create_app() builds a FastAPI application without contacting the database.
-- The API has exactly the 44 endpoints of Phases 3 to 8 plus the detections
-  endpoint of the UI redesign (decision D3), and the documentation
-  pages list them under the eight tags health, auth, users, traffic, observations,
-  predictions, planner and analytics.
+- The API has exactly the 48 endpoints: the 43 of Phases 3 to 8, the detections
+  endpoint of the UI redesign (decision D3) and the four journey endpoints of
+  the UI simplification (docs/ui_simplify_proposal.md, 3.1), and the documentation
+  pages list them under the nine tags health, auth, users, traffic, observations,
+  predictions, planner, journey and analytics.
 - Swagger's "Authorize" button exists (the security scheme "AccessToken").
 - CORS answers only the origins named in CORS_ALLOWED_ORIGINS, and is the
   outer layer, so error answers carry the CORS header too.
@@ -39,10 +40,12 @@ from tests.api_fixtures import api_url, assert_error
 # the tests without it use no database and must also run while PostgreSQL is
 # stopped (conftest.py skips every test marked "db" in that case).
 
-# The 44 endpoints (43 of Phases 3 to 8, and the detections endpoint of the
-# UI redesign, decision D3), written out, under the eight tags health,
-# auth, users, traffic, observations, predictions, planner and analytics. The
-# test below builds the same set from /openapi.json and compares the two.
+# The 48 endpoints (43 of Phases 3 to 8, the detections endpoint of the
+# UI redesign, decision D3, and the four journey endpoints J1 to J4 of the UI
+# simplification, docs/ui_simplify_proposal.md 3.1), written out, under the
+# nine tags health, auth, users, traffic, observations, predictions, planner,
+# journey and analytics. The test below builds the same set from
+# /openapi.json and compares the two.
 EXPECTED_ENDPOINTS: set[tuple[str, str]] = {
     ("POST", "/api/v1/auth/register"),
     ("POST", "/api/v1/auth/login"),
@@ -81,6 +84,10 @@ EXPECTED_ENDPOINTS: set[tuple[str, str]] = {
     ("POST", "/api/v1/planner/recommend"),
     ("GET", "/api/v1/planner/history"),
     ("GET", "/api/v1/planner/{plan_id}"),
+    ("GET", "/api/v1/journey/estimate"),
+    ("GET", "/api/v1/journey/context"),
+    ("POST", "/api/v1/journey/plan"),
+    ("GET", "/api/v1/journey/analytics"),
     ("GET", "/api/v1/analytics/daily"),
     ("GET", "/api/v1/analytics/weekly"),
     ("GET", "/api/v1/analytics/monthly"),
@@ -167,7 +174,7 @@ def test_importing_app_main_creates_no_engine() -> None:
 # Routes and documentation
 # ---------------------------------------------------------------------
 @pytest.mark.db
-def test_openapi_lists_exactly_the_forty_four_endpoints(client: TestClient) -> None:
+def test_openapi_lists_exactly_the_forty_eight_endpoints(client: TestClient) -> None:
     document = client.get("/openapi.json").json()
 
     api_paths = [path for path in document["paths"] if path.startswith("/api/v1")]
@@ -178,17 +185,17 @@ def test_openapi_lists_exactly_the_forty_four_endpoints(client: TestClient) -> N
         if method in HTTP_METHODS
     }
 
-    # Three paths carry both GET and PUT and one carries both POST and GET, so 44
-    # endpoints are 40 path keys.
-    assert len(api_paths) == 40
+    # Three paths carry both GET and PUT and one carries both POST and GET, so 48
+    # endpoints are 44 path keys.
+    assert len(api_paths) == 44
     assert endpoints == EXPECTED_ENDPOINTS
     # Nothing is served outside the prefix (the documentation pages
     # themselves are not part of the document).
-    assert len(document["paths"]) == 40
+    assert len(document["paths"]) == 44
 
 
 @pytest.mark.db
-def test_openapi_groups_the_endpoints_under_the_eight_router_tags(client: TestClient) -> None:
+def test_openapi_groups_the_endpoints_under_the_nine_router_tags(client: TestClient) -> None:
     document = client.get("/openapi.json").json()
 
     tags = {
@@ -207,6 +214,7 @@ def test_openapi_groups_the_endpoints_under_the_eight_router_tags(client: TestCl
         "observations",
         "predictions",
         "planner",
+        "journey",
         "analytics",
     }
 
